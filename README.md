@@ -26,7 +26,9 @@ SOF3091_Assignment/
 │   ├── Pages/            BasePage và Page của từng trang
 │   ├── Tests/            FirstTest, LoginTests, ValidationTests, QuickBuyTests, MovieTests, WaitTests
 │   └── Utilities/        Log, ScreenshotHelper
-├── docs/Y7_su_dung_AI.md   prompt, bảng giữ/bỏ/sửa, lỗi của AI
+├── docs/
+│   ├── Y7_su_dung_AI.md   prompt, bảng giữ/bỏ/sửa, lỗi của AI
+│   └── Y8_Y9_git_ci.md    nhánh, xung đột, CI xanh và đỏ
 ├── evidence/fpoly/         output gốc của các lần chạy
 └── screenshots/
 ```
@@ -112,3 +114,27 @@ Thời gian đo trên máy mình ngày 01/12/2026 (26 test: 24 đạt, 2 ca cầ
 Hosting lúc nhanh lúc chậm nên số giây mỗi lần chạy có thể khác.
 
 Phần dùng AI và các lỗi AI mắc phải nằm ở [docs/Y7_su_dung_AI.md](docs/Y7_su_dung_AI.md).
+
+Phần nhánh, Pull Request, xung đột và CI nằm ở [docs/Y8_Y9_git_ci.md](docs/Y8_Y9_git_ci.md).
+
+## Ảnh
+
+Báo cáo HTML (tổng 27 ca: 24 đạt, 2 bỏ qua vì cần tài khoản, 1 ca `[Explicit]` không chạy):
+
+![Báo cáo HTML](screenshots/fpoly_y6_bao_cao_html.png)
+
+Pull Request từ `test/fpoly-cinema` vào `main`:
+
+![Pull Request](screenshots/fpoly_y8_pr_mo.jpg)
+
+CI xanh, 24 ca đạt và 2 ca bỏ qua:
+
+![CI xanh](screenshots/fpoly_y9_ci_xanh_2_ket_qua.jpg)
+
+CI đỏ khi cố ý sửa sai tiêu đề mong đợi trong test:
+
+![CI đỏ](screenshots/fpoly_y9_ci_do_2_loi.jpg)
+
+Danh sách các lần chạy: xanh, cố ý làm đỏ, rồi sửa cho xanh lại:
+
+![CI xanh, đỏ, xanh lại](screenshots/fpoly_y9_ci_xanh_do_xanh.jpg)

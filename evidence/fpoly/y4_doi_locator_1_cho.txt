@@ -1,0 +1,25 @@
+> git diff --stat
+ FirstTests/Pages/LoginPage.cs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+> git diff -U0 FirstTests/Pages/LoginPage.cs
+diff --git a/FirstTests/Pages/LoginPage.cs b/FirstTests/Pages/LoginPage.cs
+index e9f2687..d493a63 100644
+--- a/FirstTests/Pages/LoginPage.cs
++++ b/FirstTests/Pages/LoginPage.cs
+@@ -12 +12 @@ public class LoginPage : BasePage
+-    private readonly By nutDangNhap = By.CssSelector("form[action='/Login/Login'] button[type='submit']");
++    private readonly By nutDangNhap = By.CssSelector("form[action='/Login/Login'] button.btn-primary");
+
+  Passed DangNhap_Thuong_EmailHopLe [6 s]
+  Passed BamDangNhapTrenTrangChu_MoTrangDangNhap [8 s]
+  Passed DangNhap_Bien_EmailRatNgan [5 s]
+  Skipped DangNhapHopLe_RoiKhoiTrangDangNhap [4 s]
+  Passed DangNhap_Bien_EmailTrong [4 s]
+  Skipped DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap [2 s]
+  Passed DangNhap_Loi_ThieuTenMien [8 s]
+  Passed DangNhap_Loi_ThieuACong [8 s]
+Total tests: 8
+     Passed: 6
+    Skipped: 2
+ Total time: 25.2279 Seconds
