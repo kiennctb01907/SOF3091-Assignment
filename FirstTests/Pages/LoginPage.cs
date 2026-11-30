@@ -2,63 +2,53 @@ using OpenQA.Selenium;
 
 namespace FirstTests.Pages;
 
-/// <summary>Trang dang nhap saucedemo. Locator chi nam o day (private readonly By).</summary>
+/// <summary>Trang dang nhap FPoly Cinema. Locator chi nam o day (private readonly By).</summary>
 public class LoginPage : BasePage
 {
     // ===== Locator: day la NOI DUY NHAT khai bao locator cua trang dang nhap =====
-    private readonly By oTenDangNhap = By.Id("user-name");
-    private readonly By oMatKhau = By.Id("password");
-    private readonly By nutDangNhap = By.CssSelector("[data-test='login-button']");
-    private readonly By thongBaoLoi = By.CssSelector("[data-test='error']");
+    private readonly By oEmail = By.Id("Email");
+    private readonly By oMatKhau = By.Id("Password");
+    private readonly By nutDangNhap = By.CssSelector("form[action='/Login/Login'] button[type='submit']");
+    private readonly By loiEmail = By.CssSelector("[data-valmsg-for='Email']");
+    private readonly By loiMatKhau = By.CssSelector("[data-valmsg-for='Password']");
 
     public LoginPage(IWebDriver driver) : base(driver) { }
 
     public LoginPage MoTrang()
     {
-        driver.Navigate().GoToUrl(cfg.BaseUrl);
+        MoDuongDan("Login/Login");
+        Tim(nutDangNhap);
         return this;
-    }
-
-    /// <summary>Dang nhap va chuyen sang trang san pham.</summary>
-    public InventoryPage DangNhap(string tenDangNhap, string matKhau)
-    {
-        NhapThongTinVaBam(tenDangNhap, matKhau);
-        return new InventoryPage(driver);
-    }
-
-    /// <summary>Dang nhap that bai: o lai trang dang nhap.</summary>
-    public LoginPage DangNhapKhongThanhCong(string tenDangNhap, string matKhau)
-    {
-        NhapThongTinVaBam(tenDangNhap, matKhau);
-        return this;
-    }
-
-    public string LayThongBaoLoi() => LayChu(thongBaoLoi);
-
-    /// <summary>Co thong bao loi dang hien tren trang khong (khong cho, khong nem loi).</summary>
-    public bool CoThongBaoLoi() => driver.FindElements(thongBaoLoi).Any(e => e.Displayed);
-
-    private void NhapThongTinVaBam(string tenDangNhap, string matKhau)
-    {
-        Nhap(oTenDangNhap, tenDangNhap);
-        Nhap(oMatKhau, matKhau);
-        Bam(nutDangNhap);
-        ChoKetQuaDangNhap();
     }
 
     /// <summary>
-    /// Sau khi bam Login thi cho mot trong hai: hien thong bao loi, hoac da roi khoi trang dang nhap
-    /// (nut Login khong con). Nho vay ca dung lan ca sai deu khong phai cho het timeout.
+    /// Chi nhap email, bo trong mat khau roi bam Dang nhap. Trinh duyet chan ngay nen form khong gui
+    /// len may chu. Khi bam nut, trang kiem tra ca form cung luc va KHONG dat aria-invalid (chi dat khi
+    /// roi tung o), nen phai cho thong bao o mat khau; luc do thong bao cua email cung da co.
     /// </summary>
-    private void ChoKetQuaDangNhap()
+    public LoginPage BamDangNhapKhiThieuMatKhau(string email)
     {
-        try
-        {
-            wait.Until(d => d.FindElements(thongBaoLoi).Any(e => e.Displayed) || d.FindElements(nutDangNhap).Count == 0);
-        }
-        catch (WebDriverTimeoutException)
-        {
-            // de cho buoc kiem tra phia sau tu bao ket qua
-        }
+        Nhap(oEmail, email);
+        Bam(nutDangNhap);
+        wait.Until(d => d.FindElement(loiMatKhau).Text.Trim().Length > 0);
+        return this;
     }
+
+    /// <summary>Dang nhap day du. Dung hay sai thi trang cung tai lai, nen cho trang cu bi thay.</summary>
+    public LoginPage DangNhap(string email, string matKhau)
+    {
+        Nhap(oEmail, email);
+        Nhap(oMatKhau, matKhau);
+        var nutCu = Tim(nutDangNhap);
+        Bam(nutDangNhap);
+        wait.Until(_ => DaBiThay(nutCu));
+        return this;
+    }
+
+    /// <summary>Co form dang nhap tren trang khong (khong cho, khong nem loi).</summary>
+    public bool CoFormDangNhap() => driver.FindElements(nutDangNhap).Any(e => e.Displayed);
+
+    public string LayLoiEmail() => driver.FindElement(loiEmail).Text.Trim();
+
+    public string LayLoiMatKhau() => driver.FindElement(loiMatKhau).Text.Trim();
 }

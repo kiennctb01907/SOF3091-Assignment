@@ -73,5 +73,34 @@ public abstract class BasePage
     /// <summary>Cho URL chua mot doan chuoi (trang chuyen buoc).</summary>
     protected void ChoUrlChua(string phanUrl) => wait.Until(d => d.Url.Contains(phanUrl));
 
+    /// <summary>Mo mot duong dan ben trong web (BaseUrl lay tu appsettings.json).</summary>
+    protected void MoDuongDan(string duongDan)
+    {
+        string url = $"{cfg.BaseUrl.TrimEnd('/')}/{duongDan}";
+        Log.Info($"Mo {url}");
+        driver.Navigate().GoToUrl(url);
+    }
+
+    /// <summary>
+    /// Cho trang kiem tra xong mot o SAU KHI ROI O DO (jquery-validate dat aria-invalid la true hoac false).
+    /// Khong dung cho luc bam nut gui form, vi khi do aria-invalid khong duoc dat.
+    /// </summary>
+    protected void ChoKiemTraXong(By oNhap) =>
+        wait.Until(d => d.FindElement(oNhap).GetDomAttribute("aria-invalid") is "true" or "false");
+
+    /// <summary>Phan tu cu da mat khoi trang chua (dung de biet trang moi da thay trang cu).</summary>
+    protected static bool DaBiThay(IWebElement phanTuCu)
+    {
+        try
+        {
+            _ = phanTuCu.Enabled;
+            return false;
+        }
+        catch (StaleElementReferenceException)
+        {
+            return true;
+        }
+    }
+
     public string UrlHienTai => driver.Url;
 }

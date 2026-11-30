@@ -4,51 +4,35 @@ using FirstTests.Pages;
 namespace FirstTests.Tests;
 
 /// <summary>
-/// Y3 + Y4 - Xu ly tinh huong thuc te va cho tuong minh (da chuyen sang Page Object).
-/// Trang /dynamic-loading/2: #finish chi duoc JavaScript TAO RA sau vai giay.
+/// Y3 - So sanh khong cho va co cho. Trong khung "Mua ve nhanh", vua chon phim xong thi o Ngay van
+/// bi khoa va hien "Dang tai...", sau do JavaScript moi do danh sach ngay vao.
 /// </summary>
-[TestFixture, Category("Slow")]
+[TestFixture, Category("Wait")]
 public class WaitTests : BaseTest
 {
     /// <summary>
-    /// BUOC 1 - CHUNG MINH VAN DE: doc #finish NGAY sau khi bam Start (khong cho) -> ROT voi
-    /// NoSuchElementException. Danh dau [Explicit] de khong lam do bo test mac dinh; chay bang:
-    /// dotnet test --filter "Name=KhongCho_TimNgay_BiNoSuchElement"
+    /// KHONG CHO: dem so ngay NGAY sau khi chon phim. Danh dau [Explicit] de khong lam do bo test;
+    /// chay bang: dotnet test --filter "Name=KhongCho_DemNgaySauKhiChonPhim"
     /// </summary>
-    [Test, Explicit("Co y ROT de chung minh loi dong bo (Y3). Chay thu cong bang --filter.")]
-    public void KhongCho_TimNgay_BiNoSuchElement()
+    [Test, Explicit("Dung de chung minh loi dong bo (Y3). Chay thu cong bang --filter.")]
+    public void KhongCho_DemNgaySauKhiChonPhim()
     {
-        var trang = new DynamicLoadingPage(driver).MoTrang().BamStart();
+        var home = new HomePage(driver);
+        home.ChonPhimDauTien();
 
-        string text = trang.LayKetQuaNgayKhongCho();   // khong wait -> NoSuchElementException
-
-        Assert.That(text, Is.EqualTo("Hello World!"));
+        Assert.That(home.DemSoNgayKhongCho(), Is.GreaterThan(0));
     }
 
-    /// <summary>BUOC 2 - SUA: cung kich ban nhung doc ket qua qua WebDriverWait -> PASS on dinh.</summary>
+    /// <summary>CO CHO: cung buoc tren nhung cho o Ngay co du lieu that roi moi chon.</summary>
     [Test]
-    public void CoCho_PhanTuTaiCham_HienHelloWorld()
+    public void CoCho_NgayTaiXong_ChonDuocNgay()
     {
-        string text = new DynamicLoadingPage(driver).MoTrang().BamStart().LayKetQuaSauKhiTai();
+        var home = new HomePage(driver);
+        home.ChonPhimDauTien();
 
-        Assert.That(text, Is.EqualTo("Hello World!"));
-    }
+        string ngay = home.ChonNgayDauTien();
 
-    /// <summary>Cho thanh "Loading" bien mat roi moi doc ket qua.</summary>
-    [Test]
-    public void CoCho_ThanhLoadingBienMat_RoiMoiDocKetQua()
-    {
-        var trang = new DynamicLoadingPage(driver).MoTrang().BamStart().ChoThanhLoadingBienMat();
-
-        Assert.That(trang.LayKetQuaSauKhiTai(), Is.EqualTo("Hello World!"));
-    }
-
-    /// <summary>Trang chuyen buoc + tai cham: performance_glitch_user lam dang nhap cham.</summary>
-    [Test]
-    public void CoCho_TrangChuyenBuoc_PerformanceGlitchUser_VaoDuocTrangSanPham()
-    {
-        var inventory = new LoginPage(driver).DangNhap("performance_glitch_user", "secret_sauce");
-
-        Assert.That(inventory.DaHienThi(), Is.True);
+        // Muc ngay co dang "T3 01/12", khong viet cung ngay vi lich chieu doi moi ngay
+        Assert.That(ngay, Does.Match(@"\d{2}/\d{2}$"));
     }
 }
