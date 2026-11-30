@@ -1,0 +1,220 @@
+> dotnet test FirstTests/FirstTests.csproj --no-build --nologo --logger console;verbosity=normal
+
+Test run for FirstTests\bin\Debug\net8.0\FirstTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running all tests in FirstTests\bin\Debug\net8.0\FirstTests.dll
+   NUnit3TestExecutor discovered 26 of 27 NUnit test cases using Current Discovery mode, Non-Explicit run
+[2026-12-01 00:32:23.058] [INFO ] [T14] [BamDangNhapTrenTrangChu_MoTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:32:23.058] [INFO ] [T15] [MoTrangChu_TieuDeLaFPolyCinema] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:32:30.662] [INFO ] [T15] [MoTrangChu_TieuDeLaFPolyCinema] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:32:30.671] [INFO ] [T15] [MoTrangChu_TieuDeLaFPolyCinema] OK - xong sau 7.6s
+Tieu de trang: Trang chủ · FPoly Cinema
+
+  Passed MoTrangChu_TieuDeLaFPolyCinema [7 s]
+[2026-12-01 00:32:30.778] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:32:30.816] [INFO ] [T14] [BamDangNhapTrenTrangChu_MoTrangDangNhap] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:32:30.831] [INFO ] [T14] [BamDangNhapTrenTrangChu_MoTrangDangNhap] Bam By.CssSelector: header a[href^='/Login/Login']
+[2026-12-01 00:32:37.393] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:32:37.394] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] Mo https://fpolycinema.runasp.net/menu
+[2026-12-01 00:32:48.638] [INFO ] [T14] [BamDangNhapTrenTrangChu_MoTrangDangNhap] OK - xong sau 25.6s
+  Passed BamDangNhapTrenTrangChu_MoTrangDangNhap [25 s]
+[2026-12-01 00:32:48.739] [INFO ] [T14] [DangNhapHopLe_RoiKhoiTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:32:54.093] [INFO ] [T14] [DangNhapHopLe_RoiKhoiTrangDangNhap] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:32:54.122] [INFO ] [T14] [DangNhapHopLe_RoiKhoiTrangDangNhap] OK - xong sau 5.4s
+DangNhapHopLe_RoiKhoiTrangDangNhap: Chua dat TEST_LoginEmail va TEST_LoginPassword nen bo qua ca nay.
+  Skipped DangNhapHopLe_RoiKhoiTrangDangNhap [5 s]
+[2026-12-01 00:32:54.220] [INFO ] [T14] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:32:55.442] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] Bam By.CssSelector: .filter-chip[href='/menu?categoryId=4']
+[2026-12-01 00:33:01.941] [INFO ] [T14] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:33:01.942] [INFO ] [T14] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] OK - xong sau 7.7s
+DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap: Chua dat TEST_LoginEmail va TEST_LoginPassword nen bo qua ca nay.
+  Skipped DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap [7 s]
+[2026-12-01 00:33:02.036] [INFO ] [T14] [ChonPhimNgaySuat_NutMuaVeSang] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:33:09.191] [INFO ] [T14] [ChonPhimNgaySuat_NutMuaVeSang] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:33:13.588] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] OK - xong sau 42.8s
+  Passed BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong [42 s]
+[2026-12-01 00:33:13.722] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:33:20.274] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:33:20.275] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] Mo https://fpolycinema.runasp.net/showtimes
+[2026-12-01 00:33:24.219] [ERROR] [T14] [ChonPhimNgaySuat_NutMuaVeSang] ROT sau 22.2s: OpenQA.Selenium.WebDriverTimeoutException : Timed out after 15 seconds
+[2026-12-01 00:33:24.386] [ERROR] [T14] [ChonPhimNgaySuat_NutMuaVeSang] Da chup man hinh: FirstTests\bin\Debug\net8.0\failed-screenshots\ChonPhimNgaySuat_NutMuaVeSang_003324.png
+  Failed ChonPhimNgaySuat_NutMuaVeSang [22 s]
+  Error Message:
+   OpenQA.Selenium.WebDriverTimeoutException : Timed out after 15 seconds
+  Stack Trace:
+     at OpenQA.Selenium.Support.UI.DefaultWait`1.ThrowTimeoutException(String exceptionMessage, Exception lastException)
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition, CancellationToken token)
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition)
+   at FirstTests.Pages.HomePage.ChonMuc(By oChon, Int32 viTri) in FirstTests\Pages\HomePage.cs:line 70
+   at FirstTests.Pages.HomePage.ChonMucDauTien(By oChon) in FirstTests\Pages\HomePage.cs:line 65
+   at FirstTests.Pages.HomePage.ChonPhimDauTien() in FirstTests\Pages\HomePage.cs:line 30
+   at FirstTests.Tests.QuickBuyTests.ChonPhimNgaySuat_NutMuaVeSang() in FirstTests\Tests\QuickBuyTests.cs:line 24
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+[2026-12-01 00:33:24.484] [INFO ] [T14] [ChuaChonGi_NutMuaVeBiKhoa] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:33:30.427] [INFO ] [T14] [ChuaChonGi_NutMuaVeBiKhoa] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:33:30.443] [INFO ] [T14] [ChuaChonGi_NutMuaVeBiKhoa] OK - xong sau 6.0s
+  Passed ChuaChonGi_NutMuaVeBiKhoa [6 s]
+[2026-12-01 00:33:30.532] [INFO ] [T14] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:33:36.599] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] Chon ngay 2026-12-01
+[2026-12-01 00:33:37.063] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] OK - xong sau 23.3s
+  Passed LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau [23 s]
+[2026-12-01 00:33:37.164] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:33:38.043] [INFO ] [T14] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:33:40.624] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:33:40.625] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] Mo https://fpolycinema.runasp.net/movies?tab=now
+[2026-12-01 00:33:53.023] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] Bam By.CssSelector: .movie-card .title a
+[2026-12-01 00:33:53.078] [ERROR] [T14] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] ROT sau 22.5s: OpenQA.Selenium.WebDriverTimeoutException : Timed out after 15 seconds
+[2026-12-01 00:33:53.319] [ERROR] [T14] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Da chup man hinh: FirstTests\bin\Debug\net8.0\failed-screenshots\DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat_003353.png
+[2026-12-01 00:33:53.364] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] OK - xong sau 16.2s
+  Failed DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat [22 s]
+  Error Message:
+   OpenQA.Selenium.WebDriverTimeoutException : Timed out after 15 seconds
+  Stack Trace:
+     at OpenQA.Selenium.Support.UI.DefaultWait`1.ThrowTimeoutException(String exceptionMessage, Exception lastException)
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition, CancellationToken token)
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition)
+   at FirstTests.Pages.HomePage.ChonMuc(By oChon, Int32 viTri) in FirstTests\Pages\HomePage.cs:line 70
+   at FirstTests.Pages.HomePage.ChonMucDauTien(By oChon) in FirstTests\Pages\HomePage.cs:line 65
+   at FirstTests.Pages.HomePage.ChonPhimDauTien() in FirstTests\Pages\HomePage.cs:line 30
+   at FirstTests.Tests.QuickBuyTests.DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat() in FirstTests\Tests\QuickBuyTests.cs:line 36
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+[2026-12-01 00:33:53.478] [INFO ] [T14] [MuaVeNhanh_MoTrangDatVeDungPhim] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:33:53.526] [INFO ] [T15] [TabDangChieu_SoPhimKhopVoiSoTrenTab] BAT DAU - trinh duyet chrome, headless=True
+  Passed MoPhimDauTien_TrangChiTietDungTenPhim [16 s]
+[2026-12-01 00:33:59.081] [INFO ] [T15] [TabDangChieu_SoPhimKhopVoiSoTrenTab] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:33:59.082] [INFO ] [T15] [TabDangChieu_SoPhimKhopVoiSoTrenTab] Mo https://fpolycinema.runasp.net/movies?tab=now
+[2026-12-01 00:34:12.833] [INFO ] [T14] [MuaVeNhanh_MoTrangDatVeDungPhim] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:34:24.622] [INFO ] [T15] [TabDangChieu_SoPhimKhopVoiSoTrenTab] OK - xong sau 31.1s
+  Passed TabDangChieu_SoPhimKhopVoiSoTrenTab [31 s]
+[2026-12-01 00:34:24.747] [INFO ] [T15] [CoCho_NgayTaiXong_ChonDuocNgay] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:34:27.862] [ERROR] [T14] [MuaVeNhanh_MoTrangDatVeDungPhim] ROT sau 34.4s: OpenQA.Selenium.WebDriverTimeoutException : Timed out after 15 seconds
+[2026-12-01 00:34:28.085] [ERROR] [T14] [MuaVeNhanh_MoTrangDatVeDungPhim] Da chup man hinh: FirstTests\bin\Debug\net8.0\failed-screenshots\MuaVeNhanh_MoTrangDatVeDungPhim_003427.png
+  Failed MuaVeNhanh_MoTrangDatVeDungPhim [34 s]
+  Error Message:
+   OpenQA.Selenium.WebDriverTimeoutException : Timed out after 15 seconds
+  Stack Trace:
+     at OpenQA.Selenium.Support.UI.DefaultWait`1.ThrowTimeoutException(String exceptionMessage, Exception lastException)
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition, CancellationToken token)
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition)
+   at FirstTests.Pages.HomePage.ChonMuc(By oChon, Int32 viTri) in FirstTests\Pages\HomePage.cs:line 70
+   at FirstTests.Pages.HomePage.ChonMucDauTien(By oChon) in FirstTests\Pages\HomePage.cs:line 65
+   at FirstTests.Pages.HomePage.ChonPhimDauTien() in FirstTests\Pages\HomePage.cs:line 30
+   at FirstTests.Tests.QuickBuyTests.MuaVeNhanh_MoTrangDatVeDungPhim() in FirstTests\Tests\QuickBuyTests.cs:line 51
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+[2026-12-01 00:34:28.207] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:34:31.865] [INFO ] [T15] [CoCho_NgayTaiXong_ChonDuocNgay] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:34:35.198] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:34:35.200] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:34:46.884] [ERROR] [T15] [CoCho_NgayTaiXong_ChonDuocNgay] ROT sau 22.1s: OpenQA.Selenium.WebDriverTimeoutException : Timed out after 15 seconds
+[2026-12-01 00:34:47.092] [ERROR] [T15] [CoCho_NgayTaiXong_ChonDuocNgay] Da chup man hinh: FirstTests\bin\Debug\net8.0\failed-screenshots\CoCho_NgayTaiXong_ChonDuocNgay_003446.png
+KhongCho_DemNgaySauKhiChonPhim: Dung de chung minh loi dong bo (Y3). Chay thu cong bang --filter.
+  Failed CoCho_NgayTaiXong_ChonDuocNgay [22 s]
+  Error Message:
+   OpenQA.Selenium.WebDriverTimeoutException : Timed out after 15 seconds
+  Stack Trace:
+     at OpenQA.Selenium.Support.UI.DefaultWait`1.ThrowTimeoutException(String exceptionMessage, Exception lastException)
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition, CancellationToken token)
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition)
+   at FirstTests.Pages.HomePage.ChonMuc(By oChon, Int32 viTri) in FirstTests\Pages\HomePage.cs:line 70
+   at FirstTests.Pages.HomePage.ChonMucDauTien(By oChon) in FirstTests\Pages\HomePage.cs:line 65
+   at FirstTests.Pages.HomePage.ChonPhimDauTien() in FirstTests\Pages\HomePage.cs:line 30
+   at FirstTests.Tests.WaitTests.CoCho_NgayTaiXong_ChonDuocNgay() in FirstTests\Tests\WaitTests.cs:line 31
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+  Skipped KhongCho_DemNgaySauKhiChonPhim [< 1 ms]
+[2026-12-01 00:34:47.215] [INFO ] [T15] [DangKy_Thuong_HoTen] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:34:52.837] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] Nhap vao By.Id: Phone
+[2026-12-01 00:34:52.986] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] OK - xong sau 24.8s
+  Passed DangKy_Thuong_DienThoai_10So [24 s]
+[2026-12-01 00:34:53.110] [INFO ] [T14] [DangKy_Bien_DienThoai_9So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:34:54.188] [INFO ] [T15] [DangKy_Thuong_HoTen] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:34:54.189] [INFO ] [T15] [DangKy_Thuong_HoTen] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:34:59.846] [INFO ] [T14] [DangKy_Bien_DienThoai_9So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:34:59.847] [INFO ] [T14] [DangKy_Bien_DienThoai_9So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:35:12.332] [INFO ] [T15] [DangKy_Thuong_HoTen] Nhap vao By.Id: FullName
+[2026-12-01 00:35:12.474] [INFO ] [T15] [DangKy_Thuong_HoTen] OK - xong sau 25.3s
+  Passed DangKy_Thuong_HoTen [25 s]
+[2026-12-01 00:35:12.600] [INFO ] [T15] [DangKy_Bien_DienThoai_11So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:35:18.437] [INFO ] [T15] [DangKy_Bien_DienThoai_11So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:35:18.438] [INFO ] [T15] [DangKy_Bien_DienThoai_11So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:35:19.167] [INFO ] [T14] [DangKy_Bien_DienThoai_9So] Nhap vao By.Id: Phone
+[2026-12-01 00:35:19.314] [INFO ] [T14] [DangKy_Bien_DienThoai_9So] OK - xong sau 26.2s
+  Passed DangKy_Bien_DienThoai_9So [26 s]
+[2026-12-01 00:35:19.445] [INFO ] [T14] [DangKy_Bien_DienThoai_8So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:35:23.268] [INFO ] [T14] [DangKy_Bien_DienThoai_8So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:35:23.268] [INFO ] [T14] [DangKy_Bien_DienThoai_8So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:35:35.917] [INFO ] [T15] [DangKy_Bien_DienThoai_11So] Nhap vao By.Id: Phone
+[2026-12-01 00:35:36.077] [INFO ] [T15] [DangKy_Bien_DienThoai_11So] OK - xong sau 23.5s
+  Passed DangKy_Bien_DienThoai_11So [23 s]
+[2026-12-01 00:35:36.206] [INFO ] [T15] [DangKy_Bien_DienThoai_12So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:35:46.661] [INFO ] [T14] [DangKy_Bien_DienThoai_8So] Nhap vao By.Id: Phone
+[2026-12-01 00:35:46.819] [INFO ] [T14] [DangKy_Bien_DienThoai_8So] OK - xong sau 27.4s
+  Passed DangKy_Bien_DienThoai_8So [27 s]
+[2026-12-01 00:35:46.954] [INFO ] [T14] [DangKy_Loi_DienThoai_CoChu] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:35:50.530] [INFO ] [T15] [DangKy_Bien_DienThoai_12So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:35:50.531] [INFO ] [T15] [DangKy_Bien_DienThoai_12So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:35:58.098] [INFO ] [T14] [DangKy_Loi_DienThoai_CoChu] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:35:58.099] [INFO ] [T14] [DangKy_Loi_DienThoai_CoChu] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:36:06.157] [INFO ] [T15] [DangKy_Bien_DienThoai_12So] Nhap vao By.Id: Phone
+[2026-12-01 00:36:06.310] [INFO ] [T15] [DangKy_Bien_DienThoai_12So] OK - xong sau 30.1s
+  Passed DangKy_Bien_DienThoai_12So [30 s]
+[2026-12-01 00:36:06.474] [INFO ] [T15] [DangKy_Loi_Email_ThieuTenMien] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:36:08.982] [INFO ] [T15] [DangKy_Loi_Email_ThieuTenMien] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:36:08.982] [INFO ] [T15] [DangKy_Loi_Email_ThieuTenMien] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:36:09.539] [INFO ] [T14] [DangKy_Loi_DienThoai_CoChu] Nhap vao By.Id: Phone
+[2026-12-01 00:36:09.685] [INFO ] [T14] [DangKy_Loi_DienThoai_CoChu] OK - xong sau 22.7s
+  Passed DangKy_Loi_DienThoai_CoChu [22 s]
+[2026-12-01 00:36:09.808] [INFO ] [T14] [DangNhap_Thuong_EmailHopLe] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:36:13.050] [INFO ] [T15] [DangKy_Loi_Email_ThieuTenMien] Nhap vao By.Id: Email
+[2026-12-01 00:36:13.197] [INFO ] [T15] [DangKy_Loi_Email_ThieuTenMien] OK - xong sau 6.7s
+  Passed DangKy_Loi_Email_ThieuTenMien [6 s]
+[2026-12-01 00:36:13.314] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:36:17.425] [INFO ] [T14] [DangNhap_Thuong_EmailHopLe] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:36:17.426] [INFO ] [T14] [DangNhap_Thuong_EmailHopLe] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:36:18.219] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:36:18.220] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:36:22.765] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] Nhap vao By.Id: Email
+[2026-12-01 00:36:22.841] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:36:22.950] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] OK - xong sau 9.6s
+  Passed DangNhap_Bien_EmailRatNgan [9 s]
+[2026-12-01 00:36:23.069] [INFO ] [T15] [DangNhap_Bien_EmailTrong] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:36:27.380] [INFO ] [T15] [DangNhap_Bien_EmailTrong] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:36:27.381] [INFO ] [T15] [DangNhap_Bien_EmailTrong] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:36:29.229] [INFO ] [T14] [DangNhap_Thuong_EmailHopLe] Nhap vao By.Id: Email
+[2026-12-01 00:36:29.311] [INFO ] [T14] [DangNhap_Thuong_EmailHopLe] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:36:29.422] [INFO ] [T14] [DangNhap_Thuong_EmailHopLe] OK - xong sau 19.6s
+  Passed DangNhap_Thuong_EmailHopLe [19 s]
+[2026-12-01 00:36:29.549] [INFO ] [T14] [DangNhap_Loi_ThieuACong] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:36:32.592] [INFO ] [T14] [DangNhap_Loi_ThieuACong] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:36:32.593] [INFO ] [T14] [DangNhap_Loi_ThieuACong] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:36:33.967] [INFO ] [T14] [DangNhap_Loi_ThieuACong] Nhap vao By.Id: Email
+[2026-12-01 00:36:34.056] [INFO ] [T14] [DangNhap_Loi_ThieuACong] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:36:34.184] [INFO ] [T14] [DangNhap_Loi_ThieuACong] OK - xong sau 4.6s
+  Passed DangNhap_Loi_ThieuACong [4 s]
+[2026-12-01 00:36:34.302] [INFO ] [T14] [DangNhap_Loi_ThieuTenMien] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:36:34.456] [INFO ] [T15] [DangNhap_Bien_EmailTrong] Nhap vao By.Id: Email
+[2026-12-01 00:36:34.520] [INFO ] [T15] [DangNhap_Bien_EmailTrong] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:36:34.636] [INFO ] [T15] [DangNhap_Bien_EmailTrong] OK - xong sau 11.6s
+  Passed DangNhap_Bien_EmailTrong [11 s]
+[2026-12-01 00:36:37.693] [INFO ] [T14] [DangNhap_Loi_ThieuTenMien] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:36:37.695] [INFO ] [T14] [DangNhap_Loi_ThieuTenMien] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:36:39.745] [INFO ] [T14] [DangNhap_Loi_ThieuTenMien] Nhap vao By.Id: Email
+[2026-12-01 00:36:39.830] [INFO ] [T14] [DangNhap_Loi_ThieuTenMien] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:36:39.946] [INFO ] [T14] [DangNhap_Loi_ThieuTenMien] OK - xong sau 5.6s
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed DangNhap_Loi_ThieuTenMien [5 s]
+
+Total tests: 26
+     Passed: 20
+     Failed: 4
+    Skipped: 2
+ Total time: 4.2934 Minutes
+Test Run Failed.

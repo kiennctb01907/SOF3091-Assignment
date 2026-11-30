@@ -1,0 +1,13 @@
+So sanh 5 ca nhom QuickBuy va Wait tren https://fpolycinema.runasp.net/ (01/12/2026)
+PageLoadStrategy = Eager, TimeoutSeconds = 15, 2 luong. Chay xen ke, moi che do 2 luot.
+Bang nay tom tat tu output cua lenh sau (doi TEST_LoadImages giua false va true):
+dotnet test FirstTests/FirstTests.csproj --no-build --filter "(Category=QuickBuy|Category=Wait)"
+
+Luot 1, LoadImages=false: 5 dat, 0 rot, 39.5 giay
+Luot 2, LoadImages=true : 3 dat, 2 rot, 1.12 phut (rot: CoCho_NgayTaiXong, MuaVeNhanh)
+Luot 3, LoadImages=false: 5 dat, 0 rot, 56.3 giay
+Luot 4, LoadImages=true : 1 dat, 4 rot, 1.32 phut (chi ChuaChonGi_NutMuaVeBiKhoa dat)
+
+Tong: tat anh 10/10 dat, bat anh 4/10 dat.
+Nhan xet: ket qua phu hop voi viec tai anh lam yeu cau /quick-buy bi cham. Chua do rieng hang doi ket noi cua Chrome.
+Sau so sanh nay, LoadImages mac dinh la false va TimeoutSeconds tang tu 15 len 30.

@@ -21,7 +21,7 @@ SOF3091_Assignment/
 ├── FirstTests/
 │   ├── AssemblyInfo.cs   bật chạy song song
 │   ├── Config/           appsettings.json, TestConfig, ConfigReader
-│   ├── Core/             BaseTest (mở/đóng trình duyệt, ghi log), DriverFactory
+│   ├── Core/             BaseTest (mở/đóng trình duyệt, ghi log), DriverFactory, DieuHuong (mở trang)
 │   ├── Data/             login-validation.json, register-validation.json, TestData
 │   ├── Pages/            BasePage và Page của từng trang
 │   ├── Tests/            FirstTest, LoginTests, ValidationTests, QuickBuyTests, MovieTests, WaitTests
@@ -90,8 +90,25 @@ Nhật ký nằm ở `FirstTests/bin/Debug/net8.0/logs/test-run.log`, ảnh ch�
 
 Các test không bấm "Tạo tài khoản", không chọn ghế và không đặt vé, để không làm thay đổi dữ liệu trên web thật. Nhóm Mua vé nhanh và WaitTests cần web còn suất chiếu. Lúc viết bài, web có suất đến ngày 03/12/2026, hết suất thì các ca chọn ngày và suất sẽ rớt.
 
+## Vì sao không tải ảnh
+
+Hosting của web thỉnh thoảng bị khựng khi trả file, nên khung test có mấy điểm sau:
+
+- Chỉ chờ HTML và script (`PageLoadStrategy.Eager`), không chờ ảnh và font.
+- Mặc định không tải ảnh (`"LoadImages": false`). Khi thử 5 ca Mua vé nhanh và chờ (2 lượt mỗi chế độ), tắt ảnh thì đạt 10/10, bật ảnh chỉ đạt 4/10 vì danh sách phim về quá chậm. Các ca hiện tại không kiểm tra ảnh. Muốn xem ảnh thì sửa thành `true`.
+- Mở trang quá 30 giây thì mở lại đúng một lần và ghi WARN vào log (`Core/DieuHuong.cs`). Ca test bị rớt không được tự chạy lại.
+
 ## Chạy song song
 
-`AssemblyInfo.cs` bật `ParallelScope.Fixtures` với 4 luồng. Lớp `ValidationTests` dùng `InstancePerTestCase` để các ca trong lớp cũng chạy song song. `driver` là field thường, không phải `static`, nên mỗi đối tượng test có trình duyệt riêng.
+`AssemblyInfo.cs` bật `ParallelScope.Fixtures` với 2 luồng. Lúc đầu dùng 4 luồng nhưng hosting của web chậm, có lần 3 ca bị rớt vì mở trang quá lâu. Lớp `ValidationTests` dùng `InstancePerTestCase` để các ca trong lớp cũng chạy song song. `driver` là field thường, không phải `static`, nên mỗi đối tượng test có trình duyệt riêng.
+
+Thời gian đo trên máy mình ngày 01/12/2026 (26 test: 24 đạt, 2 ca cần tài khoản được bỏ qua):
+
+| Cách chạy | Thời gian |
+|---|---|
+| Tuần tự | khoảng 290 giây |
+| Song song 2 luồng (4 lần chạy) | khoảng 109 đến 146 giây |
+
+Hosting lúc nhanh lúc chậm nên số giây mỗi lần chạy có thể khác.
 
 Phần dùng AI và các lỗi AI mắc phải nằm ở [docs/Y7_su_dung_AI.md](docs/Y7_su_dung_AI.md).

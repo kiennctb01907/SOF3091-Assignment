@@ -87,6 +87,18 @@ Minh chứng:
 - Trước khi sửa: `evidence/fpoly/y7_debug_truoc.txt` (chạy lại một ca với đúng điều kiện chờ cũ để lưu log) và ảnh `screenshots/fpoly_y7_truoc_khi_sua_trang_web.png` (từ lần chạy đầu tiên).
 - Sau khi sửa: `evidence/fpoly/y7_debug_sau.txt`.
 
-### Lỗi 2: đoán sai đường dẫn đăng nhập
+### Lỗi 2: sửa lỗi mở trang chậm nhưng làm rớt ca khác
+
+Có một lần chạy toàn bộ bị rớt 3 ca vì lệnh mở trang không trả lời trong 60 giây (`evidence/fpoly/y3_lan_do_truoc_khi_sua.txt`). AI đề xuất `PageLoadStrategy.Eager` để không chờ ảnh và font, cùng với giảm số luồng và mở lại trang một lần. Lúc đó AI chưa kiểm tra xem khung Mua vé nhanh có bị ảnh hưởng không.
+
+**Kết quả:** lần chạy tiếp theo không còn ca nào mở trang quá lâu, nhưng 4 ca cần danh sách phim đều rớt (`evidence/fpoly/y3_lan_do_mua_ve_nhanh.txt`).
+
+**Cách phát hiện:** cả 4 ca rớt ở cùng một chỗ. Ảnh chụp lúc rớt của ca đầu tiên cho thấy ô Phim vẫn ghi "Đang tải…". AI đoán tiếp là khung này chỉ tải phim sau khi trang tải xong hết, nhưng đọc `quick-buy.js` thì thấy đoán sai: script gọi `/quick-buy` ngay khi được nạp.
+
+**Kiểm chứng:** chạy 5 ca (4 ca trên và một ca không cần danh sách phim), đổi qua lại giữa tắt ảnh và bật ảnh, mỗi chế độ 2 lượt. Tắt ảnh đạt 10/10, bật ảnh chỉ đạt 4/10 (`evidence/fpoly/y3_so_sanh_tat_bat_anh.txt`). Kết quả phù hợp với việc tải ảnh làm yêu cầu `/quick-buy` bị chậm. Chưa đo riêng hàng đợi kết nối của Chrome.
+
+**Cách sửa:** tắt tải ảnh (`LoadImages: false`) và tăng thời gian chờ tối đa từ 15 lên 30 giây.
+
+### Lỗi 3: đoán sai đường dẫn đăng nhập
 
 AI đoán trang đăng nhập nằm ở `/Account/Login`, `/account/login`, `/dang-nhap` hoặc `/Identity/Account/Login` (đường dẫn hay gặp trong các web ASP.NET). Mở thử thì cả 4 đều trả về 404. Đường dẫn thật là `/Login/Login`, lấy từ nút Đăng nhập trên trang chủ.
