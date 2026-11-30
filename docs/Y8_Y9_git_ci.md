@@ -4,7 +4,8 @@
 
 - Nhánh tính năng: `test/fpoly-cinema`, tách ra từ `main` sau khi `git pull`.
 - Pull Request vào `main`: https://github.com/kiennctb01907/SOF3091-Assignment/pull/1
-- Commit cố ý làm sai chỉ nằm trên nhánh tính năng, không push thẳng lên `main`.
+- Commit cố ý làm sai được làm trên nhánh tính năng, không push thẳng lên `main`. Sau khi merge bằng `--no-ff`, commit này vẫn có trong lịch sử, nhưng code cuối cùng của `main` là bản đã sửa.
+- PR đã merge, commit merge là `c6e1f5c`. Nút merge trên web sẽ ghi email cá nhân vào repo công khai, nên nhánh được merge bằng `git merge --no-ff` trên máy rồi push. GitHub vẫn ghi nhận PR là Merged.
 
 ## Xung đột khi gộp nhánh
 
@@ -33,6 +34,10 @@ File [.github/workflows/tests.yml](../.github/workflows/tests.yml) chạy khi pu
 | #4 | `52b0c69` | Pull Request | **Đỏ**, cùng commit cố ý sai |
 | #5 | `c9998a0` | push | Xanh lại sau khi sửa |
 | #6 | `c9998a0` | Pull Request | Xanh lại sau khi sửa |
+| #7 | `86de050` | push | Xanh, sau khi xử lý xung đột |
+| #8 | `7a667ce` | push `docs/mo-ta-readme` | Xanh |
+| #9 | `86de050` | Pull Request | Xanh, trước khi merge |
+| #10 | `c6e1f5c` | push lên `main` | Xanh, sau khi merge |
 
 Hai ca bỏ qua là hai ca đăng nhập cần tài khoản test, vì trên GitHub chưa đặt secret.
 
