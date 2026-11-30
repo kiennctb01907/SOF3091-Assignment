@@ -1,0 +1,13 @@
+> git clone https://github.com/kiennctb01907/SOF3091-Assignment.git
+c6e1f5c merge: gop PR 1 chuyen bo test sang FPoly Cinema va them CI
+
+> dotnet build FirstTests/FirstTests.csproj
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+> dotnet test FirstTests/FirstTests.csproj
+  Skipped DangNhapHopLe_RoiKhoiTrangDangNhap [2 s]
+  Skipped DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap [2 s]
+  Skipped KhongCho_DemNgaySauKhiChonPhim [< 1 ms]
+Passed!  - Failed:     0, Passed:    24, Skipped:     2, Total:    26, Duration: 50 s - FirstTests.dll (net8.0)

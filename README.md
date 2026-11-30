@@ -30,7 +30,8 @@ SOF3091_Assignment/
 │   ├── Y7_su_dung_AI.md   prompt, bảng giữ/bỏ/sửa, lỗi của AI
 │   └── Y8_Y9_git_ci.md    nhánh, xung đột, CI xanh và đỏ
 ├── evidence/fpoly/         output gốc của các lần chạy
-└── screenshots/
+├── screenshots/
+└── Bao_cao_Assignment_Y1-Y10.docx
 ```
 
 Locator chỉ nằm trong thư mục Pages. File test không tự tạo driver và không có URL viết cứng.
@@ -117,7 +118,13 @@ Phần dùng AI và các lỗi AI mắc phải nằm ở [docs/Y7_su_dung_AI.md]
 
 Phần nhánh, Pull Request, xung đột và CI nằm ở [docs/Y8_Y9_git_ci.md](docs/Y8_Y9_git_ci.md).
 
+Báo cáo đầy đủ: [Bao_cao_Assignment_Y1-Y10.docx](Bao_cao_Assignment_Y1-Y10.docx).
+
 ## Ảnh
+
+Test Explorer trong Visual Studio (24 đạt, 0 rớt, 2 bỏ qua):
+
+![Test Explorer](screenshots/fpoly_vs_test_explorer.png)
 
 Báo cáo HTML (tổng 27 ca: 24 đạt, 2 bỏ qua vì cần tài khoản, 1 ca `[Explicit]` không chạy):
 
@@ -126,6 +133,10 @@ Báo cáo HTML (tổng 27 ca: 24 đạt, 2 bỏ qua vì cần tài khoản, 1 ca
 Pull Request từ `test/fpoly-cinema` vào `main`:
 
 ![Pull Request](screenshots/fpoly_y8_pr_mo.jpg)
+
+Pull Request đã merge:
+
+![Pull Request đã merge](screenshots/fpoly_y8_pr_da_merge.jpg)
 
 CI xanh, 24 ca đạt và 2 ca bỏ qua:
 
@@ -138,3 +149,7 @@ CI đỏ khi cố ý sửa sai tiêu đề mong đợi trong test:
 Danh sách các lần chạy: xanh, cố ý làm đỏ, rồi sửa cho xanh lại:
 
 ![CI xanh, đỏ, xanh lại](screenshots/fpoly_y9_ci_xanh_do_xanh.jpg)
+
+Trang cá nhân GitHub:
+
+![Trang cá nhân](screenshots/fpoly_y10_profile.jpg)
