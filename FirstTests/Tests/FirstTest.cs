@@ -15,6 +15,6 @@ public class FirstTest : BaseTest
         string title = driver.Title;
         TestContext.Out.WriteLine($"Tieu de trang: {title}");
 
-        Assert.That(title, Is.EqualTo("Trang chủ · FPoly Cinema"));
+        Assert.That(title, Is.EqualTo("Trang chủ - FPoly Cinema"));
     }
 }
