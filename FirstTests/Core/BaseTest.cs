@@ -25,7 +25,7 @@ public abstract class BaseTest
         Log.Info($"BAT DAU - trinh duyet {cfg.Browser}, headless={cfg.Headless}");
 
         driver = DriverFactory.Create(cfg);
-        driver.Navigate().GoToUrl(cfg.BaseUrl);
+        DieuHuong.Mo(driver, cfg.BaseUrl);
         Log.Info($"Da mo {cfg.BaseUrl}");
     }
 

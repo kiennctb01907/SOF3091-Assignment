@@ -9,7 +9,9 @@ public class TestConfig
     public string BaseUrl { get; set; } = "";
     public string Browser { get; set; } = "chrome";
     public int TimeoutSeconds { get; set; } = 10;
+    public int PageLoadSeconds { get; set; } = 30;
     public bool Headless { get; set; }
+    public bool LoadImages { get; set; } = true;   // false = khong tai anh, cac test hien tai khong kiem tra anh
     public int WindowWidth { get; set; } = 1366;
     public int WindowHeight { get; set; } = 900;
 

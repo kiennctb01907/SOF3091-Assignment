@@ -8,6 +8,8 @@ namespace FirstTests.Pages;
 /// </summary>
 public class RegisterPage : BasePage
 {
+    private readonly By formDangKy = By.CssSelector("form[action='/Login/Register']");
+
     public RegisterPage(IWebDriver driver) : base(driver) { }
 
     // Cac o tren form dang ky deu co id trung ten truong (FullName, Email, Phone)
@@ -18,6 +20,7 @@ public class RegisterPage : BasePage
     {
         MoDuongDan("Login/Register");
         Tim(ONhap("FullName"));
+        ChoGanKiemTraForm(formDangKy);
         return this;
     }
 

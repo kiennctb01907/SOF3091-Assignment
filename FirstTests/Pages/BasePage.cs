@@ -1,4 +1,5 @@
 using FirstTests.Config;
+using FirstTests.Core;
 using FirstTests.Utilities;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
@@ -78,8 +79,16 @@ public abstract class BasePage
     {
         string url = $"{cfg.BaseUrl.TrimEnd('/')}/{duongDan}";
         Log.Info($"Mo {url}");
-        driver.Navigate().GoToUrl(url);
+        DieuHuong.Mo(driver, url);
     }
+
+    /// <summary>
+    /// Cho jquery-validate gan vao form. Phai cho buoc nay truoc khi bam nut gui, neu khong form
+    /// thieu du lieu co the bi gui len may chu thay vi bi chan tren trinh duyet.
+    /// </summary>
+    protected void ChoGanKiemTraForm(By form) =>
+        wait.Until(d => (bool)((IJavaScriptExecutor)d).ExecuteScript(
+            "return !!(window.jQuery && jQuery(arguments[0]).data('validator'));", d.FindElement(form))!);
 
     /// <summary>
     /// Cho trang kiem tra xong mot o SAU KHI ROI O DO (jquery-validate dat aria-invalid la true hoac false).

@@ -6,6 +6,7 @@ namespace FirstTests.Pages;
 public class LoginPage : BasePage
 {
     // ===== Locator: day la NOI DUY NHAT khai bao locator cua trang dang nhap =====
+    private readonly By formDangNhap = By.CssSelector("form[action='/Login/Login']");
     private readonly By oEmail = By.Id("Email");
     private readonly By oMatKhau = By.Id("Password");
     private readonly By nutDangNhap = By.CssSelector("form[action='/Login/Login'] button[type='submit']");
@@ -18,6 +19,7 @@ public class LoginPage : BasePage
     {
         MoDuongDan("Login/Login");
         Tim(nutDangNhap);
+        ChoGanKiemTraForm(formDangNhap);
         return this;
     }
 
