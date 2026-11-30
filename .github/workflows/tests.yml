@@ -1,0 +1,46 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build
+        run: dotnet build FirstTests/FirstTests.csproj
+
+      - name: Chay test (Chrome headless)
+        env:
+          TEST_Headless: "true"
+          # Chua dat 2 secret nay thi cac ca can tai khoan tu bo qua
+          TEST_LoginEmail: ${{ secrets.TEST_LOGIN_EMAIL }}
+          TEST_LoginPassword: ${{ secrets.TEST_LOGIN_PASSWORD }}
+        run: >
+          dotnet test FirstTests/FirstTests.csproj --no-build
+          --logger "console;verbosity=normal"
+          --logger "trx;LogFileName=ketqua.trx"
+          --logger "html;LogFileName=baocao.html"
+          --results-directory ./ketqua
+
+      # Anh chup khi test rot KHONG dua len vi repo public, anh co the lo email dang nhap
+      - name: Luu bao cao
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bao-cao-test
+          path: ketqua/ketqua.trx
+          if-no-files-found: warn
