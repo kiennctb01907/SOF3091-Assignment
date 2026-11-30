@@ -2,5 +2,5 @@
 // Moi lop co driver rieng (field thuong trong BaseTest) nen khong dung chung trinh duyet.
 [assembly: Parallelizable(ParallelScope.Fixtures)]
 
-// So luong toi da cung luc. May co 12 nhan nhung de 4 cho do nang may (moi luong la mot Chrome).
-[assembly: LevelOfParallelism(4)]
+// So luong toi da cung luc. De 2 vi hosting cua web cham, mo nhieu Chrome cung luc de bi het thoi gian cho.
+[assembly: LevelOfParallelism(2)]

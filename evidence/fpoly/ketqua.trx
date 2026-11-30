@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="5351a629-32c4-4cca-81bb-ef0943d01663" name="ket-qua" runUser="nhom1" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-01T00:49:04.5202421+07:00" queuing="2026-12-01T00:49:04.5202425+07:00" start="2026-12-01T00:48:58.7434557+07:00" finish="2026-12-01T00:50:58.5338257+07:00" />
+  <TestSettings name="default" id="9d0bd060-bc6a-4fd7-8f44-bec825029131">
+    <Deployment runDeploymentRoot="ket-qua" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="1a402e33-2766-42fd-86d1-3bee81e7bc88" testId="8256d091-831e-97fb-8320-5bdc78dd5e0e" testName="DangKy_Bien_DienThoai_11So" computerName="may-test" duration="00:00:10.6985949" startTime="2026-12-01T00:50:10.2796994+07:00" endTime="2026-12-01T00:50:20.9782937+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1a402e33-2766-42fd-86d1-3bee81e7bc88" />
+    <UnitTestResult executionId="49c57796-030f-47a4-99f9-3c269734e8d3" testId="25c3cc7e-af1d-d46d-c582-d259c326bc6c" testName="TabDangChieu_SoPhimKhopVoiSoTrenTab" computerName="may-test" duration="00:00:08.4690080" startTime="2026-12-01T00:49:35.5919979+07:00" endTime="2026-12-01T00:49:44.0610049+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="49c57796-030f-47a4-99f9-3c269734e8d3" />
+    <UnitTestResult executionId="48ab6aa9-6eaf-4f43-b2d0-6b59fbc32d43" testId="c778d89d-c87c-2cc0-a8aa-36d23d1bd525" testName="KhongCho_DemNgaySauKhiChonPhim" computerName="may-test" duration="00:00:00.0003860" startTime="2026-12-01T00:49:52.8307595+07:00" endTime="2026-12-01T00:49:52.8311450+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="48ab6aa9-6eaf-4f43-b2d0-6b59fbc32d43">
+      <Output>
+        <StdOut>Dung de chung minh loi dong bo (Y3). Chay thu cong bang --filter.</StdOut>
+        <ErrorInfo>
+          <Message>Dung de chung minh loi dong bo (Y3). Chay thu cong bang --filter.</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="cd000a68-cd72-4e9c-9275-3eebf0a32681" testId="cd7e9b64-44df-6db9-94f0-ad06657680c5" testName="DangNhap_Bien_EmailRatNgan" computerName="may-test" duration="00:00:10.7215779" startTime="2026-12-01T00:50:36.6739723+07:00" endTime="2026-12-01T00:50:47.3955495+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cd000a68-cd72-4e9c-9275-3eebf0a32681" />
+    <UnitTestResult executionId="daa19255-d217-4f68-80a3-02175ac97394" testId="47e637ce-bb4b-84bb-a573-1dcaa47be723" testName="DangKy_Bien_DienThoai_12So" computerName="may-test" duration="00:00:08.7773489" startTime="2026-12-01T00:50:17.0497740+07:00" endTime="2026-12-01T00:50:25.8271226+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="daa19255-d217-4f68-80a3-02175ac97394" />
+    <UnitTestResult executionId="c30c16f5-53ef-442d-ab1d-cb158b3a0889" testId="9e487735-74c5-0382-94e5-4f8787d199b8" testName="CoCho_NgayTaiXong_ChonDuocNgay" computerName="may-test" duration="00:00:08.7691670" startTime="2026-12-01T00:49:44.0615530+07:00" endTime="2026-12-01T00:49:52.8307190+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c30c16f5-53ef-442d-ab1d-cb158b3a0889" />
+    <UnitTestResult executionId="8159a65c-2173-4930-87d4-54e4f6754f3b" testId="ea99b710-3172-329c-e10e-646e60f77dc3" testName="MoTrangChu_TieuDeLaFPolyCinema" computerName="may-test" duration="00:00:05.3051660" startTime="2026-12-01T00:48:59.1785094+07:00" endTime="2026-12-01T00:49:04.4836282+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8159a65c-2173-4930-87d4-54e4f6754f3b">
+      <Output>
+        <StdOut>Tieu de trang: Trang chủ · FPoly Cinema</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="79c9d959-72ef-4c86-9325-26431b7967a6" testId="7954c40e-a9c9-bd35-7dd6-18a0b416a7d0" testName="DangKy_Bien_DienThoai_9So" computerName="may-test" duration="00:00:11.8591270" startTime="2026-12-01T00:49:58.4205453+07:00" endTime="2026-12-01T00:50:10.2796721+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="79c9d959-72ef-4c86-9325-26431b7967a6" />
+    <UnitTestResult executionId="30746bd8-2134-4773-889c-045c3a369c72" testId="290ed3af-8932-e6d5-349b-b856594169ff" testName="DangNhapHopLe_RoiKhoiTrangDangNhap" computerName="may-test" duration="00:00:04.6253430" startTime="2026-12-01T00:49:10.7011254+07:00" endTime="2026-12-01T00:49:15.3264670+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="30746bd8-2134-4773-889c-045c3a369c72">
+      <Output>
+        <StdOut>Chua dat TEST_LoginEmail va TEST_LoginPassword nen bo qua ca nay.</StdOut>
+        <ErrorInfo>
+          <Message>Chua dat TEST_LoginEmail va TEST_LoginPassword nen bo qua ca nay.</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="31e908b2-610b-42c4-a809-aa99386291a7" testId="f050c984-ba2b-2c72-082a-e37ea7819fe3" testName="DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat" computerName="may-test" duration="00:00:10.7167650" startTime="2026-12-01T00:49:36.1787605+07:00" endTime="2026-12-01T00:49:46.8955240+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="31e908b2-610b-42c4-a809-aa99386291a7" />
+    <UnitTestResult executionId="0d5778cc-02ee-4ea0-a33e-cd1b80ec80e3" testId="f195ec7b-1250-9ae0-9d43-a1bc15276d2f" testName="ChonPhimNgaySuat_NutMuaVeSang" computerName="may-test" duration="00:00:11.9663280" startTime="2026-12-01T00:49:19.0372227+07:00" endTime="2026-12-01T00:49:31.0035498+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0d5778cc-02ee-4ea0-a33e-cd1b80ec80e3" />
+    <UnitTestResult executionId="e8d36dc0-ea02-4b64-a794-fca97388452f" testId="e79ab3dc-09c9-8b32-1da5-7c1bf9969326" testName="DangKy_Loi_Email_ThieuTenMien" computerName="may-test" duration="00:00:10.8467570" startTime="2026-12-01T00:50:25.8271513+07:00" endTime="2026-12-01T00:50:36.6739077+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e8d36dc0-ea02-4b64-a794-fca97388452f" />
+    <UnitTestResult executionId="38a711ea-3a98-4b9e-9874-359233471b88" testId="e89732f5-0e77-d213-e85e-3b28f3200dcd" testName="DangNhap_Bien_EmailTrong" computerName="may-test" duration="00:00:12.3006940" startTime="2026-12-01T00:50:40.4695077+07:00" endTime="2026-12-01T00:50:52.7702007+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="38a711ea-3a98-4b9e-9874-359233471b88" />
+    <UnitTestResult executionId="5a2499ac-2b30-46a4-bbc6-0f80153dbe8a" testId="6a231155-d3fc-ff30-000c-896cc0bc01f0" testName="MuaVeNhanh_MoTrangDatVeDungPhim" computerName="may-test" duration="00:00:11.1532410" startTime="2026-12-01T00:49:46.8955638+07:00" endTime="2026-12-01T00:49:58.0488046+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5a2499ac-2b30-46a4-bbc6-0f80153dbe8a" />
+    <UnitTestResult executionId="fe44db5d-6b23-4c71-8beb-93e2de6b2a34" testId="d6beb7fb-9285-928d-813c-ab2c49bade28" testName="DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap" computerName="may-test" duration="00:00:03.7101630" startTime="2026-12-01T00:49:15.3266817+07:00" endTime="2026-12-01T00:49:19.0368435+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe44db5d-6b23-4c71-8beb-93e2de6b2a34">
+      <Output>
+        <StdOut>Chua dat TEST_LoginEmail va TEST_LoginPassword nen bo qua ca nay.</StdOut>
+        <ErrorInfo>
+          <Message>Chua dat TEST_LoginEmail va TEST_LoginPassword nen bo qua ca nay.</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2fa580bb-9a91-4276-badd-13755e7ae2b8" testId="cb0333e9-4eb6-4617-8787-adbc8f913270" testName="DangNhap_Loi_ThieuTenMien" computerName="may-test" duration="00:00:04.7854990" startTime="2026-12-01T00:50:52.7702280+07:00" endTime="2026-12-01T00:50:57.5557266+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2fa580bb-9a91-4276-badd-13755e7ae2b8" />
+    <UnitTestResult executionId="3c8fc1f9-6db5-4768-a028-9f3397385056" testId="be3c04f3-2ecc-8ad0-121b-ca5e1f6df392" testName="DangKy_Thuong_DienThoai_10So" computerName="may-test" duration="00:00:05.5893380" startTime="2026-12-01T00:49:52.8311825+07:00" endTime="2026-12-01T00:49:58.4205196+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c8fc1f9-6db5-4768-a028-9f3397385056" />
+    <UnitTestResult executionId="ffe54a91-053f-466d-aa9b-7ea5728d7b13" testId="6dc72173-74ff-8f8c-8a12-8d3a9a277a1a" testName="DangNhap_Loi_ThieuACong" computerName="may-test" duration="00:00:11.0861160" startTime="2026-12-01T00:50:47.3955995+07:00" endTime="2026-12-01T00:50:58.4817146+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ffe54a91-053f-466d-aa9b-7ea5728d7b13" />
+    <UnitTestResult executionId="69931d8b-9a6a-425f-925f-bd43c9decde1" testId="164321eb-35a7-ed07-a199-1cf2b66fb9c1" testName="LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau" computerName="may-test" duration="00:00:10.2088360" startTime="2026-12-01T00:49:15.4642793+07:00" endTime="2026-12-01T00:49:25.6731142+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="69931d8b-9a6a-425f-925f-bd43c9decde1" />
+    <UnitTestResult executionId="3cf1e400-1e2e-4907-a811-9bbc9df794e3" testId="554bce87-46bd-f713-5716-1dbf6e69d973" testName="DangNhap_Thuong_EmailHopLe" computerName="may-test" duration="00:00:08.5799850" startTime="2026-12-01T00:50:31.8894922+07:00" endTime="2026-12-01T00:50:40.4694770+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3cf1e400-1e2e-4907-a811-9bbc9df794e3" />
+    <UnitTestResult executionId="28851e91-c4e1-4984-b712-4bd208325e60" testId="21b1e902-be1f-4ced-7afb-2e54a3374a28" testName="DangKy_Bien_DienThoai_8So" computerName="may-test" duration="00:00:05.8091500" startTime="2026-12-01T00:50:11.2405945+07:00" endTime="2026-12-01T00:50:17.0497445+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="28851e91-c4e1-4984-b712-4bd208325e60" />
+    <UnitTestResult executionId="9ebf4152-2379-417d-a0f7-4e94ba9a3504" testId="80e78c6d-8cd8-a0d0-9ede-67826cd4632d" testName="DangKy_Thuong_HoTen" computerName="may-test" duration="00:00:13.1916970" startTime="2026-12-01T00:49:58.0488542+07:00" endTime="2026-12-01T00:50:11.2405507+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ebf4152-2379-417d-a0f7-4e94ba9a3504" />
+    <UnitTestResult executionId="cb8523be-7b6f-45e8-b5c2-807619dcd76b" testId="b9bf408e-901d-21f5-59d7-405a5d226489" testName="BamDangNhapTrenTrangChu_MoTrangDangNhap" computerName="may-test" duration="00:00:11.5225690" startTime="2026-12-01T00:48:59.1785100+07:00" endTime="2026-12-01T00:49:10.7010780+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb8523be-7b6f-45e8-b5c2-807619dcd76b" />
+    <UnitTestResult executionId="a0f2f8a8-bdd5-4413-8af0-499a982c3612" testId="bf2c1e0f-dd6d-5518-22db-f566eaad8182" testName="BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong" computerName="may-test" duration="00:00:10.9788480" startTime="2026-12-01T00:49:04.4853825+07:00" endTime="2026-12-01T00:49:15.4642297+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a0f2f8a8-bdd5-4413-8af0-499a982c3612" />
+    <UnitTestResult executionId="80aec4fb-00b4-435b-9e86-08214ef7643c" testId="a32778a5-7b6d-5ac6-ceac-6bfed7bf03ca" testName="DangKy_Loi_DienThoai_CoChu" computerName="may-test" duration="00:00:10.9111380" startTime="2026-12-01T00:50:20.9783193+07:00" endTime="2026-12-01T00:50:31.8894569+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="80aec4fb-00b4-435b-9e86-08214ef7643c" />
+    <UnitTestResult executionId="fe6ce456-f623-41d1-aaaa-a0f6486c5e1b" testId="5f71e6da-718e-67e9-fe2e-93110b531717" testName="MoPhimDauTien_TrangChiTietDungTenPhim" computerName="may-test" duration="00:00:09.9188140" startTime="2026-12-01T00:49:25.6731521+07:00" endTime="2026-12-01T00:49:35.5919652+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe6ce456-f623-41d1-aaaa-a0f6486c5e1b" />
+    <UnitTestResult executionId="eb773c23-411d-4378-922c-d26aa82e8d97" testId="63aa48ca-9297-8a8b-2604-8ebd193eb599" testName="ChuaChonGi_NutMuaVeBiKhoa" computerName="may-test" duration="00:00:05.1751340" startTime="2026-12-01T00:49:31.0035828+07:00" endTime="2026-12-01T00:49:36.1787153+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eb773c23-411d-4378-922c-d26aa82e8d97" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="DangKy_Bien_DienThoai_8So" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="21b1e902-be1f-4ced-7afb-2e54a3374a28">
+      <Execution id="28851e91-c4e1-4984-b712-4bd208325e60" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.ValidationTests" name="DangKy_Bien_DienThoai_8So" />
+    </UnitTest>
+    <UnitTest name="DangKy_Loi_Email_ThieuTenMien" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="e79ab3dc-09c9-8b32-1da5-7c1bf9969326">
+      <Execution id="e8d36dc0-ea02-4b64-a794-fca97388452f" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.ValidationTests" name="DangKy_Loi_Email_ThieuTenMien" />
+    </UnitTest>
+    <UnitTest name="ChonPhimNgaySuat_NutMuaVeSang" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="f195ec7b-1250-9ae0-9d43-a1bc15276d2f">
+      <Execution id="0d5778cc-02ee-4ea0-a33e-cd1b80ec80e3" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.QuickBuyTests" name="ChonPhimNgaySuat_NutMuaVeSang" />
+    </UnitTest>
+    <UnitTest name="DangNhap_Thuong_EmailHopLe" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="554bce87-46bd-f713-5716-1dbf6e69d973">
+      <Execution id="3cf1e400-1e2e-4907-a811-9bbc9df794e3" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.ValidationTests" name="DangNhap_Thuong_EmailHopLe" />
+    </UnitTest>
+    <UnitTest name="TabDangChieu_SoPhimKhopVoiSoTrenTab" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="25c3cc7e-af1d-d46d-c582-d259c326bc6c">
+      <Execution id="49c57796-030f-47a4-99f9-3c269734e8d3" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.MovieTests" name="TabDangChieu_SoPhimKhopVoiSoTrenTab" />
+    </UnitTest>
+    <UnitTest name="ChuaChonGi_NutMuaVeBiKhoa" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="63aa48ca-9297-8a8b-2604-8ebd193eb599">
+      <Execution id="eb773c23-411d-4378-922c-d26aa82e8d97" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.QuickBuyTests" name="ChuaChonGi_NutMuaVeBiKhoa" />
+    </UnitTest>
+    <UnitTest name="DangNhap_Loi_ThieuTenMien" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="cb0333e9-4eb6-4617-8787-adbc8f913270">
+      <Execution id="2fa580bb-9a91-4276-badd-13755e7ae2b8" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.ValidationTests" name="DangNhap_Loi_ThieuTenMien" />
+    </UnitTest>
+    <UnitTest name="MoTrangChu_TieuDeLaFPolyCinema" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="ea99b710-3172-329c-e10e-646e60f77dc3">
+      <Execution id="8159a65c-2173-4930-87d4-54e4f6754f3b" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.FirstTest" name="MoTrangChu_TieuDeLaFPolyCinema" />
+    </UnitTest>
+    <UnitTest name="DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="f050c984-ba2b-2c72-082a-e37ea7819fe3">
+      <Execution id="31e908b2-610b-42c4-a809-aa99386291a7" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.QuickBuyTests" name="DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat" />
+    </UnitTest>
+    <UnitTest name="MuaVeNhanh_MoTrangDatVeDungPhim" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="6a231155-d3fc-ff30-000c-896cc0bc01f0">
+      <Execution id="5a2499ac-2b30-46a4-bbc6-0f80153dbe8a" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.QuickBuyTests" name="MuaVeNhanh_MoTrangDatVeDungPhim" />
+    </UnitTest>
+    <UnitTest name="DangKy_Bien_DienThoai_11So" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="8256d091-831e-97fb-8320-5bdc78dd5e0e">
+      <Execution id="1a402e33-2766-42fd-86d1-3bee81e7bc88" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.ValidationTests" name="DangKy_Bien_DienThoai_11So" />
+    </UnitTest>
+    <UnitTest name="BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="bf2c1e0f-dd6d-5518-22db-f566eaad8182">
+      <Execution id="a0f2f8a8-bdd5-4413-8af0-499a982c3612" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.MovieTests" name="BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong" />
+    </UnitTest>
+    <UnitTest name="DangKy_Bien_DienThoai_12So" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="47e637ce-bb4b-84bb-a573-1dcaa47be723">
+      <Execution id="daa19255-d217-4f68-80a3-02175ac97394" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.ValidationTests" name="DangKy_Bien_DienThoai_12So" />
+    </UnitTest>
+    <UnitTest name="LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="164321eb-35a7-ed07-a199-1cf2b66fb9c1">
+      <Execution id="69931d8b-9a6a-425f-925f-bd43c9decde1" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.MovieTests" name="LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau" />
+    </UnitTest>
+    <UnitTest name="BamDangNhapTrenTrangChu_MoTrangDangNhap" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="b9bf408e-901d-21f5-59d7-405a5d226489">
+      <Execution id="cb8523be-7b6f-45e8-b5c2-807619dcd76b" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.LoginTests" name="BamDangNhapTrenTrangChu_MoTrangDangNhap" />
+    </UnitTest>
+    <UnitTest name="DangKy_Bien_DienThoai_9So" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="7954c40e-a9c9-bd35-7dd6-18a0b416a7d0">
+      <Execution id="79c9d959-72ef-4c86-9325-26431b7967a6" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.ValidationTests" name="DangKy_Bien_DienThoai_9So" />
+    </UnitTest>
+    <UnitTest name="DangNhap_Bien_EmailRatNgan" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="cd7e9b64-44df-6db9-94f0-ad06657680c5">
+      <Execution id="cd000a68-cd72-4e9c-9275-3eebf0a32681" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.ValidationTests" name="DangNhap_Bien_EmailRatNgan" />
+    </UnitTest>
+    <UnitTest name="DangNhapHopLe_RoiKhoiTrangDangNhap" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="290ed3af-8932-e6d5-349b-b856594169ff">
+      <Execution id="30746bd8-2134-4773-889c-045c3a369c72" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.LoginTests" name="DangNhapHopLe_RoiKhoiTrangDangNhap" />
+    </UnitTest>
+    <UnitTest name="DangNhap_Bien_EmailTrong" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="e89732f5-0e77-d213-e85e-3b28f3200dcd">
+      <Execution id="38a711ea-3a98-4b9e-9874-359233471b88" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.ValidationTests" name="DangNhap_Bien_EmailTrong" />
+    </UnitTest>
+    <UnitTest name="MoPhimDauTien_TrangChiTietDungTenPhim" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="5f71e6da-718e-67e9-fe2e-93110b531717">
+      <Execution id="fe6ce456-f623-41d1-aaaa-a0f6486c5e1b" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.MovieTests" name="MoPhimDauTien_TrangChiTietDungTenPhim" />
+    </UnitTest>
+    <UnitTest name="KhongCho_DemNgaySauKhiChonPhim" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="c778d89d-c87c-2cc0-a8aa-36d23d1bd525">
+      <Execution id="48ab6aa9-6eaf-4f43-b2d0-6b59fbc32d43" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.WaitTests" name="KhongCho_DemNgaySauKhiChonPhim" />
+    </UnitTest>
+    <UnitTest name="DangKy_Thuong_DienThoai_10So" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="be3c04f3-2ecc-8ad0-121b-ca5e1f6df392">
+      <Execution id="3c8fc1f9-6db5-4768-a028-9f3397385056" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.ValidationTests" name="DangKy_Thuong_DienThoai_10So" />
+    </UnitTest>
+    <UnitTest name="CoCho_NgayTaiXong_ChonDuocNgay" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="9e487735-74c5-0382-94e5-4f8787d199b8">
+      <Execution id="c30c16f5-53ef-442d-ab1d-cb158b3a0889" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.WaitTests" name="CoCho_NgayTaiXong_ChonDuocNgay" />
+    </UnitTest>
+    <UnitTest name="DangKy_Thuong_HoTen" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="80e78c6d-8cd8-a0d0-9ede-67826cd4632d">
+      <Execution id="9ebf4152-2379-417d-a0f7-4e94ba9a3504" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.ValidationTests" name="DangKy_Thuong_HoTen" />
+    </UnitTest>
+    <UnitTest name="DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="d6beb7fb-9285-928d-813c-ab2c49bade28">
+      <Execution id="fe44db5d-6b23-4c71-8beb-93e2de6b2a34" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.LoginTests" name="DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap" />
+    </UnitTest>
+    <UnitTest name="DangNhap_Loi_ThieuACong" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="6dc72173-74ff-8f8c-8a12-8d3a9a277a1a">
+      <Execution id="ffe54a91-053f-466d-aa9b-7ea5728d7b13" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.ValidationTests" name="DangNhap_Loi_ThieuACong" />
+    </UnitTest>
+    <UnitTest name="DangKy_Loi_DienThoai_CoChu" storage="firsttests\bin\debug\net8.0\firsttests.dll" id="a32778a5-7b6d-5ac6-ceac-6bfed7bf03ca">
+      <Execution id="80aec4fb-00b4-435b-9e86-08214ef7643c" />
+      <TestMethod codeBase="FirstTests\bin\Debug\net8.0\FirstTests.dll" adapterTypeName="executor://nunit3testexecutor/" className="FirstTests.Tests.ValidationTests" name="DangKy_Loi_DienThoai_CoChu" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="8256d091-831e-97fb-8320-5bdc78dd5e0e" executionId="1a402e33-2766-42fd-86d1-3bee81e7bc88" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="25c3cc7e-af1d-d46d-c582-d259c326bc6c" executionId="49c57796-030f-47a4-99f9-3c269734e8d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c778d89d-c87c-2cc0-a8aa-36d23d1bd525" executionId="48ab6aa9-6eaf-4f43-b2d0-6b59fbc32d43" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cd7e9b64-44df-6db9-94f0-ad06657680c5" executionId="cd000a68-cd72-4e9c-9275-3eebf0a32681" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="47e637ce-bb4b-84bb-a573-1dcaa47be723" executionId="daa19255-d217-4f68-80a3-02175ac97394" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9e487735-74c5-0382-94e5-4f8787d199b8" executionId="c30c16f5-53ef-442d-ab1d-cb158b3a0889" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ea99b710-3172-329c-e10e-646e60f77dc3" executionId="8159a65c-2173-4930-87d4-54e4f6754f3b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7954c40e-a9c9-bd35-7dd6-18a0b416a7d0" executionId="79c9d959-72ef-4c86-9325-26431b7967a6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="290ed3af-8932-e6d5-349b-b856594169ff" executionId="30746bd8-2134-4773-889c-045c3a369c72" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f050c984-ba2b-2c72-082a-e37ea7819fe3" executionId="31e908b2-610b-42c4-a809-aa99386291a7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f195ec7b-1250-9ae0-9d43-a1bc15276d2f" executionId="0d5778cc-02ee-4ea0-a33e-cd1b80ec80e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e79ab3dc-09c9-8b32-1da5-7c1bf9969326" executionId="e8d36dc0-ea02-4b64-a794-fca97388452f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e89732f5-0e77-d213-e85e-3b28f3200dcd" executionId="38a711ea-3a98-4b9e-9874-359233471b88" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6a231155-d3fc-ff30-000c-896cc0bc01f0" executionId="5a2499ac-2b30-46a4-bbc6-0f80153dbe8a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d6beb7fb-9285-928d-813c-ab2c49bade28" executionId="fe44db5d-6b23-4c71-8beb-93e2de6b2a34" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cb0333e9-4eb6-4617-8787-adbc8f913270" executionId="2fa580bb-9a91-4276-badd-13755e7ae2b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="be3c04f3-2ecc-8ad0-121b-ca5e1f6df392" executionId="3c8fc1f9-6db5-4768-a028-9f3397385056" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6dc72173-74ff-8f8c-8a12-8d3a9a277a1a" executionId="ffe54a91-053f-466d-aa9b-7ea5728d7b13" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="164321eb-35a7-ed07-a199-1cf2b66fb9c1" executionId="69931d8b-9a6a-425f-925f-bd43c9decde1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="554bce87-46bd-f713-5716-1dbf6e69d973" executionId="3cf1e400-1e2e-4907-a811-9bbc9df794e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="21b1e902-be1f-4ced-7afb-2e54a3374a28" executionId="28851e91-c4e1-4984-b712-4bd208325e60" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="80e78c6d-8cd8-a0d0-9ede-67826cd4632d" executionId="9ebf4152-2379-417d-a0f7-4e94ba9a3504" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b9bf408e-901d-21f5-59d7-405a5d226489" executionId="cb8523be-7b6f-45e8-b5c2-807619dcd76b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bf2c1e0f-dd6d-5518-22db-f566eaad8182" executionId="a0f2f8a8-bdd5-4413-8af0-499a982c3612" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a32778a5-7b6d-5ac6-ceac-6bfed7bf03ca" executionId="80aec4fb-00b4-435b-9e86-08214ef7643c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5f71e6da-718e-67e9-fe2e-93110b531717" executionId="fe6ce456-f623-41d1-aaaa-a0f6486c5e1b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="63aa48ca-9297-8a8b-2604-8ebd193eb599" executionId="eb773c23-411d-4378-922c-d26aa82e8d97" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="27" executed="24" passed="24" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.5.0.0: Test execution started&#xD;
+Running all tests in FirstTests\bin\Debug\net8.0\FirstTests.dll&#xD;
+   NUnit3TestExecutor discovered 26 of 27 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+[2026-12-01 00:48:59.194] [INFO ] [T14] [MoTrangChu_TieuDeLaFPolyCinema] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:48:59.194] [INFO ] [T15] [BamDangNhapTrenTrangChu_MoTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:04.307] [INFO ] [T15] [BamDangNhapTrenTrangChu_MoTrangDangNhap] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:04.323] [INFO ] [T15] [BamDangNhapTrenTrangChu_MoTrangDangNhap] Bam By.CssSelector: header a[href^='/Login/Login']&#xD;
+[2026-12-01 00:49:04.367] [INFO ] [T14] [MoTrangChu_TieuDeLaFPolyCinema] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:04.378] [INFO ] [T14] [MoTrangChu_TieuDeLaFPolyCinema] OK - xong sau 5.2s&#xD;
+[2026-12-01 00:49:04.485] [INFO ] [T14] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:10.132] [INFO ] [T14] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:10.133] [INFO ] [T14] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] Mo https://fpolycinema.runasp.net/menu&#xD;
+[2026-12-01 00:49:10.599] [INFO ] [T15] [BamDangNhapTrenTrangChu_MoTrangDangNhap] OK - xong sau 11.4s&#xD;
+[2026-12-01 00:49:10.701] [INFO ] [T15] [DangNhapHopLe_RoiKhoiTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:15.016] [INFO ] [T14] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] Bam By.CssSelector: .filter-chip[href='/menu?categoryId=4']&#xD;
+[2026-12-01 00:49:15.202] [INFO ] [T15] [DangNhapHopLe_RoiKhoiTrangDangNhap] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:15.217] [INFO ] [T15] [DangNhapHopLe_RoiKhoiTrangDangNhap] OK - xong sau 4.5s&#xD;
+DangNhapHopLe_RoiKhoiTrangDangNhap: Chua dat TEST_LoginEmail va TEST_LoginPassword nen bo qua ca nay.&#xD;
+Test 'DangNhapHopLe_RoiKhoiTrangDangNhap' was skipped in the test run.&#xD;
+[2026-12-01 00:49:15.326] [INFO ] [T15] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:15.365] [INFO ] [T14] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] OK - xong sau 10.9s&#xD;
+[2026-12-01 00:49:15.464] [INFO ] [T14] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:18.945] [INFO ] [T15] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:18.946] [INFO ] [T15] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] OK - xong sau 3.6s&#xD;
+DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap: Chua dat TEST_LoginEmail va TEST_LoginPassword nen bo qua ca nay.&#xD;
+Test 'DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap' was skipped in the test run.&#xD;
+[2026-12-01 00:49:19.037] [INFO ] [T15] [ChonPhimNgaySuat_NutMuaVeSang] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:20.109] [INFO ] [T14] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:20.111] [INFO ] [T14] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] Mo https://fpolycinema.runasp.net/showtimes&#xD;
+[2026-12-01 00:49:24.382] [INFO ] [T15] [ChonPhimNgaySuat_NutMuaVeSang] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:25.119] [INFO ] [T14] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] Chon ngay 2026-12-01&#xD;
+[2026-12-01 00:49:25.564] [INFO ] [T14] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] OK - xong sau 10.1s&#xD;
+[2026-12-01 00:49:25.673] [INFO ] [T14] [MoPhimDauTien_TrangChiTietDungTenPhim] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:29.581] [INFO ] [T15] [ChonPhimNgaySuat_NutMuaVeSang] Chon By.Id: qb-movie = 8&#xD;
+[2026-12-01 00:49:30.063] [INFO ] [T14] [MoPhimDauTien_TrangChiTietDungTenPhim] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:30.064] [INFO ] [T14] [MoPhimDauTien_TrangChiTietDungTenPhim] Mo https://fpolycinema.runasp.net/movies?tab=now&#xD;
+[2026-12-01 00:49:30.192] [INFO ] [T15] [ChonPhimNgaySuat_NutMuaVeSang] Chon By.Id: qb-date = 2026-12-01&#xD;
+[2026-12-01 00:49:30.782] [INFO ] [T15] [ChonPhimNgaySuat_NutMuaVeSang] Chon By.Id: qb-time = 1423&#xD;
+[2026-12-01 00:49:30.875] [INFO ] [T15] [ChonPhimNgaySuat_NutMuaVeSang] OK - xong sau 11.8s&#xD;
+[2026-12-01 00:49:31.003] [INFO ] [T15] [ChuaChonGi_NutMuaVeBiKhoa] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:35.213] [INFO ] [T14] [MoPhimDauTien_TrangChiTietDungTenPhim] Bam By.CssSelector: .movie-card .title a&#xD;
+[2026-12-01 00:49:35.500] [INFO ] [T14] [MoPhimDauTien_TrangChiTietDungTenPhim] OK - xong sau 9.8s&#xD;
+[2026-12-01 00:49:35.592] [INFO ] [T14] [TabDangChieu_SoPhimKhopVoiSoTrenTab] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:36.069] [INFO ] [T15] [ChuaChonGi_NutMuaVeBiKhoa] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:36.087] [INFO ] [T15] [ChuaChonGi_NutMuaVeBiKhoa] OK - xong sau 5.1s&#xD;
+[2026-12-01 00:49:36.178] [INFO ] [T15] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:39.234] [INFO ] [T14] [TabDangChieu_SoPhimKhopVoiSoTrenTab] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:39.235] [INFO ] [T14] [TabDangChieu_SoPhimKhopVoiSoTrenTab] Mo https://fpolycinema.runasp.net/movies?tab=now&#xD;
+[2026-12-01 00:49:39.625] [INFO ] [T15] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:43.963] [INFO ] [T14] [TabDangChieu_SoPhimKhopVoiSoTrenTab] OK - xong sau 8.4s&#xD;
+[2026-12-01 00:49:44.061] [INFO ] [T14] [CoCho_NgayTaiXong_ChonDuocNgay] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:44.822] [INFO ] [T15] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Chon By.Id: qb-movie = 8&#xD;
+[2026-12-01 00:49:45.466] [INFO ] [T15] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Chon By.Id: qb-date = 2026-12-01&#xD;
+[2026-12-01 00:49:46.054] [INFO ] [T15] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Chon By.Id: qb-time = 1423&#xD;
+[2026-12-01 00:49:46.158] [INFO ] [T15] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Chon By.Id: qb-movie = 2&#xD;
+[2026-12-01 00:49:46.784] [INFO ] [T15] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] OK - xong sau 10.6s&#xD;
+[2026-12-01 00:49:46.895] [INFO ] [T15] [MuaVeNhanh_MoTrangDatVeDungPhim] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:47.389] [INFO ] [T14] [CoCho_NgayTaiXong_ChonDuocNgay] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:50.732] [INFO ] [T15] [MuaVeNhanh_MoTrangDatVeDungPhim] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:52.067] [INFO ] [T14] [CoCho_NgayTaiXong_ChonDuocNgay] Chon By.Id: qb-movie = 8&#xD;
+[2026-12-01 00:49:52.667] [INFO ] [T14] [CoCho_NgayTaiXong_ChonDuocNgay] Chon By.Id: qb-date = 2026-12-01&#xD;
+[2026-12-01 00:49:52.718] [INFO ] [T14] [CoCho_NgayTaiXong_ChonDuocNgay] OK - xong sau 8.7s&#xD;
+KhongCho_DemNgaySauKhiChonPhim: Dung de chung minh loi dong bo (Y3). Chay thu cong bang --filter.&#xD;
+[2026-12-01 00:49:52.831] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:55.410] [INFO ] [T15] [MuaVeNhanh_MoTrangDatVeDungPhim] Chon By.Id: qb-movie = 8&#xD;
+[2026-12-01 00:49:56.011] [INFO ] [T15] [MuaVeNhanh_MoTrangDatVeDungPhim] Chon By.Id: qb-date = 2026-12-01&#xD;
+[2026-12-01 00:49:56.260] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:49:56.261] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] Mo https://fpolycinema.runasp.net/Login/Register&#xD;
+[2026-12-01 00:49:56.603] [INFO ] [T15] [MuaVeNhanh_MoTrangDatVeDungPhim] Chon By.Id: qb-time = 1423&#xD;
+[2026-12-01 00:49:56.683] [INFO ] [T15] [MuaVeNhanh_MoTrangDatVeDungPhim] Bam By.CssSelector: [data-qb='go']&#xD;
+[2026-12-01 00:49:57.938] [INFO ] [T15] [MuaVeNhanh_MoTrangDatVeDungPhim] OK - xong sau 11.0s&#xD;
+[2026-12-01 00:49:58.049] [INFO ] [T15] [DangKy_Thuong_HoTen] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:49:58.217] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] Nhap vao By.Id: Phone&#xD;
+[2026-12-01 00:49:58.326] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] OK - xong sau 5.5s&#xD;
+[2026-12-01 00:49:58.420] [INFO ] [T14] [DangKy_Bien_DienThoai_9So] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:50:04.373] [INFO ] [T14] [DangKy_Bien_DienThoai_9So] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:50:04.374] [INFO ] [T14] [DangKy_Bien_DienThoai_9So] Mo https://fpolycinema.runasp.net/Login/Register&#xD;
+[2026-12-01 00:50:04.946] [INFO ] [T15] [DangKy_Thuong_HoTen] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:50:04.946] [INFO ] [T15] [DangKy_Thuong_HoTen] Mo https://fpolycinema.runasp.net/Login/Register&#xD;
+[2026-12-01 00:50:10.074] [INFO ] [T14] [DangKy_Bien_DienThoai_9So] Nhap vao By.Id: Phone&#xD;
+[2026-12-01 00:50:10.178] [INFO ] [T14] [DangKy_Bien_DienThoai_9So] OK - xong sau 11.8s&#xD;
+[2026-12-01 00:50:10.279] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:50:10.897] [INFO ] [T15] [DangKy_Thuong_HoTen] Nhap vao By.Id: FullName&#xD;
+[2026-12-01 00:50:11.061] [INFO ] [T15] [DangKy_Thuong_HoTen] OK - xong sau 13.0s&#xD;
+[2026-12-01 00:50:11.240] [INFO ] [T15] [DangKy_Bien_DienThoai_8So] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:50:14.533] [INFO ] [T15] [DangKy_Bien_DienThoai_8So] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:50:14.534] [INFO ] [T15] [DangKy_Bien_DienThoai_8So] Mo https://fpolycinema.runasp.net/Login/Register&#xD;
+[2026-12-01 00:50:15.076] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:50:15.077] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] Mo https://fpolycinema.runasp.net/Login/Register&#xD;
+[2026-12-01 00:50:16.819] [INFO ] [T15] [DangKy_Bien_DienThoai_8So] Nhap vao By.Id: Phone&#xD;
+[2026-12-01 00:50:16.941] [INFO ] [T15] [DangKy_Bien_DienThoai_8So] OK - xong sau 5.7s&#xD;
+[2026-12-01 00:50:17.049] [INFO ] [T15] [DangKy_Bien_DienThoai_12So] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:50:20.517] [INFO ] [T15] [DangKy_Bien_DienThoai_12So] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:50:20.518] [INFO ] [T15] [DangKy_Bien_DienThoai_12So] Mo https://fpolycinema.runasp.net/Login/Register&#xD;
+[2026-12-01 00:50:20.757] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] Nhap vao By.Id: Phone&#xD;
+[2026-12-01 00:50:20.869] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] OK - xong sau 10.6s&#xD;
+[2026-12-01 00:50:20.978] [INFO ] [T14] [DangKy_Loi_DienThoai_CoChu] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:50:25.231] [INFO ] [T14] [DangKy_Loi_DienThoai_CoChu] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:50:25.232] [INFO ] [T14] [DangKy_Loi_DienThoai_CoChu] Mo https://fpolycinema.runasp.net/Login/Register&#xD;
+[2026-12-01 00:50:25.623] [INFO ] [T15] [DangKy_Bien_DienThoai_12So] Nhap vao By.Id: Phone&#xD;
+[2026-12-01 00:50:25.738] [INFO ] [T15] [DangKy_Bien_DienThoai_12So] OK - xong sau 8.7s&#xD;
+[2026-12-01 00:50:25.827] [INFO ] [T15] [DangKy_Loi_Email_ThieuTenMien] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:50:30.462] [INFO ] [T15] [DangKy_Loi_Email_ThieuTenMien] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:50:30.462] [INFO ] [T15] [DangKy_Loi_Email_ThieuTenMien] Mo https://fpolycinema.runasp.net/Login/Register&#xD;
+[2026-12-01 00:50:31.656] [INFO ] [T14] [DangKy_Loi_DienThoai_CoChu] Nhap vao By.Id: Phone&#xD;
+[2026-12-01 00:50:31.779] [INFO ] [T14] [DangKy_Loi_DienThoai_CoChu] OK - xong sau 10.8s&#xD;
+[2026-12-01 00:50:31.889] [INFO ] [T14] [DangNhap_Thuong_EmailHopLe] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:50:35.047] [INFO ] [T14] [DangNhap_Thuong_EmailHopLe] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:50:35.048] [INFO ] [T14] [DangNhap_Thuong_EmailHopLe] Mo https://fpolycinema.runasp.net/Login/Login&#xD;
+[2026-12-01 00:50:36.445] [INFO ] [T15] [DangKy_Loi_Email_ThieuTenMien] Nhap vao By.Id: Email&#xD;
+[2026-12-01 00:50:36.579] [INFO ] [T15] [DangKy_Loi_Email_ThieuTenMien] OK - xong sau 10.8s&#xD;
+[2026-12-01 00:50:36.674] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:50:40.224] [INFO ] [T14] [DangNhap_Thuong_EmailHopLe] Nhap vao By.Id: Email&#xD;
+[2026-12-01 00:50:40.285] [INFO ] [T14] [DangNhap_Thuong_EmailHopLe] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']&#xD;
+[2026-12-01 00:50:40.362] [INFO ] [T14] [DangNhap_Thuong_EmailHopLe] OK - xong sau 8.5s&#xD;
+[2026-12-01 00:50:40.469] [INFO ] [T14] [DangNhap_Bien_EmailTrong] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:50:41.387] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:50:41.388] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] Mo https://fpolycinema.runasp.net/Login/Login&#xD;
+[2026-12-01 00:50:46.562] [INFO ] [T14] [DangNhap_Bien_EmailTrong] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:50:46.563] [INFO ] [T14] [DangNhap_Bien_EmailTrong] Mo https://fpolycinema.runasp.net/Login/Login&#xD;
+[2026-12-01 00:50:47.151] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] Nhap vao By.Id: Email&#xD;
+[2026-12-01 00:50:47.213] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']&#xD;
+[2026-12-01 00:50:47.291] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] OK - xong sau 10.6s&#xD;
+[2026-12-01 00:50:47.395] [INFO ] [T15] [DangNhap_Loi_ThieuACong] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:50:52.516] [INFO ] [T14] [DangNhap_Bien_EmailTrong] Nhap vao By.Id: Email&#xD;
+[2026-12-01 00:50:52.571] [INFO ] [T14] [DangNhap_Bien_EmailTrong] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']&#xD;
+[2026-12-01 00:50:52.646] [INFO ] [T15] [DangNhap_Loi_ThieuACong] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:50:52.647] [INFO ] [T15] [DangNhap_Loi_ThieuACong] Mo https://fpolycinema.runasp.net/Login/Login&#xD;
+[2026-12-01 00:50:52.667] [INFO ] [T14] [DangNhap_Bien_EmailTrong] OK - xong sau 12.2s&#xD;
+[2026-12-01 00:50:52.770] [INFO ] [T14] [DangNhap_Loi_ThieuTenMien] BAT DAU - trinh duyet chrome, headless=True&#xD;
+[2026-12-01 00:50:55.357] [INFO ] [T14] [DangNhap_Loi_ThieuTenMien] Da mo https://fpolycinema.runasp.net/&#xD;
+[2026-12-01 00:50:55.358] [INFO ] [T14] [DangNhap_Loi_ThieuTenMien] Mo https://fpolycinema.runasp.net/Login/Login&#xD;
+[2026-12-01 00:50:57.310] [INFO ] [T14] [DangNhap_Loi_ThieuTenMien] Nhap vao By.Id: Email&#xD;
+[2026-12-01 00:50:57.372] [INFO ] [T14] [DangNhap_Loi_ThieuTenMien] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']&#xD;
+[2026-12-01 00:50:57.456] [INFO ] [T14] [DangNhap_Loi_ThieuTenMien] OK - xong sau 4.7s&#xD;
+[2026-12-01 00:50:58.246] [INFO ] [T15] [DangNhap_Loi_ThieuACong] Nhap vao By.Id: Email&#xD;
+[2026-12-01 00:50:58.302] [INFO ] [T15] [DangNhap_Loi_ThieuACong] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']&#xD;
+[2026-12-01 00:50:58.383] [INFO ] [T15] [DangNhap_Loi_ThieuACong] OK - xong sau 11.0s&#xD;
+NUnit Adapter 4.5.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="may-test" outcome="Warning" timestamp="2026-12-01T00:49:04.4953910+07:00">
+        <Text>Tieu de trang: Trang chủ · FPoly Cinema&#xD;
+</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

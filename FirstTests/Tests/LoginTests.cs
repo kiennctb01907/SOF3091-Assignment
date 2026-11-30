@@ -3,33 +3,48 @@ using FirstTests.Pages;
 
 namespace FirstTests.Tests;
 
-/// <summary>Cac ca dang nhap co dinh (Y2). Bo du lieu dang nhap day du nam o DataDrivenLoginTests.</summary>
+/// <summary>
+/// Y2 - Dang nhap. Hai ca gui form dang nhap can tai khoan test, doc tu bien moi truong
+/// TEST_LoginEmail va TEST_LoginPassword; chua dat thi bo qua. Khong ghi tai khoan vao code hay JSON.
+/// </summary>
 [TestFixture, Category("Login")]
 public class LoginTests : BaseTest
 {
     [Test, Category("Smoke")]
-    public void DangNhapHopLe_VaoDuocTrangSanPham()
+    public void BamDangNhapTrenTrangChu_MoTrangDangNhap()
     {
-        var inventory = new LoginPage(driver).DangNhap("standard_user", "secret_sauce");
+        var loginPage = new HomePage(driver).MoTrangDangNhap();
 
-        Assert.That(inventory.DaHienThi(), Is.True);
-        Assert.That(inventory.UrlHienTai, Does.Contain("inventory.html"));
+        Assert.That(loginPage.CoFormDangNhap(), Is.True);
+        Assert.That(driver.Title, Is.EqualTo("Đăng nhập · FPoly Cinema"));
     }
 
-    [Test]
-    public void DangNhapSaiMatKhau_HienThongBaoLoi()
+    [Test, Category("CanTaiKhoan")]
+    public void DangNhapHopLe_RoiKhoiTrangDangNhap()
     {
-        var loginPage = new LoginPage(driver).DangNhapKhongThanhCong("standard_user", "sai_mat_khau");
+        BoQuaNeuChuaCoTaiKhoan();
 
-        Assert.That(loginPage.LayThongBaoLoi(), Does.Contain("Username and password do not match any user"));
-        Assert.That(loginPage.UrlHienTai, Is.EqualTo(cfg.BaseUrl));
+        var loginPage = new LoginPage(driver).MoTrang().DangNhap(cfg.LoginEmail, cfg.LoginPassword);
+
+        Assert.That(loginPage.CoFormDangNhap(), Is.False, "Dang nhap dung thi khong con form dang nhap");
+        Assert.That(loginPage.UrlHienTai, Does.Not.Contain("/Login/Login"));
     }
 
-    [Test]
-    public void DangNhapTaiKhoanBiKhoa_HienThongBaoLoi()
+    [Test, Category("CanTaiKhoan")]
+    public void DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap()
     {
-        var loginPage = new LoginPage(driver).DangNhapKhongThanhCong("locked_out_user", "secret_sauce");
+        BoQuaNeuChuaCoTaiKhoan();
 
-        Assert.That(loginPage.LayThongBaoLoi(), Does.Contain("this user has been locked out"));
+        // Email va mat khau ngau nhien nen khong dung vao tai khoan cua ai
+        string ngauNhien = Guid.NewGuid().ToString("N");
+        var loginPage = new LoginPage(driver).MoTrang().DangNhap($"{ngauNhien}@example.com", ngauNhien);
+
+        Assert.That(loginPage.CoFormDangNhap(), Is.True);
+    }
+
+    private void BoQuaNeuChuaCoTaiKhoan()
+    {
+        if (!cfg.CoTaiKhoanTest())
+            Assert.Ignore("Chua dat TEST_LoginEmail va TEST_LoginPassword nen bo qua ca nay.");
     }
 }

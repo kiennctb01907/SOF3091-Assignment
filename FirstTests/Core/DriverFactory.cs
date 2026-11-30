@@ -12,7 +12,14 @@ namespace FirstTests.Core;
 /// </summary>
 public static class DriverFactory
 {
-    public static IWebDriver Create(TestConfig cfg) => cfg.Browser.Trim().ToLowerInvariant() switch
+    public static IWebDriver Create(TestConfig cfg)
+    {
+        var driver = TaoTrinhDuyet(cfg);
+        driver.Manage().Timeouts().PageLoad = TimeSpan.FromSeconds(cfg.PageLoadSeconds);
+        return driver;
+    }
+
+    private static IWebDriver TaoTrinhDuyet(TestConfig cfg) => cfg.Browser.Trim().ToLowerInvariant() switch
     {
         "chrome" => new ChromeDriver(ChromeOpts(cfg)),
         "edge" => new EdgeDriver(EdgeOpts(cfg)),
@@ -23,27 +30,30 @@ public static class DriverFactory
 
     private static ChromeOptions ChromeOpts(TestConfig cfg)
     {
-        var o = new ChromeOptions();
+        var o = new ChromeOptions { PageLoadStrategy = PageLoadStrategy.Eager };   // khong cho tai het anh, font
         if (cfg.Headless) o.AddArgument("--headless=new");
         o.AddArgument($"--window-size={cfg.WindowWidth},{cfg.WindowHeight}");
         o.AddArgument("--disable-notifications");
+        if (!cfg.LoadImages) o.AddUserProfilePreference("profile.managed_default_content_settings.images", 2);
         return o;
     }
 
     private static EdgeOptions EdgeOpts(TestConfig cfg)
     {
-        var o = new EdgeOptions();
+        var o = new EdgeOptions { PageLoadStrategy = PageLoadStrategy.Eager };
         if (cfg.Headless) o.AddArgument("--headless=new");
         o.AddArgument($"--window-size={cfg.WindowWidth},{cfg.WindowHeight}");
+        if (!cfg.LoadImages) o.AddUserProfilePreference("profile.managed_default_content_settings.images", 2);
         return o;
     }
 
     private static FirefoxOptions FirefoxOpts(TestConfig cfg)
     {
-        var o = new FirefoxOptions();
+        var o = new FirefoxOptions { PageLoadStrategy = PageLoadStrategy.Eager };
         if (cfg.Headless) o.AddArgument("--headless");   // Firefox khong co "=new"
         o.AddArgument($"--width={cfg.WindowWidth}");
         o.AddArgument($"--height={cfg.WindowHeight}");
+        if (!cfg.LoadImages) o.SetPreference("permissions.default.image", 2);
         return o;
     }
 }

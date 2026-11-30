@@ -1,0 +1,325 @@
+> dotnet test --no-build --nologo --logger console;verbosity=normal
+
+Test run for FirstTests\bin\Debug\net8.0\FirstTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running all tests in FirstTests\bin\Debug\net8.0\FirstTests.dll
+   NUnit3TestExecutor discovered 26 of 27 NUnit test cases using Current Discovery mode, Non-Explicit run
+[2026-12-01 00:22:12.546] [INFO ] [T16] [BamDangNhapTrenTrangChu_MoTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:22:12.546] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:22:12.546] [INFO ] [T17] [ChonPhimNgaySuat_NutMuaVeSang] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:22:12.546] [INFO ] [T14] [MoTrangChu_TieuDeLaFPolyCinema] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:22:29.922] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:22:29.924] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] Mo https://fpolycinema.runasp.net/menu
+[2026-12-01 00:22:34.489] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] Bam By.CssSelector: .filter-chip[href='/menu?categoryId=4']
+[2026-12-01 00:22:41.730] [INFO ] [T17] [ChonPhimNgaySuat_NutMuaVeSang] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:22:41.770] [INFO ] [T17] [ChonPhimNgaySuat_NutMuaVeSang] Chon By.Id: qb-movie = 8
+[2026-12-01 00:22:42.270] [INFO ] [T14] [MoTrangChu_TieuDeLaFPolyCinema] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:22:42.282] [INFO ] [T14] [MoTrangChu_TieuDeLaFPolyCinema] OK - xong sau 29.7s
+Tieu de trang: Trang chủ · FPoly Cinema
+
+  Passed MoTrangChu_TieuDeLaFPolyCinema [29 s]
+[2026-12-01 00:22:42.397] [INFO ] [T14] [CoCho_NgayTaiXong_ChonDuocNgay] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:22:42.405] [INFO ] [T17] [ChonPhimNgaySuat_NutMuaVeSang] Chon By.Id: qb-date = 2026-12-01
+[2026-12-01 00:22:43.019] [INFO ] [T17] [ChonPhimNgaySuat_NutMuaVeSang] Chon By.Id: qb-time = 1423
+[2026-12-01 00:22:43.107] [INFO ] [T17] [ChonPhimNgaySuat_NutMuaVeSang] OK - xong sau 30.6s
+[2026-12-01 00:22:43.280] [INFO ] [T17] [ChuaChonGi_NutMuaVeBiKhoa] BAT DAU - trinh duyet chrome, headless=True
+  Passed ChonPhimNgaySuat_NutMuaVeSang [30 s]
+[2026-12-01 00:23:06.823] [INFO ] [T16] [BamDangNhapTrenTrangChu_MoTrangDangNhap] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:23:06.824] [INFO ] [T16] [BamDangNhapTrenTrangChu_MoTrangDangNhap] Bam By.CssSelector: header a[href^='/Login/Login']
+[2026-12-01 00:23:09.569] [INFO ] [T16] [BamDangNhapTrenTrangChu_MoTrangDangNhap] OK - xong sau 57.0s
+  Passed BamDangNhapTrenTrangChu_MoTrangDangNhap [57 s]
+[2026-12-01 00:23:09.685] [INFO ] [T16] [DangNhapHopLe_RoiKhoiTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:23:13.727] [INFO ] [T14] [CoCho_NgayTaiXong_ChonDuocNgay] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:23:15.822] [INFO ] [T14] [CoCho_NgayTaiXong_ChonDuocNgay] Chon By.Id: qb-movie = 8
+[2026-12-01 00:23:19.135] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] OK - xong sau 66.6s
+  Passed BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong [1 m 6 s]
+[2026-12-01 00:23:19.274] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:23:19.928] [INFO ] [T17] [ChuaChonGi_NutMuaVeBiKhoa] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:23:19.951] [INFO ] [T17] [ChuaChonGi_NutMuaVeBiKhoa] OK - xong sau 36.7s
+[2026-12-01 00:23:20.186] [INFO ] [T17] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] BAT DAU - trinh duyet chrome, headless=True
+  Passed ChuaChonGi_NutMuaVeBiKhoa [36 s]
+[2026-12-01 00:23:24.359] [INFO ] [T14] [CoCho_NgayTaiXong_ChonDuocNgay] Chon By.Id: qb-date = 2026-12-01
+[2026-12-01 00:23:24.410] [INFO ] [T14] [CoCho_NgayTaiXong_ChonDuocNgay] OK - xong sau 42.0s
+KhongCho_DemNgaySauKhiChonPhim: Dung de chung minh loi dong bo (Y3). Chay thu cong bang --filter.
+  Passed CoCho_NgayTaiXong_ChonDuocNgay [42 s]
+  Skipped KhongCho_DemNgaySauKhiChonPhim [< 1 ms]
+[2026-12-01 00:23:24.529] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:23:43.385] [INFO ] [T16] [DangNhapHopLe_RoiKhoiTrangDangNhap] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:23:43.392] [INFO ] [T16] [DangNhapHopLe_RoiKhoiTrangDangNhap] OK - xong sau 33.7s
+DangNhapHopLe_RoiKhoiTrangDangNhap: Chua dat TEST_LoginEmail va TEST_LoginPassword nen bo qua ca nay.
+  Skipped DangNhapHopLe_RoiKhoiTrangDangNhap [33 s]
+[2026-12-01 00:23:43.502] [INFO ] [T16] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:23:55.317] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:23:55.318] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] Mo https://fpolycinema.runasp.net/showtimes
+[2026-12-01 00:23:55.572] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] Chon ngay 2026-12-01
+[2026-12-01 00:23:56.048] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] OK - xong sau 36.8s
+  Passed LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau [36 s]
+[2026-12-01 00:23:56.158] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:23:56.439] [INFO ] [T17] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:23:56.467] [INFO ] [T17] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Chon By.Id: qb-movie = 8
+[2026-12-01 00:23:57.084] [INFO ] [T17] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Chon By.Id: qb-date = 2026-12-01
+[2026-12-01 00:23:57.678] [INFO ] [T17] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Chon By.Id: qb-time = 1423
+[2026-12-01 00:23:57.756] [INFO ] [T17] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Chon By.Id: qb-movie = 2
+[2026-12-01 00:23:58.357] [INFO ] [T17] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] OK - xong sau 38.2s
+  Passed DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat [38 s]
+[2026-12-01 00:23:58.476] [INFO ] [T17] [MuaVeNhanh_MoTrangDatVeDungPhim] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:23:59.330] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:23:59.331] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:24:01.109] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] Nhap vao By.Id: Phone
+[2026-12-01 00:24:01.248] [INFO ] [T14] [DangKy_Thuong_DienThoai_10So] OK - xong sau 36.7s
+  Passed DangKy_Thuong_DienThoai_10So [36 s]
+[2026-12-01 00:24:01.362] [INFO ] [T14] [DangKy_Thuong_HoTen] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:24:09.069] [INFO ] [T16] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:24:09.070] [INFO ] [T16] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] OK - xong sau 25.6s
+DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap: Chua dat TEST_LoginEmail va TEST_LoginPassword nen bo qua ca nay.
+  Skipped DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap [25 s]
+[2026-12-01 00:24:09.177] [INFO ] [T16] [DangKy_Bien_DienThoai_9So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:24:19.762] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:24:19.763] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] Mo https://fpolycinema.runasp.net/movies?tab=now
+[2026-12-01 00:24:20.200] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] Bam By.CssSelector: .movie-card .title a
+[2026-12-01 00:24:20.495] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] OK - xong sau 24.3s
+  Passed MoPhimDauTien_TrangChiTietDungTenPhim [24 s]
+[2026-12-01 00:24:20.608] [INFO ] [T15] [TabDangChieu_SoPhimKhopVoiSoTrenTab] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:24:23.451] [INFO ] [T17] [MuaVeNhanh_MoTrangDatVeDungPhim] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:24:23.472] [INFO ] [T17] [MuaVeNhanh_MoTrangDatVeDungPhim] Chon By.Id: qb-movie = 8
+[2026-12-01 00:24:24.628] [INFO ] [T14] [DangKy_Thuong_HoTen] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:24:24.629] [INFO ] [T14] [DangKy_Thuong_HoTen] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:24:25.115] [INFO ] [T17] [MuaVeNhanh_MoTrangDatVeDungPhim] Chon By.Id: qb-date = 2026-12-01
+[2026-12-01 00:24:25.697] [INFO ] [T17] [MuaVeNhanh_MoTrangDatVeDungPhim] Chon By.Id: qb-time = 1423
+[2026-12-01 00:24:25.753] [INFO ] [T17] [MuaVeNhanh_MoTrangDatVeDungPhim] Bam By.CssSelector: [data-qb='go']
+[2026-12-01 00:24:26.558] [INFO ] [T14] [DangKy_Thuong_HoTen] Nhap vao By.Id: FullName
+[2026-12-01 00:24:26.704] [INFO ] [T14] [DangKy_Thuong_HoTen] OK - xong sau 25.3s
+  Passed DangKy_Thuong_HoTen [25 s]
+[2026-12-01 00:24:26.831] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:24:33.952] [INFO ] [T17] [MuaVeNhanh_MoTrangDatVeDungPhim] OK - xong sau 35.5s
+  Passed MuaVeNhanh_MoTrangDatVeDungPhim [35 s]
+[2026-12-01 00:24:34.096] [INFO ] [T17] [DangKy_Bien_DienThoai_8So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:24:48.993] [INFO ] [T16] [DangKy_Bien_DienThoai_9So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:24:48.994] [INFO ] [T16] [DangKy_Bien_DienThoai_9So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:24:49.352] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:24:49.352] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:24:50.775] [INFO ] [T16] [DangKy_Bien_DienThoai_9So] Nhap vao By.Id: Phone
+[2026-12-01 00:24:50.882] [INFO ] [T16] [DangKy_Bien_DienThoai_9So] OK - xong sau 41.7s
+  Passed DangKy_Bien_DienThoai_9So [41 s]
+[2026-12-01 00:24:50.993] [INFO ] [T16] [DangKy_Bien_DienThoai_12So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:24:51.180] [INFO ] [T17] [DangKy_Bien_DienThoai_8So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:24:51.180] [INFO ] [T17] [DangKy_Bien_DienThoai_8So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:25:19.837] [INFO ] [T16] [DangKy_Bien_DienThoai_12So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:25:19.837] [INFO ] [T16] [DangKy_Bien_DienThoai_12So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:25:21.523] [ERROR] [T15] [TabDangChieu_SoPhimKhopVoiSoTrenTab] ROT sau 60.9s: OpenQA.Selenium.WebDriverException : The HTTP request to the remote WebDriver server for URL http://localhost:65529/session/f1d663a9bbf75dddce346af2ca53e126/url timed out after 60 seconds.
+[2026-12-01 00:25:22.975] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] Nhap vao By.Id: Phone
+[2026-12-01 00:25:23.109] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] OK - xong sau 56.3s
+  Passed DangKy_Bien_DienThoai_11So [56 s]
+[2026-12-01 00:25:23.255] [INFO ] [T14] [DangKy_Loi_DienThoai_CoChu] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:25:48.595] [INFO ] [T17] [DangKy_Bien_DienThoai_8So] Nhap vao By.Id: Phone
+[2026-12-01 00:25:48.719] [INFO ] [T17] [DangKy_Bien_DienThoai_8So] OK - xong sau 74.6s
+  Passed DangKy_Bien_DienThoai_8So [1 m 14 s]
+[2026-12-01 00:25:48.860] [INFO ] [T17] [DangKy_Loi_Email_ThieuTenMien] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:26:18.514] [INFO ] [T17] [DangKy_Loi_Email_ThieuTenMien] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:26:18.515] [INFO ] [T17] [DangKy_Loi_Email_ThieuTenMien] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:26:19.852] [ERROR] [T16] [DangKy_Bien_DienThoai_12So] ROT sau 88.9s: OpenQA.Selenium.WebDriverException : The HTTP request to the remote WebDriver server for URL http://localhost:65316/session/2de38862e662d5521f14bd79d626c1dd/url timed out after 60 seconds.
+[2026-12-01 00:26:21.001] [ERROR] [T16] [DangKy_Bien_DienThoai_12So] Da chup man hinh: FirstTests\bin\Debug\net8.0\failed-screenshots\DangKy_Bien_DienThoai_12So_002619.png
+  Failed DangKy_Bien_DienThoai_12So [1 m 30 s]
+  Error Message:
+   OpenQA.Selenium.WebDriverException : The HTTP request to the remote WebDriver server for URL http://localhost:65316/session/2de38862e662d5521f14bd79d626c1dd/url timed out after 60 seconds.
+  ----> System.Threading.Tasks.TaskCanceledException : The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.
+  ----> System.TimeoutException : The operation was canceled.
+  ----> System.Threading.Tasks.TaskCanceledException : The operation was canceled.
+  ----> System.IO.IOException : Unable to read data from the transport connection: The I/O operation has been aborted because of either a thread exit or an application request..
+  ----> System.Net.Sockets.SocketException : The I/O operation has been aborted because of either a thread exit or an application request.
+  Stack Trace:
+     at OpenQA.Selenium.Remote.HttpCommandExecutor.ExecuteAsync(Command commandToExecute)
+   at OpenQA.Selenium.Remote.DriverServiceCommandExecutor.ExecuteAsync(Command commandToExecute)
+   at OpenQA.Selenium.WebDriver.ExecuteAsync(String driverCommandToExecute, Dictionary`2 parameters)
+   at OpenQA.Selenium.Navigator.GoToUrlAsync(String url)
+   at OpenQA.Selenium.Navigator.<>c__DisplayClass6_0.<<GoToUrl>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at OpenQA.Selenium.Navigator.GoToUrl(String url)
+   at FirstTests.Pages.BasePage.MoDuongDan(String duongDan) in FirstTests\Pages\BasePage.cs:line 81
+   at FirstTests.Pages.RegisterPage.MoTrang() in FirstTests\Pages\RegisterPage.cs:line 19
+   at FirstTests.Tests.ValidationTests.DangKy_KiemTraTungO(RegisterValidationData d) in FirstTests\Tests\ValidationTests.cs:line 39
+   at InvokeStub_ValidationTests.DangKy_KiemTraTungO(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+--TaskCanceledException
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at OpenQA.Selenium.Remote.HttpCommandExecutor.MakeHttpRequest(HttpRequestInfo requestInfo)
+   at OpenQA.Selenium.Remote.HttpCommandExecutor.ExecuteAsync(Command commandToExecute)
+--TimeoutException
+
+--TaskCanceledException
+   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at OpenQA.Selenium.Remote.HttpCommandExecutor.DiagnosticsHttpHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+--IOException
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+--SocketException
+
+
+[2026-12-01 00:26:21.151] [INFO ] [T16] [DangNhap_Thuong_EmailHopLe] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:26:24.190] [ERROR] [T14] [DangKy_Loi_DienThoai_CoChu] ROT sau 60.9s: OpenQA.Selenium.WebDriverException : The HTTP request to the remote WebDriver server for URL http://localhost:52999/session/2e43bc136a228baf90d1056721346573/url timed out after 60 seconds.
+[2026-12-01 00:26:35.368] [ERROR] [T14] [DangKy_Loi_DienThoai_CoChu] Da chup man hinh: FirstTests\bin\Debug\net8.0\failed-screenshots\DangKy_Loi_DienThoai_CoChu_002624.png
+  Failed DangKy_Loi_DienThoai_CoChu [1 m 12 s]
+  Error Message:
+   OpenQA.Selenium.WebDriverException : The HTTP request to the remote WebDriver server for URL http://localhost:52999/session/2e43bc136a228baf90d1056721346573/url timed out after 60 seconds.
+  ----> System.Threading.Tasks.TaskCanceledException : The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.
+  ----> System.TimeoutException : The operation was canceled.
+  ----> System.Threading.Tasks.TaskCanceledException : The operation was canceled.
+  ----> System.IO.IOException : Unable to read data from the transport connection: The I/O operation has been aborted because of either a thread exit or an application request..
+  ----> System.Net.Sockets.SocketException : The I/O operation has been aborted because of either a thread exit or an application request.
+  Stack Trace:
+     at OpenQA.Selenium.Remote.HttpCommandExecutor.ExecuteAsync(Command commandToExecute)
+   at OpenQA.Selenium.Remote.DriverServiceCommandExecutor.ExecuteAsync(Command commandToExecute)
+   at OpenQA.Selenium.WebDriver.ExecuteAsync(String driverCommandToExecute, Dictionary`2 parameters)
+   at OpenQA.Selenium.Navigator.GoToUrlAsync(String url)
+   at OpenQA.Selenium.Navigator.<>c__DisplayClass6_0.<<GoToUrl>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at OpenQA.Selenium.Navigator.GoToUrl(String url)
+   at FirstTests.Core.BaseTest.KhoiTaoDriver() in FirstTests\Core\BaseTest.cs:line 28
+   at InvokeStub_BaseTest.KhoiTaoDriver(Object, Object, IntPtr*)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+--TaskCanceledException
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at OpenQA.Selenium.Remote.HttpCommandExecutor.MakeHttpRequest(HttpRequestInfo requestInfo)
+   at OpenQA.Selenium.Remote.HttpCommandExecutor.ExecuteAsync(Command commandToExecute)
+--TimeoutException
+
+--TaskCanceledException
+   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at OpenQA.Selenium.Remote.HttpCommandExecutor.DiagnosticsHttpHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+--IOException
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+--SocketException
+
+
+[2026-12-01 00:26:35.473] [INFO ] [T14] [DangNhap_Bien_EmailRatNgan] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:26:40.949] [INFO ] [T17] [DangKy_Loi_Email_ThieuTenMien] Nhap vao By.Id: Email
+[2026-12-01 00:26:41.088] [INFO ] [T17] [DangKy_Loi_Email_ThieuTenMien] OK - xong sau 52.2s
+  Passed DangKy_Loi_Email_ThieuTenMien [52 s]
+[2026-12-01 00:26:41.240] [INFO ] [T17] [DangNhap_Bien_EmailTrong] BAT DAU - trinh duyet chrome, headless=True
+  Failed TabDangChieu_SoPhimKhopVoiSoTrenTab [2 m 32 s]
+  Error Message:
+   OpenQA.Selenium.WebDriverException : The HTTP request to the remote WebDriver server for URL http://localhost:65529/session/f1d663a9bbf75dddce346af2ca53e126/url timed out after 60 seconds.
+  ----> System.Threading.Tasks.TaskCanceledException : The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.
+  ----> System.TimeoutException : The operation was canceled.
+  ----> System.Threading.Tasks.TaskCanceledException : The operation was canceled.
+  ----> System.IO.IOException : Unable to read data from the transport connection: The I/O operation has been aborted because of either a thread exit or an application request..
+  ----> System.Net.Sockets.SocketException : The I/O operation has been aborted because of either a thread exit or an application request.
+TearDown : OpenQA.Selenium.WebDriverException : The HTTP request to the remote WebDriver server for URL http://localhost:65529/session/f1d663a9bbf75dddce346af2ca53e126/screenshot timed out after 60 seconds.
+  ----> System.Threading.Tasks.TaskCanceledException : The request was canceled due to the configured HttpClient.Timeout of 60 seconds elapsing.
+  ----> System.TimeoutException : The operation was canceled.
+  ----> System.Threading.Tasks.TaskCanceledException : The operation was canceled.
+  ----> System.IO.IOException : Unable to read data from the transport connection: The I/O operation has been aborted because of either a thread exit or an application request..
+  ----> System.Net.Sockets.SocketException : The I/O operation has been aborted because of either a thread exit or an application request.
+  Stack Trace:
+     at OpenQA.Selenium.Remote.HttpCommandExecutor.ExecuteAsync(Command commandToExecute)
+   at OpenQA.Selenium.Remote.DriverServiceCommandExecutor.ExecuteAsync(Command commandToExecute)
+   at OpenQA.Selenium.WebDriver.ExecuteAsync(String driverCommandToExecute, Dictionary`2 parameters)
+   at OpenQA.Selenium.Navigator.GoToUrlAsync(String url)
+   at OpenQA.Selenium.Navigator.<>c__DisplayClass6_0.<<GoToUrl>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at OpenQA.Selenium.Navigator.GoToUrl(String url)
+   at FirstTests.Core.BaseTest.KhoiTaoDriver() in FirstTests\Core\BaseTest.cs:line 28
+   at InvokeStub_BaseTest.KhoiTaoDriver(Object, Object, IntPtr*)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+--TaskCanceledException
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at OpenQA.Selenium.Remote.HttpCommandExecutor.MakeHttpRequest(HttpRequestInfo requestInfo)
+   at OpenQA.Selenium.Remote.HttpCommandExecutor.ExecuteAsync(Command commandToExecute)
+--TimeoutException
+
+--TaskCanceledException
+   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at OpenQA.Selenium.Remote.HttpCommandExecutor.DiagnosticsHttpHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+--IOException
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+--SocketException
+
+--TearDown
+   at OpenQA.Selenium.Remote.HttpCommandExecutor.ExecuteAsync(Command commandToExecute)
+   at OpenQA.Selenium.Remote.DriverServiceCommandExecutor.ExecuteAsync(Command commandToExecute)
+   at OpenQA.Selenium.WebDriver.ExecuteAsync(String driverCommandToExecute, Dictionary`2 parameters)
+   at OpenQA.Selenium.WebDriver.Execute(String driverCommandToExecute, Dictionary`2 parameters)
+   at OpenQA.Selenium.WebDriver.GetScreenshot()
+   at FirstTests.Utilities.ScreenshotHelper.Chup(IWebDriver driver) in FirstTests\Utilities\ScreenshotHelper.cs:line 19
+   at FirstTests.Core.BaseTest.DongDriver() in FirstTests\Core\BaseTest.cs:line 41
+   at InvokeStub_BaseTest.DongDriver(Object, Object, IntPtr*)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+--TaskCanceledException
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at OpenQA.Selenium.Remote.HttpCommandExecutor.MakeHttpRequest(HttpRequestInfo requestInfo)
+   at OpenQA.Selenium.Remote.HttpCommandExecutor.ExecuteAsync(Command commandToExecute)
+--TimeoutException
+
+--TaskCanceledException
+   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at OpenQA.Selenium.Remote.HttpCommandExecutor.DiagnosticsHttpHandler.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+--IOException
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Net.Http.HttpConnection.InitialFillAsync(Boolean async)
+   at System.Net.Http.HttpConnection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+--SocketException
+
+
+[2026-12-01 00:26:52.991] [INFO ] [T15] [DangNhap_Loi_ThieuACong] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:27:06.654] [INFO ] [T16] [DangNhap_Thuong_EmailHopLe] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:27:06.655] [INFO ] [T16] [DangNhap_Thuong_EmailHopLe] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:27:07.750] [INFO ] [T17] [DangNhap_Bien_EmailTrong] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:27:07.751] [INFO ] [T17] [DangNhap_Bien_EmailTrong] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:27:09.484] [INFO ] [T16] [DangNhap_Thuong_EmailHopLe] Nhap vao By.Id: Email
+[2026-12-01 00:27:09.549] [INFO ] [T16] [DangNhap_Thuong_EmailHopLe] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:27:09.639] [INFO ] [T16] [DangNhap_Thuong_EmailHopLe] OK - xong sau 48.5s
+  Passed DangNhap_Thuong_EmailHopLe [48 s]
+[2026-12-01 00:27:09.755] [INFO ] [T16] [DangNhap_Loi_ThieuTenMien] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:27:14.385] [INFO ] [T15] [DangNhap_Loi_ThieuACong] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:27:14.385] [INFO ] [T15] [DangNhap_Loi_ThieuACong] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:27:15.598] [INFO ] [T14] [DangNhap_Bien_EmailRatNgan] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:27:15.599] [INFO ] [T14] [DangNhap_Bien_EmailRatNgan] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:27:17.027] [INFO ] [T14] [DangNhap_Bien_EmailRatNgan] Nhap vao By.Id: Email
+[2026-12-01 00:27:17.094] [INFO ] [T14] [DangNhap_Bien_EmailRatNgan] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:27:17.257] [INFO ] [T14] [DangNhap_Bien_EmailRatNgan] OK - xong sau 41.8s
+[2026-12-01 00:27:18.342] [INFO ] [T17] [DangNhap_Bien_EmailTrong] Nhap vao By.Id: Email
+[2026-12-01 00:27:18.394] [INFO ] [T17] [DangNhap_Bien_EmailTrong] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:27:18.482] [INFO ] [T17] [DangNhap_Bien_EmailTrong] OK - xong sau 37.2s
+  Passed DangNhap_Bien_EmailRatNgan [41 s]
+  Passed DangNhap_Bien_EmailTrong [37 s]
+[2026-12-01 00:27:22.433] [INFO ] [T15] [DangNhap_Loi_ThieuACong] Nhap vao By.Id: Email
+[2026-12-01 00:27:22.504] [INFO ] [T15] [DangNhap_Loi_ThieuACong] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:27:22.587] [INFO ] [T15] [DangNhap_Loi_ThieuACong] OK - xong sau 29.6s
+  Passed DangNhap_Loi_ThieuACong [29 s]
+[2026-12-01 00:27:37.460] [INFO ] [T16] [DangNhap_Loi_ThieuTenMien] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:27:37.476] [INFO ] [T16] [DangNhap_Loi_ThieuTenMien] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:27:40.125] [INFO ] [T16] [DangNhap_Loi_ThieuTenMien] Nhap vao By.Id: Email
+[2026-12-01 00:27:40.179] [INFO ] [T16] [DangNhap_Loi_ThieuTenMien] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:27:40.258] [INFO ] [T16] [DangNhap_Loi_ThieuTenMien] OK - xong sau 30.5s
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed DangNhap_Loi_ThieuTenMien [30 s]
+
+Total tests: 26
+     Passed: 21
+     Failed: 3
+    Skipped: 2
+ Total time: 5.4716 Minutes
+Test Run Failed.

@@ -3,18 +3,18 @@ using FirstTests.Core;
 namespace FirstTests.Tests;
 
 /// <summary>
-/// Y1 - Test dau tien: kiem tra tieu de trang saucedemo.
-/// Tu Y5 viec mo trinh duyet va vao BaseUrl do BaseTest lam (doc tu appsettings.json).
+/// Y1 - Test dau tien: mo FPoly Cinema va kiem tra tieu de.
+/// Viec mo trinh duyet va vao BaseUrl do BaseTest lam (doc tu appsettings.json).
 /// </summary>
 [TestFixture, Category("Smoke")]
 public class FirstTest : BaseTest
 {
     [Test]
-    public void MoTrangSauceDemo_TieuDeLaSwagLabs()
+    public void MoTrangChu_TieuDeLaFPolyCinema()
     {
         string title = driver.Title;
         TestContext.Out.WriteLine($"Tieu de trang: {title}");
 
-        Assert.That(title, Is.EqualTo("Swag Labs"));
+        Assert.That(title, Is.EqualTo("Trang chủ · FPoly Cinema"));
     }
 }

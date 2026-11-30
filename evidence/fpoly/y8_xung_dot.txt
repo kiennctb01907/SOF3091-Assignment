@@ -1,0 +1,39 @@
+> git checkout -b docs/mo-ta-readme
+Switched to a new branch 'docs/mo-ta-readme'
+
+> git log --oneline -1
+7a667ce docs: ghi them phan chay tu dong tren GitHub Actions
+
+> git checkout test/fpoly-cinema
+Your branch is up to date with 'origin/test/fpoly-cinema'.
+Switched to branch 'test/fpoly-cinema'
+
+> git log --oneline -1
+e155d46 docs: ghi them so ca test vao mo ta
+
+> git merge --no-ff docs/mo-ta-readme
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+
+> git status --short --untracked-files=no
+UU README.md
+
+README.md luc bi xung dot:
+<<<<<<< HEAD
+Bài assignment môn Kiểm thử nâng cao cùng AI (.NET). Bộ test tự động cho web đặt vé xem phim https://fpolycinema.runasp.net/, viết bằng C#, NUnit và Selenium theo Page Object Model, gồm 26 ca chạy mặc định và 1 ca cố ý không chờ.
+=======
+Bài assignment môn Kiểm thử nâng cao cùng AI (.NET). Bộ test tự động cho web đặt vé xem phim https://fpolycinema.runasp.net/, viết bằng C#, NUnit và Selenium theo Page Object Model, chạy tự động trên GitHub Actions.
+>>>>>>> docs/mo-ta-readme
+
+README.md sau khi giu y cua ca hai ben va xoa dau moc:
+Bài assignment môn Kiểm thử nâng cao cùng AI (.NET). Bộ test tự động cho web đặt vé xem phim https://fpolycinema.runasp.net/, viết bằng C#, NUnit và Selenium theo Page Object Model, gồm 26 ca chạy mặc định và 1 ca cố ý không chờ, chạy tự động trên GitHub Actions.
+
+> git log --oneline --graph -4
+*   c5b8323 merge: gop docs/mo-ta-readme, xu ly xung dot README
+|\  
+| * 7a667ce docs: ghi them phan chay tu dong tren GitHub Actions
+* | e155d46 docs: ghi them so ca test vao mo ta
+|/  
+* c9998a0 fix: tra lai tieu de dung de CI xanh tro lai
+

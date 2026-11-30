@@ -1,8 +1,8 @@
-# SOF3091 Assignment - Selenium với .NET
+# SOF3091 Assignment - Test tự động cho FPoly Cinema
 
-Đây là bài assignment môn Kiểm thử nâng cao cùng AI (.NET). Mình viết test tự động cho trang https://www.saucedemo.com/ bằng C#, NUnit và Selenium, chuyển sang Page Object Model, rồi dựng thành framework nhỏ có file cấu hình, dữ liệu test ngoài, ghi log, báo cáo và chạy song song.
+[![tests](https://github.com/kiennctb01907/SOF3091-Assignment/actions/workflows/tests.yml/badge.svg)](https://github.com/kiennctb01907/SOF3091-Assignment/actions/workflows/tests.yml)
 
-Hiện tại repo đã làm đến Y6. Từ Y7 trở đi mình chưa làm.
+Bài assignment môn Kiểm thử nâng cao cùng AI (.NET). Bộ test tự động cho web đặt vé xem phim https://fpolycinema.runasp.net/, viết bằng C#, NUnit và Selenium theo Page Object Model, gồm 26 ca chạy mặc định và 1 ca cố ý không chờ, chạy tự động trên GitHub Actions.
 
 ## Dùng gì
 
@@ -10,28 +10,30 @@ Hiện tại repo đã làm đến Y6. Từ Y7 trở đi mình chưa làm.
 - NUnit 3.14
 - Selenium WebDriver + Selenium.Support 4.52 (Selenium Manager tự tải driver nên không cần cài tay)
 - Microsoft.Extensions.Configuration để đọc `appsettings.json`
-- Google Chrome (chạy được cả Edge, chỉ cần đổi 1 chữ trong file cấu hình)
-- Visual Studio, Git
+- Google Chrome
+- GitHub Actions, Visual Studio, Git
 
 ## Cấu trúc
 
 ```
 SOF3091_Assignment/
-├── SOF3091_Assignment.slnx
+├── .github/workflows/tests.yml   chạy test khi push và khi có Pull Request vào main
 ├── FirstTests/
 │   ├── AssemblyInfo.cs   bật chạy song song
 │   ├── Config/           appsettings.json, TestConfig, ConfigReader
-│   ├── Core/             BaseTest (mở/đóng trình duyệt, ghi log), DriverFactory
-│   ├── Data/             users.json (dữ liệu đăng nhập), UserData
-│   ├── Pages/            BasePage, LoginPage, InventoryPage, CartPage, DynamicLoadingPage
-│   ├── Tests/            FirstTest, LoginTests, DataDrivenLoginTests, InventoryTests, WaitTests
+│   ├── Core/             BaseTest (mở/đóng trình duyệt, ghi log), DriverFactory, DieuHuong (mở trang)
+│   ├── Data/             login-validation.json, register-validation.json, TestData
+│   ├── Pages/            BasePage và Page của từng trang
+│   ├── Tests/            FirstTest, LoginTests, ValidationTests, QuickBuyTests, MovieTests, WaitTests
 │   └── Utilities/        Log, ScreenshotHelper
-├── screenshots/          ảnh minh chứng
-├── evidence/             output gốc, file log, báo cáo .trx/.html của lần chạy
-└── Bao_cao_Assignment_Y1-Y6.docx
+├── docs/
+│   ├── Y7_su_dung_AI.md   prompt, bảng giữ/bỏ/sửa, lỗi của AI
+│   └── Y8_Y9_git_ci.md    nhánh, xung đột, CI xanh và đỏ
+├── evidence/fpoly/         output gốc của các lần chạy
+└── screenshots/
 ```
 
-Locator chỉ nằm trong thư mục Pages. Các file test không có `[SetUp]`, `[TearDown]`, `new ChromeDriver()` hay URL viết cứng, mấy việc đó do `BaseTest` và `appsettings.json` lo.
+Locator chỉ nằm trong thư mục Pages. File test không tự tạo driver và không có URL viết cứng.
 
 ## Cách chạy
 
@@ -40,73 +42,99 @@ Máy cần có .NET SDK 8 trở lên, Chrome và Internet.
 ```bash
 git clone https://github.com/kiennctb01907/SOF3091-Assignment.git
 cd SOF3091-Assignment
-dotnet build
-dotnet test
+dotnet build FirstTests/FirstTests.csproj
+dotnet test FirstTests/FirstTests.csproj
 ```
 
-Nếu dùng Visual Studio thì mở file `SOF3091_Assignment.slnx`, build rồi vào Test Explorer bấm Run All.
+Nếu dùng Visual Studio thì mở `SOF3091_Assignment.slnx`, build rồi vào Test Explorer bấm Run All.
 
-Mặc định test chạy Chrome ở chế độ headless (không hiện cửa sổ). Muốn xem trình duyệt chạy thì sửa `"Headless": false` trong `FirstTests/Config/appsettings.json`. Muốn chạy Edge thì sửa `"Browser": "edge"`.
+Mặc định Chrome chạy ẩn. Muốn xem trình duyệt chạy thì sửa `"Headless": false` trong `FirstTests/Config/appsettings.json`.
 
-Một số lệnh hay dùng:
+### Hai ca cần tài khoản
+
+`DangNhapHopLe_RoiKhoiTrangDangNhap` và `DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap` chỉ chạy khi đã đặt tài khoản test, chưa đặt thì tự bỏ qua (Skipped). Nên dùng một tài khoản khách riêng để test, không dùng tài khoản nhân viên hay admin. Không ghi tài khoản vào code hay file JSON.
+
+Trên máy, trong PowerShell:
+
+```powershell
+$env:TEST_LoginEmail = "email cua tai khoan test"
+$env:TEST_LoginPassword = "mat khau cua tai khoan test"
+dotnet test FirstTests/FirstTests.csproj --filter "Category=CanTaiKhoan"
+```
+
+Trên GitHub: Settings > Secrets and variables > Actions, thêm `TEST_LOGIN_EMAIL` và `TEST_LOGIN_PASSWORD`.
+
+### Một số lệnh khác
 
 ```bash
 # chỉ chạy nhóm Smoke
-dotnet test --filter "Category=Smoke"
+dotnet test FirstTests/FirstTests.csproj --filter "Category=Smoke"
 
-# bỏ qua nhóm chạy chậm
-dotnet test --filter "Category!=Slow"
-
-# xuất báo cáo .trx và .html vào thư mục TestResults
-dotnet test --logger "trx;LogFileName=ketqua.trx" --logger "html;LogFileName=baocao.html" --results-directory TestResults
+# xuất báo cáo .trx và .html
+dotnet test FirstTests/FirstTests.csproj --logger "trx;LogFileName=ketqua.trx" --logger "html;LogFileName=baocao.html" --results-directory TestResults
 
 # chạy tuần tự để so thời gian
-dotnet test -- NUnit.NumberOfTestWorkers=0
+dotnet test FirstTests/FirstTests.csproj -- NUnit.NumberOfTestWorkers=0
+
+# ca cố ý không chờ ở Y3 (Run All không chạy ca này)
+dotnet test FirstTests/FirstTests.csproj --filter "Name=KhongCho_DemNgaySauKhiChonPhim"
 ```
 
-Có một test cố ý cho rớt là `KhongCho_TimNgay_BiNoSuchElement` (để chứng minh lỗi không chờ ở Y3). Mình gắn `[Explicit]` nên Run All sẽ không chạy nó. Muốn xem thì chạy riêng:
+Nhật ký nằm ở `FirstTests/bin/Debug/net8.0/logs/test-run.log`, ảnh chụp khi test rớt nằm ở `FirstTests/bin/Debug/net8.0/failed-screenshots/`.
 
-```bash
-dotnet test --filter "Name=KhongCho_TimNgay_BiNoSuchElement"
-```
+## Test những gì
 
-Nhật ký chạy test nằm ở `FirstTests/bin/Debug/net8.0/logs/test-run.log`, ảnh chụp khi test rớt nằm ở `FirstTests/bin/Debug/net8.0/failed-screenshots/`.
+- Mở trang chủ, mở trang đăng nhập từ nút trên trang chủ.
+- Đăng nhập đúng và đăng nhập bằng tài khoản không tồn tại (hai ca cần tài khoản ở trên).
+- Kiểm tra dữ liệu nhập ở trang đăng nhập và đăng ký: 13 ca đọc từ JSON, có ca thường, ca biên và ca lỗi.
+- Mua vé nhanh: chọn phim, ngày, suất rồi mở trang đặt vé; đổi phim thì phải chọn lại ngày và suất.
+- Danh sách phim, chi tiết phim, lịch chiếu, lọc bắp nước.
 
-## Đã làm gì
+Các test không bấm "Tạo tài khoản", không chọn ghế và không đặt vé, để không làm thay đổi dữ liệu trên web thật. Nhóm Mua vé nhanh và WaitTests cần web còn suất chiếu. Lúc viết bài, web có suất đến ngày 03/12/2026, hết suất thì các ca chọn ngày và suất sẽ rớt.
 
-- **Y1:** tạo project NUnit, cài Selenium, viết test mở saucedemo và kiểm tra tiêu đề "Swag Labs". Commit theo Conventional Commits.
-- **Y2:** test đăng nhập (đúng, sai mật khẩu, tài khoản bị khóa) và luồng thêm sản phẩm vào giỏ rồi mở giỏ. Locator dùng id hoặc data-test, không dùng XPath.
-- **Y3:** bỏ hết chờ cố định, chỉ dùng `WebDriverWait`. Xử lý phần tử tải chậm, thanh Loading và trang chuyển bước. Chạy 3 lần liên tiếp đều xanh.
-- **Y4:** tách `BasePage` và các Page, locator để `private readonly By`, test không còn locator nào. Thử đổi locator nút Login thì chỉ sửa đúng 1 dòng.
-- **Y5:** đưa URL, trình duyệt, timeout, headless ra `appsettings.json`; `DriverFactory` tạo Chrome/Edge/Firefox; `BaseTest` lo mở và đóng trình duyệt. Dữ liệu đăng nhập nằm trong `Data/users.json` (12 bộ: ca thường, ca biên, ca lỗi), chạy qua `[TestCaseSource]`. Thêm 1 bộ vào JSON là có thêm 1 ca test, không sửa code.
-- **Y6:** lớp `Log` ghi từng bước kèm thời gian, mức độ (INFO/ERROR), luồng và tên test; gắn `[Category]`; xuất báo cáo `.trx` và `.html`; tự chụp ảnh khi test rớt; bật chạy song song theo lớp test.
+## Vì sao không tải ảnh
 
-## Chạy song song và vì sao không bị đụng nhau
+Hosting của web thỉnh thoảng bị khựng khi trả file, nên khung test có mấy điểm sau:
 
-Trong `AssemblyInfo.cs` mình bật `[assembly: Parallelizable(ParallelScope.Fixtures)]` với 4 luồng. Lớp `DataDrivenLoginTests` có nhiều ca nhất nên mình cho thêm `FixtureLifeCycle(InstancePerTestCase)` để các ca trong lớp này cũng chạy song song được.
+- Chỉ chờ HTML và script (`PageLoadStrategy.Eager`), không chờ ảnh và font.
+- Mặc định không tải ảnh (`"LoadImages": false`). Khi thử 5 ca Mua vé nhanh và chờ (2 lượt mỗi chế độ), tắt ảnh thì đạt 10/10, bật ảnh chỉ đạt 4/10 vì danh sách phim về quá chậm. Các ca hiện tại không kiểm tra ảnh. Muốn xem ảnh thì sửa thành `true`.
+- Mở trang quá 30 giây thì mở lại đúng một lần và ghi WARN vào log (`Core/DieuHuong.cs`). Ca test bị rớt không được tự chạy lại.
 
-Framework không bị đụng nhau khi chạy song song vì `driver` trong `BaseTest` là field thường, không phải `static`. Mỗi lớp test (hoặc mỗi ca, với lớp data-driven) có đối tượng riêng nên có trình duyệt riêng. Cấu hình chỉ đọc một lần bằng `Lazy` và không bị sửa khi chạy, còn lớp `Log` có khóa khi ghi file.
+## Chạy song song
 
-Thời gian đo trên máy mình (22 test, Chrome headless):
+`AssemblyInfo.cs` bật `ParallelScope.Fixtures` với 2 luồng. Lúc đầu dùng 4 luồng nhưng hosting của web chậm, có lần 3 ca bị rớt vì mở trang quá lâu. Lớp `ValidationTests` dùng `InstancePerTestCase` để các ca trong lớp cũng chạy song song. `driver` là field thường, không phải `static`, nên mỗi đối tượng test có trình duyệt riêng.
 
-| Cách chạy | Thời gian | Kết quả |
-|---|---|---|
-| Tuần tự | khoảng 84 giây | 22/22 đạt |
-| Song song theo lớp | khoảng 63 giây | 22/22 đạt |
-| Song song theo lớp + các ca data-driven | 40 - 52 giây | 22/22 đạt |
+Thời gian đo trên máy mình ngày 01/12/2026 (26 test: 24 đạt, 2 ca cần tài khoản được bỏ qua):
+
+| Cách chạy | Thời gian |
+|---|---|
+| Tuần tự | khoảng 290 giây |
+| Song song 2 luồng (4 lần chạy) | khoảng 109 đến 146 giây |
+
+Hosting lúc nhanh lúc chậm nên số giây mỗi lần chạy có thể khác.
+
+Phần dùng AI và các lỗi AI mắc phải nằm ở [docs/Y7_su_dung_AI.md](docs/Y7_su_dung_AI.md).
+
+Phần nhánh, Pull Request, xung đột và CI nằm ở [docs/Y8_Y9_git_ci.md](docs/Y8_Y9_git_ci.md).
 
 ## Ảnh
 
-Test Explorer khi chạy song song (22 test Passed trong 47.5 giây):
+Báo cáo HTML (tổng 27 ca: 24 đạt, 2 bỏ qua vì cần tài khoản, 1 ca `[Explicit]` không chạy):
 
-![Test Explorer](screenshots/vs_y6_song_song.png)
+![Báo cáo HTML](screenshots/fpoly_y6_bao_cao_html.png)
 
-Cấu trúc thư mục trong Solution Explorer:
+Pull Request từ `test/fpoly-cinema` vào `main`:
 
-![Solution Explorer](screenshots/vs_y5_cau_truc.png)
+![Pull Request](screenshots/fpoly_y8_pr_mo.jpg)
 
-Báo cáo HTML sinh ra từ `dotnet test`:
+CI xanh, 24 ca đạt và 2 ca bỏ qua:
 
-![Bao cao HTML](screenshots/y6_bao_cao_html.png)
+![CI xanh](screenshots/fpoly_y9_ci_xanh_2_ket_qua.jpg)
 
-Báo cáo đầy đủ nằm ở file [Bao_cao_Assignment_Y1-Y6.docx](Bao_cao_Assignment_Y1-Y6.docx).
+CI đỏ khi cố ý sửa sai tiêu đề mong đợi trong test:
+
+![CI đỏ](screenshots/fpoly_y9_ci_do_2_loi.jpg)
+
+Danh sách các lần chạy: xanh, cố ý làm đỏ, rồi sửa cho xanh lại:
+
+![CI xanh, đỏ, xanh lại](screenshots/fpoly_y9_ci_xanh_do_xanh.jpg)

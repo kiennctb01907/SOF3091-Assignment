@@ -1,0 +1,66 @@
+[
+  {
+    "Ten": "DienThoai_10So",
+    "Truong": "Phone",
+    "GiaTri": "0901234567",
+    "LoaiCa": "Thuong",
+    "ThongBaoLoi": "",
+    "GhiChu": "So dien thoai binh thuong"
+  },
+  {
+    "Ten": "HoTen",
+    "Truong": "FullName",
+    "GiaTri": "Nguyen Van Test",
+    "LoaiCa": "Thuong",
+    "ThongBaoLoi": "",
+    "GhiChu": "Ho ten binh thuong"
+  },
+  {
+    "Ten": "DienThoai_9So",
+    "Truong": "Phone",
+    "GiaTri": "123456789",
+    "LoaiCa": "Bien",
+    "ThongBaoLoi": "",
+    "GhiChu": "9 so la can duoi, van hop le"
+  },
+  {
+    "Ten": "DienThoai_11So",
+    "Truong": "Phone",
+    "GiaTri": "12345678901",
+    "LoaiCa": "Bien",
+    "ThongBaoLoi": "",
+    "GhiChu": "11 so la can tren, van hop le"
+  },
+  {
+    "Ten": "DienThoai_8So",
+    "Truong": "Phone",
+    "GiaTri": "12345678",
+    "LoaiCa": "Bien",
+    "ThongBaoLoi": "Số điện thoại gồm 9–11 chữ số, ví dụ 0901234567.",
+    "GhiChu": "8 so, thieu 1 so so voi can duoi"
+  },
+  {
+    "Ten": "DienThoai_12So",
+    "Truong": "Phone",
+    "GiaTri": "123456789012",
+    "LoaiCa": "Bien",
+    "ThongBaoLoi": "Số điện thoại gồm 9–11 chữ số, ví dụ 0901234567.",
+    "GhiChu": "12 so, thua 1 so so voi can tren"
+  },
+  {
+    "Ten": "DienThoai_CoChu",
+    "Truong": "Phone",
+    "GiaTri": "09012abc67",
+    "LoaiCa": "Loi",
+    "ThongBaoLoi": "Số điện thoại gồm 9–11 chữ số, ví dụ 0901234567.",
+    "GhiChu": "So dien thoai co chu cai"
+  },
+  {
+    "Ten": "Email_ThieuTenMien",
+    "Truong": "Email",
+    "GiaTri": "khachhang@",
+    "LoaiCa": "Loi",
+    "ThongBaoLoi": "Email chưa đúng định dạng, ví dụ ten@gmail.com.",
+    "GhiChu": "Email thieu ten mien"
+  }
+]

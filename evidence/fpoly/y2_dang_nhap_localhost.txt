@@ -1,0 +1,30 @@
+Hai ca can tai khoan, chay voi ban web tren may (http://localhost:5199) va CSDL rieng de test.
+Chua chay tren https://fpolycinema.runasp.net/. Email va mat khau duoc thay bang ***.
+
+Test run for SOF3091_Assignment\FirstTests\bin\Debug\net8.0\FirstTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running selected tests in SOF3091_Assignment\FirstTests\bin\Debug\net8.0\FirstTests.dll
+   NUnit3TestExecutor discovered 2 of 2 NUnit test cases using Current Discovery mode, Non-Explicit run
+[2026-12-01 00:27:34.315] [INFO ] [T17] [DangNhapHopLe_RoiKhoiTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:27:35.089] [INFO ] [T17] [DangNhapHopLe_RoiKhoiTrangDangNhap] Da mo http://localhost:5199/
+[2026-12-01 00:27:35.099] [INFO ] [T17] [DangNhapHopLe_RoiKhoiTrangDangNhap] Mo http://localhost:5199/Login/Login
+[2026-12-01 00:27:35.278] [INFO ] [T17] [DangNhapHopLe_RoiKhoiTrangDangNhap] Nhap vao By.Id: Email
+[2026-12-01 00:27:35.356] [INFO ] [T17] [DangNhapHopLe_RoiKhoiTrangDangNhap] Nhap vao By.Id: Password
+[2026-12-01 00:27:35.438] [INFO ] [T17] [DangNhapHopLe_RoiKhoiTrangDangNhap] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:27:36.040] [INFO ] [T17] [DangNhapHopLe_RoiKhoiTrangDangNhap] OK - xong sau 1.7s
+[2026-12-01 00:27:36.155] [INFO ] [T17] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True
+  Passed DangNhapHopLe_RoiKhoiTrangDangNhap [1 s]
+[2026-12-01 00:27:37.383] [INFO ] [T17] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] Da mo http://localhost:5199/
+[2026-12-01 00:27:37.383] [INFO ] [T17] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] Mo http://localhost:5199/Login/Login
+[2026-12-01 00:27:37.528] [INFO ] [T17] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] Nhap vao By.Id: Email
+[2026-12-01 00:27:37.647] [INFO ] [T17] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] Nhap vao By.Id: Password
+[2026-12-01 00:27:37.758] [INFO ] [T17] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:27:38.351] [INFO ] [T17] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] OK - xong sau 2.2s
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap [2 s]
+
+Test Run Successful.
+Total tests: 2
+     Passed: 2
+ Total time: 4.6263 Seconds

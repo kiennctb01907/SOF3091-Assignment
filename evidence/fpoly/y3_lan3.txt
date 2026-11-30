@@ -1,0 +1,176 @@
+> dotnet test FirstTests/FirstTests.csproj --no-build --nologo --logger console;verbosity=normal
+
+Test run for FirstTests\bin\Debug\net8.0\FirstTests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+NUnit Adapter 4.5.0.0: Test execution started
+Running all tests in FirstTests\bin\Debug\net8.0\FirstTests.dll
+   NUnit3TestExecutor discovered 26 of 27 NUnit test cases using Current Discovery mode, Non-Explicit run
+[2026-12-01 00:47:09.831] [INFO ] [T14] [BamDangNhapTrenTrangChu_MoTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:09.831] [INFO ] [T15] [MoTrangChu_TieuDeLaFPolyCinema] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:12.481] [INFO ] [T14] [BamDangNhapTrenTrangChu_MoTrangDangNhap] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:12.496] [INFO ] [T14] [BamDangNhapTrenTrangChu_MoTrangDangNhap] Bam By.CssSelector: header a[href^='/Login/Login']
+[2026-12-01 00:47:13.583] [INFO ] [T14] [BamDangNhapTrenTrangChu_MoTrangDangNhap] OK - xong sau 3.8s
+  Passed BamDangNhapTrenTrangChu_MoTrangDangNhap [3 s]
+[2026-12-01 00:47:13.704] [INFO ] [T14] [DangNhapHopLe_RoiKhoiTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:13.746] [INFO ] [T15] [MoTrangChu_TieuDeLaFPolyCinema] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:13.752] [INFO ] [T15] [MoTrangChu_TieuDeLaFPolyCinema] OK - xong sau 3.9s
+Tieu de trang: Trang chủ · FPoly Cinema
+
+[2026-12-01 00:47:13.860] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] BAT DAU - trinh duyet chrome, headless=True
+  Passed MoTrangChu_TieuDeLaFPolyCinema [4 s]
+[2026-12-01 00:47:16.502] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:16.504] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] Mo https://fpolycinema.runasp.net/menu
+[2026-12-01 00:47:16.777] [INFO ] [T14] [DangNhapHopLe_RoiKhoiTrangDangNhap] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:16.793] [INFO ] [T14] [DangNhapHopLe_RoiKhoiTrangDangNhap] OK - xong sau 3.1s
+DangNhapHopLe_RoiKhoiTrangDangNhap: Chua dat TEST_LoginEmail va TEST_LoginPassword nen bo qua ca nay.
+  Skipped DangNhapHopLe_RoiKhoiTrangDangNhap [3 s]
+[2026-12-01 00:47:16.912] [INFO ] [T14] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:18.097] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] Bam By.CssSelector: .filter-chip[href='/menu?categoryId=4']
+[2026-12-01 00:47:18.449] [INFO ] [T15] [BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong] OK - xong sau 4.6s
+  Passed BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong [4 s]
+[2026-12-01 00:47:18.560] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:22.139] [INFO ] [T14] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:22.141] [INFO ] [T14] [DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap] OK - xong sau 5.2s
+DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap: Chua dat TEST_LoginEmail va TEST_LoginPassword nen bo qua ca nay.
+  Skipped DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap [5 s]
+[2026-12-01 00:47:22.245] [INFO ] [T14] [ChonPhimNgaySuat_NutMuaVeSang] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:24.498] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:24.500] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] Mo https://fpolycinema.runasp.net/showtimes
+[2026-12-01 00:47:27.034] [INFO ] [T14] [ChonPhimNgaySuat_NutMuaVeSang] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:29.022] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] Chon ngay 2026-12-01
+[2026-12-01 00:47:29.467] [INFO ] [T15] [LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau] OK - xong sau 10.9s
+  Passed LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau [11 s]
+[2026-12-01 00:47:29.570] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:32.243] [INFO ] [T14] [ChonPhimNgaySuat_NutMuaVeSang] Chon By.Id: qb-movie = 8
+[2026-12-01 00:47:32.586] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:32.587] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] Mo https://fpolycinema.runasp.net/movies?tab=now
+[2026-12-01 00:47:32.848] [INFO ] [T14] [ChonPhimNgaySuat_NutMuaVeSang] Chon By.Id: qb-date = 2026-12-01
+[2026-12-01 00:47:33.439] [INFO ] [T14] [ChonPhimNgaySuat_NutMuaVeSang] Chon By.Id: qb-time = 1423
+[2026-12-01 00:47:33.536] [INFO ] [T14] [ChonPhimNgaySuat_NutMuaVeSang] OK - xong sau 11.3s
+  Passed ChonPhimNgaySuat_NutMuaVeSang [11 s]
+[2026-12-01 00:47:33.654] [INFO ] [T14] [ChuaChonGi_NutMuaVeBiKhoa] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:36.546] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] Bam By.CssSelector: .movie-card .title a
+[2026-12-01 00:47:38.288] [INFO ] [T15] [MoPhimDauTien_TrangChiTietDungTenPhim] OK - xong sau 8.7s
+  Passed MoPhimDauTien_TrangChiTietDungTenPhim [8 s]
+[2026-12-01 00:47:38.379] [INFO ] [T15] [TabDangChieu_SoPhimKhopVoiSoTrenTab] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:41.873] [INFO ] [T15] [TabDangChieu_SoPhimKhopVoiSoTrenTab] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:41.875] [INFO ] [T15] [TabDangChieu_SoPhimKhopVoiSoTrenTab] Mo https://fpolycinema.runasp.net/movies?tab=now
+[2026-12-01 00:47:42.116] [INFO ] [T14] [ChuaChonGi_NutMuaVeBiKhoa] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:42.137] [INFO ] [T14] [ChuaChonGi_NutMuaVeBiKhoa] OK - xong sau 8.5s
+  Passed ChuaChonGi_NutMuaVeBiKhoa [8 s]
+[2026-12-01 00:47:42.246] [INFO ] [T14] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:44.028] [INFO ] [T15] [TabDangChieu_SoPhimKhopVoiSoTrenTab] OK - xong sau 5.6s
+  Passed TabDangChieu_SoPhimKhopVoiSoTrenTab [5 s]
+[2026-12-01 00:47:44.128] [INFO ] [T15] [CoCho_NgayTaiXong_ChonDuocNgay] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:44.713] [INFO ] [T14] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:45.768] [INFO ] [T14] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Chon By.Id: qb-movie = 8
+[2026-12-01 00:47:46.371] [INFO ] [T14] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Chon By.Id: qb-date = 2026-12-01
+[2026-12-01 00:47:46.959] [INFO ] [T14] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Chon By.Id: qb-time = 1423
+[2026-12-01 00:47:47.033] [INFO ] [T14] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] Chon By.Id: qb-movie = 2
+[2026-12-01 00:47:47.621] [INFO ] [T14] [DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat] OK - xong sau 5.4s
+  Passed DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat [5 s]
+[2026-12-01 00:47:47.732] [INFO ] [T14] [MuaVeNhanh_MoTrangDatVeDungPhim] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:49.638] [INFO ] [T15] [CoCho_NgayTaiXong_ChonDuocNgay] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:51.200] [INFO ] [T14] [MuaVeNhanh_MoTrangDatVeDungPhim] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:55.352] [INFO ] [T15] [CoCho_NgayTaiXong_ChonDuocNgay] Chon By.Id: qb-movie = 8
+[2026-12-01 00:47:55.948] [INFO ] [T15] [CoCho_NgayTaiXong_ChonDuocNgay] Chon By.Id: qb-date = 2026-12-01
+[2026-12-01 00:47:55.997] [INFO ] [T15] [CoCho_NgayTaiXong_ChonDuocNgay] OK - xong sau 11.9s
+KhongCho_DemNgaySauKhiChonPhim: Dung de chung minh loi dong bo (Y3). Chay thu cong bang --filter.
+  Passed CoCho_NgayTaiXong_ChonDuocNgay [11 s]
+  Skipped KhongCho_DemNgaySauKhiChonPhim [< 1 ms]
+[2026-12-01 00:47:56.101] [INFO ] [T15] [DangKy_Thuong_DienThoai_10So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:56.436] [INFO ] [T14] [MuaVeNhanh_MoTrangDatVeDungPhim] Chon By.Id: qb-movie = 8
+[2026-12-01 00:47:57.031] [INFO ] [T14] [MuaVeNhanh_MoTrangDatVeDungPhim] Chon By.Id: qb-date = 2026-12-01
+[2026-12-01 00:47:57.628] [INFO ] [T14] [MuaVeNhanh_MoTrangDatVeDungPhim] Chon By.Id: qb-time = 1423
+[2026-12-01 00:47:57.710] [INFO ] [T14] [MuaVeNhanh_MoTrangDatVeDungPhim] Bam By.CssSelector: [data-qb='go']
+[2026-12-01 00:47:58.533] [INFO ] [T15] [DangKy_Thuong_DienThoai_10So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:47:58.534] [INFO ] [T15] [DangKy_Thuong_DienThoai_10So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:47:59.442] [INFO ] [T14] [MuaVeNhanh_MoTrangDatVeDungPhim] OK - xong sau 11.7s
+[2026-12-01 00:47:59.575] [INFO ] [T15] [DangKy_Thuong_DienThoai_10So] Nhap vao By.Id: Phone
+  Passed MuaVeNhanh_MoTrangDatVeDungPhim [11 s]
+[2026-12-01 00:47:59.582] [INFO ] [T14] [DangKy_Thuong_HoTen] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:47:59.703] [INFO ] [T15] [DangKy_Thuong_DienThoai_10So] OK - xong sau 3.6s
+[2026-12-01 00:47:59.804] [INFO ] [T15] [DangKy_Bien_DienThoai_9So] BAT DAU - trinh duyet chrome, headless=True
+  Passed DangKy_Thuong_DienThoai_10So [3 s]
+[2026-12-01 00:48:02.337] [INFO ] [T14] [DangKy_Thuong_HoTen] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:48:02.338] [INFO ] [T14] [DangKy_Thuong_HoTen] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:48:02.923] [INFO ] [T15] [DangKy_Bien_DienThoai_9So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:48:02.923] [INFO ] [T15] [DangKy_Bien_DienThoai_9So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:48:03.925] [INFO ] [T14] [DangKy_Thuong_HoTen] Nhap vao By.Id: FullName
+[2026-12-01 00:48:04.030] [INFO ] [T14] [DangKy_Thuong_HoTen] OK - xong sau 4.4s
+  Passed DangKy_Thuong_HoTen [4 s]
+[2026-12-01 00:48:04.119] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:48:06.038] [INFO ] [T15] [DangKy_Bien_DienThoai_9So] Nhap vao By.Id: Phone
+[2026-12-01 00:48:06.146] [INFO ] [T15] [DangKy_Bien_DienThoai_9So] OK - xong sau 6.3s
+  Passed DangKy_Bien_DienThoai_9So [6 s]
+[2026-12-01 00:48:06.246] [INFO ] [T15] [DangKy_Bien_DienThoai_8So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:48:09.293] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:48:09.294] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:48:11.785] [INFO ] [T15] [DangKy_Bien_DienThoai_8So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:48:11.785] [INFO ] [T15] [DangKy_Bien_DienThoai_8So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:48:14.923] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] Nhap vao By.Id: Phone
+[2026-12-01 00:48:15.030] [INFO ] [T14] [DangKy_Bien_DienThoai_11So] OK - xong sau 10.9s
+  Passed DangKy_Bien_DienThoai_11So [11 s]
+[2026-12-01 00:48:15.136] [INFO ] [T14] [DangKy_Bien_DienThoai_12So] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:48:17.629] [INFO ] [T15] [DangKy_Bien_DienThoai_8So] Nhap vao By.Id: Phone
+[2026-12-01 00:48:17.737] [INFO ] [T15] [DangKy_Bien_DienThoai_8So] OK - xong sau 11.5s
+  Passed DangKy_Bien_DienThoai_8So [11 s]
+[2026-12-01 00:48:17.844] [INFO ] [T15] [DangKy_Loi_DienThoai_CoChu] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:48:19.124] [INFO ] [T14] [DangKy_Bien_DienThoai_12So] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:48:19.125] [INFO ] [T14] [DangKy_Bien_DienThoai_12So] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:48:21.603] [INFO ] [T15] [DangKy_Loi_DienThoai_CoChu] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:48:21.604] [INFO ] [T15] [DangKy_Loi_DienThoai_CoChu] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:48:24.676] [INFO ] [T14] [DangKy_Bien_DienThoai_12So] Nhap vao By.Id: Phone
+[2026-12-01 00:48:24.799] [INFO ] [T14] [DangKy_Bien_DienThoai_12So] OK - xong sau 9.7s
+  Passed DangKy_Bien_DienThoai_12So [9 s]
+[2026-12-01 00:48:24.899] [INFO ] [T14] [DangKy_Loi_Email_ThieuTenMien] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:48:27.145] [INFO ] [T15] [DangKy_Loi_DienThoai_CoChu] Nhap vao By.Id: Phone
+[2026-12-01 00:48:27.288] [INFO ] [T15] [DangKy_Loi_DienThoai_CoChu] OK - xong sau 9.4s
+  Passed DangKy_Loi_DienThoai_CoChu [9 s]
+[2026-12-01 00:48:27.396] [INFO ] [T15] [DangNhap_Thuong_EmailHopLe] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:48:28.483] [INFO ] [T14] [DangKy_Loi_Email_ThieuTenMien] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:48:28.484] [INFO ] [T14] [DangKy_Loi_Email_ThieuTenMien] Mo https://fpolycinema.runasp.net/Login/Register
+[2026-12-01 00:48:30.113] [INFO ] [T15] [DangNhap_Thuong_EmailHopLe] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:48:30.114] [INFO ] [T15] [DangNhap_Thuong_EmailHopLe] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:48:33.675] [INFO ] [T15] [DangNhap_Thuong_EmailHopLe] Nhap vao By.Id: Email
+[2026-12-01 00:48:33.729] [INFO ] [T15] [DangNhap_Thuong_EmailHopLe] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:48:33.815] [INFO ] [T15] [DangNhap_Thuong_EmailHopLe] OK - xong sau 6.4s
+  Passed DangNhap_Thuong_EmailHopLe [6 s]
+[2026-12-01 00:48:33.932] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:48:34.117] [INFO ] [T14] [DangKy_Loi_Email_ThieuTenMien] Nhap vao By.Id: Email
+[2026-12-01 00:48:34.237] [INFO ] [T14] [DangKy_Loi_Email_ThieuTenMien] OK - xong sau 9.3s
+[2026-12-01 00:48:34.334] [INFO ] [T14] [DangNhap_Bien_EmailTrong] BAT DAU - trinh duyet chrome, headless=True
+  Passed DangKy_Loi_Email_ThieuTenMien [9 s]
+[2026-12-01 00:48:38.272] [INFO ] [T14] [DangNhap_Bien_EmailTrong] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:48:38.273] [INFO ] [T14] [DangNhap_Bien_EmailTrong] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:48:39.190] [INFO ] [T14] [DangNhap_Bien_EmailTrong] Nhap vao By.Id: Email
+[2026-12-01 00:48:39.233] [INFO ] [T14] [DangNhap_Bien_EmailTrong] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:48:39.312] [INFO ] [T14] [DangNhap_Bien_EmailTrong] OK - xong sau 5.0s
+  Passed DangNhap_Bien_EmailTrong [5 s]
+[2026-12-01 00:48:39.410] [INFO ] [T14] [DangNhap_Loi_ThieuACong] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:48:39.597] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:48:39.598] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:48:44.024] [INFO ] [T14] [DangNhap_Loi_ThieuACong] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:48:44.025] [INFO ] [T14] [DangNhap_Loi_ThieuACong] Mo https://fpolycinema.runasp.net/Login/Login
+[2026-12-01 00:48:45.942] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] Nhap vao By.Id: Email
+[2026-12-01 00:48:45.994] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:48:46.073] [INFO ] [T15] [DangNhap_Bien_EmailRatNgan] OK - xong sau 12.1s
+  Passed DangNhap_Bien_EmailRatNgan [12 s]
+[2026-12-01 00:48:46.170] [INFO ] [T15] [DangNhap_Loi_ThieuTenMien] BAT DAU - trinh duyet chrome, headless=True
+[2026-12-01 00:48:50.570] [INFO ] [T14] [DangNhap_Loi_ThieuACong] Nhap vao By.Id: Email
+[2026-12-01 00:48:50.663] [INFO ] [T14] [DangNhap_Loi_ThieuACong] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:48:50.769] [INFO ] [T14] [DangNhap_Loi_ThieuACong] OK - xong sau 11.4s
+[2026-12-01 00:48:51.580] [INFO ] [T15] [DangNhap_Loi_ThieuTenMien] Da mo https://fpolycinema.runasp.net/
+[2026-12-01 00:48:51.581] [INFO ] [T15] [DangNhap_Loi_ThieuTenMien] Mo https://fpolycinema.runasp.net/Login/Login
+  Passed DangNhap_Loi_ThieuACong [11 s]
+[2026-12-01 00:48:57.750] [INFO ] [T15] [DangNhap_Loi_ThieuTenMien] Nhap vao By.Id: Email
+[2026-12-01 00:48:57.805] [INFO ] [T15] [DangNhap_Loi_ThieuTenMien] Bam By.CssSelector: form[action='/Login/Login'] button[type='submit']
+[2026-12-01 00:48:57.882] [INFO ] [T15] [DangNhap_Loi_ThieuTenMien] OK - xong sau 11.7s
+NUnit Adapter 4.5.0.0: Test execution complete
+  Passed DangNhap_Loi_ThieuTenMien [11 s]
+
+Test Run Successful.
+Total tests: 26
+     Passed: 24
+    Skipped: 2
+ Total time: 1.8097 Minutes

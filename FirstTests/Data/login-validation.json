@@ -1,0 +1,37 @@
+[
+  {
+    "Ten": "EmailHopLe",
+    "Email": "khachhang@example.com",
+    "LoaiCa": "Thuong",
+    "LoiEmail": "",
+    "GhiChu": "Email dung dinh dang, chi bao thieu mat khau"
+  },
+  {
+    "Ten": "EmailRatNgan",
+    "Email": "a@b.vn",
+    "LoaiCa": "Bien",
+    "LoiEmail": "",
+    "GhiChu": "Email rat ngan nhung van dung dinh dang"
+  },
+  {
+    "Ten": "EmailTrong",
+    "Email": "",
+    "LoaiCa": "Bien",
+    "LoiEmail": "Bạn chưa nhập email.",
+    "GhiChu": "Bo trong email"
+  },
+  {
+    "Ten": "ThieuACong",
+    "Email": "khachhang",
+    "LoaiCa": "Loi",
+    "LoiEmail": "Email chưa đúng định dạng, ví dụ ten@gmail.com.",
+    "GhiChu": "Email thieu dau @"
+  },
+  {
+    "Ten": "ThieuTenMien",
+    "Email": "khachhang@",
+    "LoaiCa": "Loi",
+    "LoiEmail": "Email chưa đúng định dạng, ví dụ ten@gmail.com.",
+    "GhiChu": "Email thieu ten mien"
+  }
+]
