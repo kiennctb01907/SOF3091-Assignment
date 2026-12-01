@@ -2,11 +2,12 @@
 
 [![tests](https://github.com/kiennctb01907/SOF3091-Assignment/actions/workflows/tests.yml/badge.svg)](https://github.com/kiennctb01907/SOF3091-Assignment/actions/workflows/tests.yml)
 
-Bài assignment môn Kiểm thử nâng cao cùng AI (.NET). Bộ test tự động cho web đặt vé xem phim https://fpolycinema.runasp.net/, viết bằng C#, NUnit và Selenium theo Page Object Model, gồm 26 ca chạy mặc định và 1 ca cố ý không chờ, chạy tự động trên GitHub Actions.
+Bài assignment môn Kiểm thử nâng cao cùng AI (.NET). Bộ test tự động cho web đặt vé xem phim https://fpolycinema.runasp.net/, viết bằng C#, NUnit và Selenium theo Page Object Model, gồm 26 ca chạy trên web thật, 10 ca đăng nhập đọc tài khoản từ SQL Server chỉ chạy trên localhost và 1 ca cố ý không chờ, chạy tự động trên GitHub Actions.
 
 ## Dùng gì
 
 - .NET 8, C#
+- ClosedXML để xuất Excel, Microsoft.Data.SqlClient để đọc SQL Server
 - NUnit 3.14
 - Selenium WebDriver + Selenium.Support 4.52 (Selenium Manager tự tải driver nên không cần cài tay)
 - Microsoft.Extensions.Configuration để đọc `appsettings.json`
@@ -22,15 +23,20 @@ SOF3091_Assignment/
 │   ├── AssemblyInfo.cs   bật chạy song song
 │   ├── Config/           appsettings.json, TestConfig, ConfigReader
 │   ├── Core/             BaseTest (mở/đóng trình duyệt, ghi log), DriverFactory, DieuHuong (mở trang)
-│   ├── Data/             login-validation.json, register-validation.json, TestData
+│   ├── Data/             dataInput: AccountData (đọc bảng Account), KichBan, kich-ban.json, các file JSON, TestData
 │   ├── Pages/            BasePage và Page của từng trang
-│   ├── Tests/            FirstTest, LoginTests, ValidationTests, QuickBuyTests, MovieTests, WaitTests
-│   └── Utilities/        Log, ScreenshotHelper
+│   ├── Tests/            FirstTest, LoginTests, DangNhapCsdlTests, ValidationTests, QuickBuyTests, MovieTests, WaitTests
+│   ├── Utilities/        Log, ScreenshotHelper, BaoCaoExcel (dataOutput)
+│   └── XuatBaoCao.cs     tự xuất Excel sau khi chạy xong
 ├── docs/
 │   ├── Y7_su_dung_AI.md   prompt, bảng giữ/bỏ/sửa, lỗi của AI
 │   └── Y8_Y9_git_ci.md    nhánh, xung đột, CI xanh và đỏ
 ├── evidence/fpoly/         output gốc của các lần chạy
 ├── screenshots/
+├── tools/
+│   ├── TaoBangAccount.ps1      tạo bảng Account trong CSDL test
+│   ├── ChayTestLocalhost.ps1   mở web trên localhost, chạy test, tắt web
+│   └── XuatExcel.ps1           chuyển file .trx sang Excel (không bắt buộc)
 └── Bao_cao_Assignment_Y1-Y10.docx
 ```
 
@@ -81,12 +87,46 @@ dotnet test FirstTests/FirstTests.csproj -- NUnit.NumberOfTestWorkers=0
 dotnet test FirstTests/FirstTests.csproj --filter "Name=KhongCho_DemNgaySauKhiChonPhim"
 ```
 
+### Tự xuất báo cáo Excel (dataOutput)
+
+Không cần chạy thêm lệnh nào. Chạy test xong, kể cả khi có ca rớt, chương trình tự tạo file `TestResults/KET_QUA_KIEM_THU_<ngày>_<giờ>.xlsx`. Chạy bằng `dotnet test` hay Test Explorer đều được.
+
+- Sheet **TỔNG QUAN** đếm Pass, Fail, Skip của từng module bằng công thức.
+- Mỗi module có một sheet, gồm cột STT và 11 cột: Module, Mã TC, Tên Test Case, Điều kiện tiên quyết, Bước thực hiện, Dữ liệu đầu vào, Kết quả mong đợi, Kết quả thực tế, Loại, Ưu tiên, Kết quả.
+- Kết quả thực tế là nội dung test đọc được trên web. Với ca rớt, cột này có thêm thông báo lỗi; với ca bỏ qua, cột này ghi lý do.
+- Mật khẩu luôn được ghi là `***`.
+
+Kịch bản của các ca thường nằm ở `FirstTests/Data/kich-ban.json`. Ca [Explicit] chỉ có trong Excel khi được chạy riêng.
+
+### Đăng nhập bằng dữ liệu trong SQL Server (dataInput)
+
+Lớp `DangNhapCsdlTests` đọc email, mật khẩu và kết quả mong đợi từ bảng `dbo.Account`, đăng nhập rồi kiểm tra trang mở ra. Mỗi dòng có `KichHoat = 1` là một ca, muốn thêm ca chỉ cần thêm dòng. Các ca này chỉ chạy khi web ở localhost. Nếu `BaseUrl` trỏ tới web thật (cấu hình mặc định), chúng được gộp thành một ca và bỏ qua, nên tổng số ca là 27.
+
+Cần Windows, SQL Server ở `localhost` (đăng nhập bằng tài khoản Windows) và mã nguồn của web FPoly Cinema. Chạy ở thư mục gốc của repo.
+
+1. Tạo bảng `Account` (chỉ cần làm một lần). Script lấy email từ bảng `Users` theo vai trò và hỏi mật khẩu của các tài khoản mẫu, cả hai đều không nằm trong repo. Nếu chưa có CSDL test thì chạy lệnh ở bước 2 một lần trước để web tạo dữ liệu. Lần đó các ca dùng bảng `Account` sẽ báo lỗi. Sau đó chạy lệnh này, rồi chạy lại bước 2:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\TaoBangAccount.ps1
+```
+
+2. Mở web, chạy toàn bộ test, xuất Excel rồi tắt web. Thay đường dẫn bằng thư mục có file `FPolyCinema.Web.csproj`:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\ChayTestLocalhost.ps1 -Web "D:\FPolyCinema.Web"
+```
+
+Chỉ chạy các ca đọc bảng `Account` thì thêm `-Loc "Category=CSDL"`. `-ExecutionPolicy Bypass` chỉ áp dụng cho lần chạy đó.
+
+Bảng `Account` lưu mật khẩu dạng chữ thường để test nhập được, nên chỉ dùng trong CSDL test. Cả hai script chỉ nhận CSDL có chữ `Test` trong tên, mặc định là `FPolyCinema_SeleniumTest`. Nếu đổi tên CSDL thì thêm `-Database` vào cả hai lệnh. Ca của trưởng ca và thu ngân cần chưa mở ca làm, vì khi đó web chuyển tới `/pos/open-shift`.
+
 Nhật ký nằm ở `FirstTests/bin/Debug/net8.0/logs/test-run.log`, ảnh chụp khi test rớt nằm ở `FirstTests/bin/Debug/net8.0/failed-screenshots/`.
 
 ## Test những gì
 
 - Mở trang chủ, mở trang đăng nhập từ nút trên trang chủ.
 - Đăng nhập đúng và đăng nhập bằng tài khoản không tồn tại (hai ca cần tài khoản ở trên).
+- Đăng nhập bằng tài khoản trong bảng `Account` (10 ca, chỉ chạy trên localhost): mỗi vai trò mở đúng trang, sai mật khẩu, email không tồn tại, bỏ trống.
 - Kiểm tra dữ liệu nhập ở trang đăng nhập và đăng ký: 13 ca đọc từ JSON, có ca thường, ca biên và ca lỗi.
 - Mua vé nhanh: chọn phim, ngày, suất rồi mở trang đặt vé; đổi phim thì phải chọn lại ngày và suất.
 - Danh sách phim, chi tiết phim, lịch chiếu, lọc bắp nước.

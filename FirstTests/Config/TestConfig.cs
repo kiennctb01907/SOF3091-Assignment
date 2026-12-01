@@ -20,6 +20,12 @@ public class TestConfig
     public string LoginEmail { get; set; } = "";
     public string LoginPassword { get; set; } = "";
 
+    // CSDL test co bang Account (dataInput cua cac ca dang nhap). Dung tai khoan Windows nen khong co mat khau.
+    public string AccountDb { get; set; } = "";
+
+    /// <summary>Web dang test co chay tren may nay khong (localhost, 127.0.0.1).</summary>
+    public bool LaWebTrenMay() => Uri.TryCreate(BaseUrl, UriKind.Absolute, out var u) && u.IsLoopback;
+
     public bool CoTaiKhoanTest() =>
         !string.IsNullOrWhiteSpace(LoginEmail) && !string.IsNullOrWhiteSpace(LoginPassword);
 }

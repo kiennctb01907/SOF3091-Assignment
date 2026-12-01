@@ -1,5 +1,6 @@
 [
   {
+    "MaTC": "TC_AUTH_201",
     "Ten": "EmailHopLe",
     "Email": "khachhang@example.com",
     "LoaiCa": "Thuong",
@@ -7,6 +8,7 @@
     "GhiChu": "Email dung dinh dang, chi bao thieu mat khau"
   },
   {
+    "MaTC": "TC_AUTH_202",
     "Ten": "EmailRatNgan",
     "Email": "a@b.vn",
     "LoaiCa": "Bien",
@@ -14,6 +16,7 @@
     "GhiChu": "Email rat ngan nhung van dung dinh dang"
   },
   {
+    "MaTC": "TC_AUTH_203",
     "Ten": "EmailTrong",
     "Email": "",
     "LoaiCa": "Bien",
@@ -21,6 +24,7 @@
     "GhiChu": "Bo trong email"
   },
   {
+    "MaTC": "TC_AUTH_204",
     "Ten": "ThieuACong",
     "Email": "khachhang",
     "LoaiCa": "Loi",
@@ -28,6 +32,7 @@
     "GhiChu": "Email thieu dau @"
   },
   {
+    "MaTC": "TC_AUTH_205",
     "Ten": "ThieuTenMien",
     "Email": "khachhang@",
     "LoaiCa": "Loi",

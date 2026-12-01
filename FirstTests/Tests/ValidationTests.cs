@@ -29,8 +29,11 @@ public class ValidationTests : BaseTest
     {
         var loginPage = new LoginPage(driver).MoTrang().BamDangNhapKhiThieuMatKhau(d.Email);
 
-        Assert.That(loginPage.LayLoiEmail(), Is.EqualTo(d.LoiEmail), d.GhiChu);
-        Assert.That(loginPage.LayLoiMatKhau(), Is.EqualTo("Bạn chưa nhập mật khẩu."));
+        string loiEmail = loginPage.LayLoiEmail(), loiMatKhau = loginPage.LayLoiMatKhau();
+        thucTe = $"Lỗi email: {KichBan.HienLoi(loiEmail)}\nLỗi mật khẩu: {KichBan.HienLoi(loiMatKhau)}";
+
+        Assert.That(loiEmail, Is.EqualTo(d.LoiEmail), d.GhiChu);
+        Assert.That(loiMatKhau, Is.EqualTo("Bạn chưa nhập mật khẩu."));
     }
 
     [TestCaseSource(nameof(DuLieuDangKy))]
@@ -38,6 +41,9 @@ public class ValidationTests : BaseTest
     {
         var registerPage = new RegisterPage(driver).MoTrang().NhapVaRoiO(d.Truong, d.GiaTri);
 
-        Assert.That(registerPage.LayLoi(d.Truong), Is.EqualTo(d.ThongBaoLoi), d.GhiChu);
+        string loi = registerPage.LayLoi(d.Truong);
+        thucTe = $"Lỗi ô {d.Truong}: {KichBan.HienLoi(loi)}";
+
+        Assert.That(loi, Is.EqualTo(d.ThongBaoLoi), d.GhiChu);
     }
 }

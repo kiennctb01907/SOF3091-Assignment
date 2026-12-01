@@ -1,0 +1,164 @@
+[
+  {
+    "Ham": "MoTrangChu_TieuDeLaFPolyCinema",
+    "Module": "Trang chủ",
+    "MaTC": "TC_HOME_001",
+    "TenTC": "Mở trang chủ, kiểm tra tiêu đề",
+    "DieuKien": "Web đang chạy",
+    "BuocThucHien": "1. Mở trang chủ\n2. Đọc tiêu đề trang",
+    "DuLieuVao": "URL = /",
+    "MongDoi": "Tiêu đề: Trang chủ · FPoly Cinema",
+    "UuTien": "Cao"
+  },
+  {
+    "Ham": "BamDangNhapTrenTrangChu_MoTrangDangNhap",
+    "Module": "Xác thực",
+    "MaTC": "TC_AUTH_101",
+    "TenTC": "Bấm Đăng nhập trên trang chủ",
+    "DieuKien": "Chưa đăng nhập",
+    "BuocThucHien": "1. Mở trang chủ\n2. Bấm Đăng nhập",
+    "DuLieuVao": "Không có",
+    "MongDoi": "Có form đăng nhập\nTiêu đề: Đăng nhập · FPoly Cinema",
+    "UuTien": "Cao"
+  },
+  {
+    "Ham": "DangNhapHopLe_RoiKhoiTrangDangNhap",
+    "Module": "Xác thực",
+    "MaTC": "TC_AUTH_102",
+    "TenTC": "Đăng nhập bằng tài khoản trong biến môi trường",
+    "DieuKien": "Đã đặt TEST_LoginEmail và TEST_LoginPassword",
+    "BuocThucHien": "1. Mở /Login/Login\n2. Nhập email và mật khẩu\n3. Bấm Đăng nhập",
+    "DuLieuVao": "Email = biến môi trường\nMật khẩu = ***",
+    "MongDoi": "Rời trang đăng nhập",
+    "UuTien": "Cao"
+  },
+  {
+    "Ham": "DangNhapTaiKhoanKhongTonTai_VanOTrangDangNhap",
+    "Module": "Xác thực",
+    "MaTC": "TC_AUTH_103",
+    "TenTC": "Đăng nhập bằng tài khoản ngẫu nhiên không tồn tại",
+    "DieuKien": "Đã đặt TEST_LoginEmail và TEST_LoginPassword",
+    "BuocThucHien": "1. Mở /Login/Login\n2. Nhập email và mật khẩu ngẫu nhiên\n3. Bấm Đăng nhập",
+    "DuLieuVao": "Email = ngẫu nhiên\nMật khẩu = ***",
+    "MongDoi": "Ở lại trang đăng nhập",
+    "UuTien": "Cao"
+  },
+  {
+    "Ham": "DangNhap_TuBangAccount",
+    "Module": "Xác thực",
+    "MaTC": "TC_AUTH_DB",
+    "TenTC": "Đăng nhập bằng tài khoản trong bảng Account",
+    "DieuKien": "Web chạy trên localhost và có bảng Account",
+    "BuocThucHien": "1. Đọc tài khoản từ bảng Account\n2. Đăng nhập\n3. Kiểm tra trang mở ra",
+    "DuLieuVao": "Bảng Account trong SQL Server",
+    "MongDoi": "Đúng kết quả mong đợi ghi trong bảng Account",
+    "UuTien": "Cao"
+  },
+  {
+    "Ham": "ChuaChonGi_NutMuaVeBiKhoa",
+    "Module": "Mua vé nhanh",
+    "MaTC": "TC_BUY_001",
+    "TenTC": "Chưa chọn gì thì nút Mua vé bị khóa",
+    "DieuKien": "Đang ở trang chủ",
+    "BuocThucHien": "1. Mở trang chủ\n2. Xem nút Mua vé",
+    "DuLieuVao": "Không chọn gì",
+    "MongDoi": "Nút Mua vé bị khóa",
+    "Loai": "Ca biên"
+  },
+  {
+    "Ham": "ChonPhimNgaySuat_NutMuaVeSang",
+    "Module": "Mua vé nhanh",
+    "MaTC": "TC_BUY_002",
+    "TenTC": "Chọn đủ phim, ngày, suất thì nút Mua vé sáng",
+    "DieuKien": "Web còn suất chiếu",
+    "BuocThucHien": "1. Chọn phim\n2. Chọn ngày\n3. Chọn suất\n4. Xem nút Mua vé",
+    "DuLieuVao": "Phim, ngày và suất đầu tiên trong danh sách",
+    "MongDoi": "Nút Mua vé bấm được",
+    "UuTien": "Cao"
+  },
+  {
+    "Ham": "DoiPhimSauKhiChonDu_PhaiChonLaiNgaySuat",
+    "Module": "Mua vé nhanh",
+    "MaTC": "TC_BUY_003",
+    "TenTC": "Đổi phim thì phải chọn lại ngày và suất",
+    "DieuKien": "Web còn suất chiếu và có ít nhất 2 phim",
+    "BuocThucHien": "1. Chọn đủ phim, ngày, suất\n2. Đổi sang phim thứ hai\n3. Xem ô Suất và nút Mua vé",
+    "DuLieuVao": "Phim thứ nhất, sau đó là phim thứ hai",
+    "MongDoi": "Ô Suất và nút Mua vé bị khóa",
+    "Loai": "Ca biên"
+  },
+  {
+    "Ham": "MuaVeNhanh_MoTrangDatVeDungPhim",
+    "Module": "Mua vé nhanh",
+    "MaTC": "TC_BUY_004",
+    "TenTC": "Bấm Mua vé thì mở trang đặt vé đúng phim",
+    "DieuKien": "Web còn suất chiếu",
+    "BuocThucHien": "1. Chọn phim, ngày, suất\n2. Bấm Mua vé\n3. Đọc tiêu đề (không chọn ghế)",
+    "DuLieuVao": "Phim, ngày và suất đầu tiên trong danh sách",
+    "MongDoi": "Trang đặt vé có tên phim đã chọn",
+    "UuTien": "Cao"
+  },
+  {
+    "Ham": "CoCho_NgayTaiXong_ChonDuocNgay",
+    "Module": "Mua vé nhanh",
+    "MaTC": "TC_BUY_005",
+    "TenTC": "Chờ ô Ngày tải xong rồi chọn ngày",
+    "DieuKien": "Web còn suất chiếu",
+    "BuocThucHien": "1. Chọn phim\n2. Chờ ô Ngày có dữ liệu\n3. Chọn ngày",
+    "DuLieuVao": "Phim và ngày đầu tiên trong danh sách",
+    "MongDoi": "Chọn được ngày, dạng dd/MM"
+  },
+  {
+    "Ham": "KhongCho_DemNgaySauKhiChonPhim",
+    "Module": "Mua vé nhanh",
+    "MaTC": "TC_BUY_006",
+    "TenTC": "Đếm ngày ngay sau khi chọn phim, không chờ (cố ý rớt)",
+    "DieuKien": "Chạy riêng bằng --filter",
+    "BuocThucHien": "1. Chọn phim\n2. Đếm số ngày ngay, không chờ",
+    "DuLieuVao": "Phim đầu tiên trong danh sách",
+    "MongDoi": "Có ít nhất 1 ngày",
+    "Loai": "Ca lỗi",
+    "UuTien": "Thấp"
+  },
+  {
+    "Ham": "MoPhimDauTien_TrangChiTietDungTenPhim",
+    "Module": "Phim và lịch chiếu",
+    "MaTC": "TC_MOVIE_001",
+    "TenTC": "Mở phim đầu tiên, trang chi tiết đúng tên phim",
+    "DieuKien": "Có phim đang chiếu",
+    "BuocThucHien": "1. Mở danh sách phim đang chiếu\n2. Mở phim đầu tiên\n3. Đọc tên phim",
+    "DuLieuVao": "Phim đầu tiên trong danh sách",
+    "MongDoi": "Tên phim giống tên trong danh sách",
+    "UuTien": "Cao"
+  },
+  {
+    "Ham": "TabDangChieu_SoPhimKhopVoiSoTrenTab",
+    "Module": "Phim và lịch chiếu",
+    "MaTC": "TC_MOVIE_002",
+    "TenTC": "Số phim khớp với số trên tab Đang chiếu",
+    "DieuKien": "Có phim đang chiếu",
+    "BuocThucHien": "1. Mở tab Đang chiếu\n2. Đếm số phim\n3. So với số trên tab",
+    "DuLieuVao": "Tab Đang chiếu",
+    "MongDoi": "Hai số bằng nhau"
+  },
+  {
+    "Ham": "LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau",
+    "Module": "Phim và lịch chiếu",
+    "MaTC": "TC_MOVIE_003",
+    "TenTC": "Chọn ngày thứ hai trong lịch chiếu",
+    "DieuKien": "Web đang chạy",
+    "BuocThucHien": "1. Mở /showtimes\n2. Đếm số ngày\n3. Bấm ngày thứ hai",
+    "DuLieuVao": "Ngày thứ hai trong danh sách",
+    "MongDoi": "Có 7 ngày, ngày đã bấm được đánh dấu"
+  },
+  {
+    "Ham": "BapNuoc_LocNhomCombo_ItMonHonVaGiaCoDonViDong",
+    "Module": "Bắp nước",
+    "MaTC": "TC_MENU_001",
+    "TenTC": "Lọc nhóm Combo",
+    "DieuKien": "Có món trong nhóm Combo",
+    "BuocThucHien": "1. Mở /menu\n2. Đếm số món\n3. Bấm Combo\n4. Đếm lại và xem giá",
+    "DuLieuVao": "Nhóm = Combo",
+    "MongDoi": "Ít món hơn lúc đầu, giá nào cũng có ₫"
+  }
+]

@@ -14,18 +14,23 @@ public class QuickBuyTests : BaseTest
     [Test]
     public void ChuaChonGi_NutMuaVeBiKhoa()
     {
-        Assert.That(new HomePage(driver).NutMuaVeBamDuoc(), Is.False);
+        bool bamDuoc = new HomePage(driver).NutMuaVeBamDuoc();
+        thucTe = $"Nút Mua vé {(bamDuoc ? "bấm được" : "bị khóa")}";
+
+        Assert.That(bamDuoc, Is.False);
     }
 
     [Test]
     public void ChonPhimNgaySuat_NutMuaVeSang()
     {
         var home = new HomePage(driver);
-        home.ChonPhimDauTien();
-        home.ChonNgayDauTien();
-        home.ChonSuatDauTien();
+        string phim = home.ChonPhimDauTien();
+        string ngay = home.ChonNgayDauTien();
+        string suat = home.ChonSuatDauTien();
+        bool bamDuoc = home.ChoNutMuaVeSang().NutMuaVeBamDuoc();
+        thucTe = $"Đã chọn: {phim}, {ngay}, {suat}\nNút Mua vé {(bamDuoc ? "bấm được" : "bị khóa")}";
 
-        Assert.That(home.ChoNutMuaVeSang().NutMuaVeBamDuoc(), Is.True);
+        Assert.That(bamDuoc, Is.True);
     }
 
     /// <summary>Y7 - ca do AI de xuat va viet ban nhap, da doi chieu voi trang that.</summary>
@@ -40,8 +45,11 @@ public class QuickBuyTests : BaseTest
 
         home.ChonPhimThuHai();
 
-        Assert.That(home.OSuatBiKhoa(), Is.True);
-        Assert.That(home.NutMuaVeBamDuoc(), Is.False);
+        bool suatKhoa = home.OSuatBiKhoa(), bamDuoc = home.NutMuaVeBamDuoc();
+        thucTe = $"Ô Suất {(suatKhoa ? "bị khóa" : "không bị khóa")}, nút Mua vé {(bamDuoc ? "bấm được" : "bị khóa")}";
+
+        Assert.That(suatKhoa, Is.True);
+        Assert.That(bamDuoc, Is.False);
     }
 
     [Test]
@@ -54,6 +62,9 @@ public class QuickBuyTests : BaseTest
 
         var trangDatVe = home.ChoNutMuaVeSang().BamMuaVe();
 
-        Assert.That(trangDatVe.LayTieuDe(), Does.Contain(tenPhim));
+        string tieuDe = trangDatVe.LayTieuDe();
+        thucTe = $"Phim đã chọn: {tenPhim}\nTiêu đề: {tieuDe}";
+
+        Assert.That(tieuDe, Does.Contain(tenPhim));
     }
 }

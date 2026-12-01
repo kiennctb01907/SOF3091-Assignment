@@ -11,6 +11,7 @@ public class LoginPage : BasePage
     private readonly By oMatKhau = By.Id("Password");
     private readonly By nutDangNhap = By.CssSelector("form[action='/Login/Login'] button[type='submit']");
     private readonly By loiEmail = By.CssSelector("[data-valmsg-for='Email']");
+    private readonly By thongBaoChung = By.CssSelector(".auth-form [role='alert']");
     private readonly By loiMatKhau = By.CssSelector("[data-valmsg-for='Password']");
 
     public LoginPage(IWebDriver driver) : base(driver) { }
@@ -45,6 +46,41 @@ public class LoginPage : BasePage
         Bam(nutDangNhap);
         wait.Until(_ => DaBiThay(nutCu));
         return this;
+    }
+
+    /// <summary>
+    /// Nhap roi bam Dang nhap, dung duoc ca khi de trong. Cho mot trong hai: trang moi thay trang cu,
+    /// hoac trinh duyet bao loi ngay tren form.
+    /// </summary>
+    public LoginPage GuiForm(string email, string matKhau)
+    {
+        Nhap(oEmail, email);
+        Nhap(oMatKhau, matKhau);
+        var nutCu = Tim(nutDangNhap);
+        Bam(nutDangNhap);
+        wait.Until(_ => DaBiThay(nutCu) || LoiTrenForm().Length > 0);
+        return this;
+    }
+
+    /// <summary>Thong bao khi dang nhap khong duoc: loi chung tu may chu hoac loi o tung o.</summary>
+    public string LayThongBao() => wait.Until(_ =>
+    {
+        string tb = LoiTrenForm();
+        return tb.Length > 0 ? tb : null;
+    })!;
+
+    private string LoiTrenForm()
+    {
+        try
+        {
+            var cacDong = new[] { thongBaoChung, loiEmail, loiMatKhau }
+                .SelectMany(l => driver.FindElements(l)).Select(e => e.Text.Trim()).Where(t => t.Length > 0);
+            return string.Join(" ", cacDong);
+        }
+        catch (WebDriverException e) when (LaPhanTuCu(e))
+        {
+            return "";   // trang dang duoc thay, lan sau doc lai
+        }
     }
 
     /// <summary>Co form dang nhap tren trang khong (khong cho, khong nem loi).</summary>

@@ -20,7 +20,10 @@ public class WaitTests : BaseTest
         var home = new HomePage(driver);
         home.ChonPhimDauTien();
 
-        Assert.That(home.DemSoNgayKhongCho(), Is.GreaterThan(0));
+        int soNgay = home.DemSoNgayKhongCho();
+        thucTe = $"Đếm được {soNgay} ngày";
+
+        Assert.That(soNgay, Is.GreaterThan(0));
     }
 
     /// <summary>CO CHO: cung buoc tren nhung cho o Ngay co du lieu that roi moi chon.</summary>
@@ -31,6 +34,7 @@ public class WaitTests : BaseTest
         home.ChonPhimDauTien();
 
         string ngay = home.ChonNgayDauTien();
+        thucTe = $"Đã chọn ngày: {ngay}";
 
         // Muc ngay co dang "T3 01/12", khong viet cung ngay vi lich chieu doi moi ngay
         Assert.That(ngay, Does.Match(@"\d{2}/\d{2}$"));

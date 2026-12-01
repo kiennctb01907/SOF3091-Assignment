@@ -15,7 +15,10 @@ public class MovieTests : BaseTest
 
         var chiTiet = trangPhim.MoPhimDauTien();
 
-        Assert.That(chiTiet.LayTenPhim(), Is.EqualTo(tenTrongDanhSach));
+        string tenChiTiet = chiTiet.LayTenPhim();
+        thucTe = $"Trong danh sách: {tenTrongDanhSach}\nTrang chi tiết: {tenChiTiet}";
+
+        Assert.That(tenChiTiet, Is.EqualTo(tenTrongDanhSach));
     }
 
     [Test]
@@ -23,19 +26,27 @@ public class MovieTests : BaseTest
     {
         var trangPhim = new MoviesPage(driver).MoTabDangChieu();
 
-        Assert.That(trangPhim.DemPhim(), Is.EqualTo(trangPhim.LaySoPhimTrenTab()));
+        int soPhim = trangPhim.DemPhim(), soTrenTab = trangPhim.LaySoPhimTrenTab();
+        thucTe = $"Đếm được {soPhim} phim, trên tab ghi {soTrenTab}";
+
+        Assert.That(soPhim, Is.EqualTo(soTrenTab));
     }
 
     [Test]
     public void LichChieu_ChonNgayThuHai_NgayDoDuocDanhDau()
     {
         var lichChieu = new ShowtimesPage(driver).MoTrang();
-        Assert.That(lichChieu.DemSoNgay(), Is.EqualTo(7));
+        int soNgay = lichChieu.DemSoNgay();
+        thucTe = $"Có {soNgay} ngày";
+        Assert.That(soNgay, Is.EqualTo(7));
 
         // Khong viet cung ngay vi lich chieu doi moi ngay
         string ngay = lichChieu.ChonNgay(1);
 
-        Assert.That(lichChieu.LayNgayDangChon(), Is.EqualTo(ngay));
+        string dangChon = lichChieu.LayNgayDangChon();
+        thucTe = $"Có {soNgay} ngày\nĐã bấm {ngay}, ngày được đánh dấu: {dangChon}";
+
+        Assert.That(dangChon, Is.EqualTo(ngay));
     }
 
     [Test]
@@ -46,8 +57,13 @@ public class MovieTests : BaseTest
 
         menu.LocNhomCombo();
 
-        Assert.That(menu.LayNhomDangChon(), Is.EqualTo("Combo"));
-        Assert.That(menu.DemMon(), Is.LessThan(tatCa));
-        Assert.That(menu.LayDanhSachGia(), Has.All.EndsWith("₫"));
+        string nhom = menu.LayNhomDangChon();
+        int soMon = menu.DemMon();
+        var gia = menu.LayDanhSachGia();
+        thucTe = $"Nhóm đang chọn: {nhom}\nCòn {soMon}/{tatCa} món, giá: {string.Join("; ", gia)}";
+
+        Assert.That(nhom, Is.EqualTo("Combo"));
+        Assert.That(soMon, Is.LessThan(tatCa));
+        Assert.That(gia, Has.All.EndsWith("₫"));
     }
 }

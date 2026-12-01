@@ -5,6 +5,7 @@ namespace FirstTests.Data;
 /// <summary>Mot dong trong Data/login-validation.json. Ten thuoc tinh phai trung ten khoa JSON.</summary>
 public class LoginValidationData
 {
+    public string MaTC { get; set; } = "";
     public string Ten { get; set; } = "";
     public string Email { get; set; } = "";
     public string LoaiCa { get; set; } = "";     // Thuong | Bien | Loi
@@ -15,6 +16,7 @@ public class LoginValidationData
 /// <summary>Mot dong trong Data/register-validation.json.</summary>
 public class RegisterValidationData
 {
+    public string MaTC { get; set; } = "";
     public string Ten { get; set; } = "";
     public string Truong { get; set; } = "";       // id cua o nhap
     public string GiaTri { get; set; } = "";
