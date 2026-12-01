@@ -13,6 +13,7 @@ public class FirstTest : BaseTest
     public void MoTrangChu_TieuDeLaFPolyCinema()
     {
         string title = driver.Title;
+        thucTe = $"Tiêu đề: {title}";
         TestContext.Out.WriteLine($"Tieu de trang: {title}");
 
         Assert.That(title, Is.EqualTo("Trang chủ · FPoly Cinema"));

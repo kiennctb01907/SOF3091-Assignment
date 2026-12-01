@@ -105,11 +105,19 @@ public abstract class BasePage
             _ = phanTuCu.Enabled;
             return false;
         }
-        catch (StaleElementReferenceException)
+        catch (WebDriverException e) when (LaPhanTuCu(e))
         {
             return true;
         }
     }
+
+    /// <summary>
+    /// Loi nay co phai do trang cu da bi thay khong. Dung luc chuyen trang, Chrome co khi bao
+    /// "does not belong to the document" thay cho StaleElementReferenceException. Cac loi khac khong duoc bo qua.
+    /// </summary>
+    protected static bool LaPhanTuCu(WebDriverException e) =>
+        e is StaleElementReferenceException
+        || (e is UnknownErrorException && e.Message.Contains("does not belong to the document"));
 
     public string UrlHienTai => driver.Url;
 }

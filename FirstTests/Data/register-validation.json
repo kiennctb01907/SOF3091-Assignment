@@ -1,5 +1,6 @@
 [
   {
+    "MaTC": "TC_REG_001",
     "Ten": "DienThoai_10So",
     "Truong": "Phone",
     "GiaTri": "0901234567",
@@ -8,6 +9,7 @@
     "GhiChu": "So dien thoai binh thuong"
   },
   {
+    "MaTC": "TC_REG_002",
     "Ten": "HoTen",
     "Truong": "FullName",
     "GiaTri": "Nguyen Van Test",
@@ -16,6 +18,7 @@
     "GhiChu": "Ho ten binh thuong"
   },
   {
+    "MaTC": "TC_REG_003",
     "Ten": "DienThoai_9So",
     "Truong": "Phone",
     "GiaTri": "123456789",
@@ -24,6 +27,7 @@
     "GhiChu": "9 so la can duoi, van hop le"
   },
   {
+    "MaTC": "TC_REG_004",
     "Ten": "DienThoai_11So",
     "Truong": "Phone",
     "GiaTri": "12345678901",
@@ -32,6 +36,7 @@
     "GhiChu": "11 so la can tren, van hop le"
   },
   {
+    "MaTC": "TC_REG_005",
     "Ten": "DienThoai_8So",
     "Truong": "Phone",
     "GiaTri": "12345678",
@@ -40,6 +45,7 @@
     "GhiChu": "8 so, thieu 1 so so voi can duoi"
   },
   {
+    "MaTC": "TC_REG_006",
     "Ten": "DienThoai_12So",
     "Truong": "Phone",
     "GiaTri": "123456789012",
@@ -48,6 +54,7 @@
     "GhiChu": "12 so, thua 1 so so voi can tren"
   },
   {
+    "MaTC": "TC_REG_007",
     "Ten": "DienThoai_CoChu",
     "Truong": "Phone",
     "GiaTri": "09012abc67",
@@ -56,6 +63,7 @@
     "GhiChu": "So dien thoai co chu cai"
   },
   {
+    "MaTC": "TC_REG_008",
     "Ten": "Email_ThieuTenMien",
     "Truong": "Email",
     "GiaTri": "khachhang@",
