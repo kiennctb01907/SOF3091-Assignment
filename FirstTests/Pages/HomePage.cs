@@ -1,3 +1,4 @@
+using FirstTests.Core;
 using FirstTests.Utilities;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
@@ -78,7 +79,9 @@ public class HomePage : BasePage
         })!;
 
         Log.Info($"Chon {oChon} = {giaTri}");
-        var chon = new SelectElement(Tim(oChon));
+        var oChonDuoc = Tim(oChon);
+        CheDoXem.TruocKhiThaoTac(driver, oChonDuoc);
+        var chon = new SelectElement(oChonDuoc);
         chon.SelectByValue(giaTri);
         return chon.SelectedOption.Text.Trim();
     }

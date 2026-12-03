@@ -1,24 +1,14 @@
-using System.Collections.Concurrent;
 using ClosedXML.Excel;
 using FirstTests.Config;
-using FirstTests.Data;
 
 namespace FirstTests.Utilities;
 
 /// <summary>
-/// dataOutput: gom ket qua tung ca (BaseTest goi Them) roi xuat file Excel khi chay xong (XuatBaoCao goi Xuat).
+/// dataOutput: xuat file Excel tu cac ket qua da gom trong KetQuaTest (XuatBaoCao goi khi chay xong).
 /// Moi module mot sheet, gom STT va 11 cot; sheet TONG QUAN dem ket qua bang cong thuc.
 /// </summary>
 public static class BaoCaoExcel
 {
-    private sealed record Dong(KichBan KichBan, string ThucTe, string KetQua);
-
-    // Nhieu test ghi cung luc khi chay song song
-    private static readonly ConcurrentBag<Dong> danhSach = new();
-
-    private static readonly string[] thuTuModule =
-        { "Xác thực", "Đăng ký", "Mua vé nhanh", "Phim và lịch chiếu", "Bắp nước", "Trang chủ" };
-
     private static readonly (string Ten, double Rong)[] cot =
     {
         ("STT", 6), ("Module", 16), ("Mã TC", 18), ("Tên Test Case", 38), ("Điều kiện tiên quyết", 28),
@@ -31,41 +21,30 @@ public static class BaoCaoExcel
     private static readonly XLColor xanh = XLColor.FromHtml("#2E75B6");
     private static readonly XLColor vang = XLColor.FromHtml("#FFC000");
 
-    public static void Them(KichBan kichBan, string thucTe, string ketQua) =>
-        danhSach.Add(new Dong(kichBan, thucTe, ketQua));
-
-    /// <summary>Xuat file moi cho moi lan chay, tra ve duong dan (null neu khong co ca nao).</summary>
-    public static string? Xuat()
+    /// <summary>Ghi file Excel, tra ve duong dan.</summary>
+    public static string Xuat(string file, List<(string Module, List<DongKetQua> Ca)> nhom)
     {
-        if (danhSach.IsEmpty) return null;
-
         using var wb = new XLWorkbook();
         wb.Style.Font.FontName = "Calibri";
         wb.Style.Font.FontSize = 10;
 
         var tongQuan = wb.AddWorksheet("TỔNG QUAN");
         var cacSheet = new List<(string Module, string Sheet, int DongCuoi)>();
-        var nhom = danhSach.GroupBy(d => d.KichBan.Module)
-            .OrderBy(g => { int i = Array.IndexOf(thuTuModule, g.Key); return i < 0 ? int.MaxValue : i; })
-            .ThenBy(g => g.Key);
 
         int so = 1;
-        foreach (var g in nhom)
+        foreach (var (module, ca) in nhom)
         {
-            string tenSheet = $"{so++:00}_{TenSheet(g.Key)}";
-            int dongCuoi = GhiModule(wb.AddWorksheet(tenSheet), tenSheet, g.OrderBy(d => d.KichBan.MaTC, StringComparer.Ordinal).ToList());
-            cacSheet.Add((g.Key, tenSheet, dongCuoi));
+            string tenSheet = $"{so++:00}_{TenSheet(module)}";
+            int dongCuoi = GhiModule(wb.AddWorksheet(tenSheet), tenSheet, ca);
+            cacSheet.Add((module, tenSheet, dongCuoi));
         }
         GhiTongQuan(tongQuan, cacSheet);
 
-        string thuMuc = Path.Combine(ThuMucGoc(), "TestResults");
-        Directory.CreateDirectory(thuMuc);
-        string file = Path.Combine(thuMuc, $"KET_QUA_KIEM_THU_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx");
         wb.SaveAs(file, new SaveOptions { EvaluateFormulasBeforeSaving = true });
         return file;
     }
 
-    private static int GhiModule(IXLWorksheet ws, string tenSheet, List<Dong> ds)
+    private static int GhiModule(IXLWorksheet ws, string tenSheet, List<DongKetQua> ds)
     {
         TieuDe(ws, $"KẾT QUẢ KIỂM THỬ – {tenSheet}", cot.Length);
         for (int c = 0; c < cot.Length; c++)
@@ -215,12 +194,4 @@ public static class BaoCaoExcel
     // Uoc luong so dong chu trong o de dat chieu cao
     private static int SoDong(string s, double rong) =>
         s.Split('\n').Sum(d => Math.Max(1, (int)Math.Ceiling(d.Length / (rong * 0.95))));
-
-    /// <summary>Thu muc chua file .slnx; khong thay thi dung thu muc bin.</summary>
-    private static string ThuMucGoc()
-    {
-        for (var d = new DirectoryInfo(AppContext.BaseDirectory); d != null; d = d.Parent)
-            if (d.GetFiles("*.slnx").Length > 0) return d.FullName;
-        return AppContext.BaseDirectory;
-    }
 }
