@@ -12,6 +12,8 @@ public class TestConfig
     public int PageLoadSeconds { get; set; } = 30;
     public bool Headless { get; set; }
     public bool LoadImages { get; set; } = true;   // false = khong tai anh, cac test hien tai khong kiem tra anh
+    public bool MoBaoCao { get; set; }   // true = chay xong tu mo bao cao HTML (tren CI khong mo)
+    public int ChamLaiMs { get; set; }   // xem cham: so mili giay dung truoc moi thao tac, 0 = tat
     public int WindowWidth { get; set; } = 1366;
     public int WindowHeight { get; set; } = 900;
 

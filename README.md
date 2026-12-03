@@ -22,12 +22,12 @@ SOF3091_Assignment/
 ├── FirstTests/
 │   ├── AssemblyInfo.cs   bật chạy song song
 │   ├── Config/           appsettings.json, TestConfig, ConfigReader
-│   ├── Core/             BaseTest (mở/đóng trình duyệt, ghi log), DriverFactory, DieuHuong (mở trang)
+│   ├── Core/             BaseTest (mở/đóng trình duyệt, ghi log), DriverFactory, DieuHuong (mở trang), CheDoXem (xem chậm)
 │   ├── Data/             dataInput: AccountData (đọc bảng Account), KichBan, kich-ban.json, các file JSON, TestData
 │   ├── Pages/            BasePage và Page của từng trang
 │   ├── Tests/            FirstTest, LoginTests, DangNhapCsdlTests, ValidationTests, QuickBuyTests, MovieTests, WaitTests
-│   ├── Utilities/        Log, ScreenshotHelper, BaoCaoExcel (dataOutput)
-│   └── XuatBaoCao.cs     tự xuất Excel sau khi chạy xong
+│   ├── Utilities/        Log, ScreenshotHelper, KetQuaTest, BaoCaoExcel, BaoCaoHtml (dataOutput)
+│   └── XuatBaoCao.cs     tự xuất Excel, HTML, PNG sau khi chạy xong
 ├── docs/
 │   ├── Y7_su_dung_AI.md   prompt, bảng giữ/bỏ/sửa, lỗi của AI
 │   └── Y8_Y9_git_ci.md    nhánh, xung đột, CI xanh và đỏ
@@ -56,6 +56,19 @@ dotnet test FirstTests/FirstTests.csproj
 Nếu dùng Visual Studio thì mở `SOF3091_Assignment.slnx`, build rồi vào Test Explorer bấm Run All.
 
 Mặc định Chrome chạy ẩn. Muốn xem trình duyệt chạy thì sửa `"Headless": false` trong `FirstTests/Config/appsettings.json`.
+
+### Xem test chạy chậm
+
+Sửa hai dòng này trong `FirstTests/Config/appsettings.json` rồi Rebuild:
+
+```json
+"Headless": false,
+"ChamLaiMs": 1000,
+```
+
+`ChamLaiMs` là số mili giây dừng trước mỗi thao tác như nhập, bấm hoặc chọn: 500 là nhanh, 1000 là vừa, 2000 là chậm, 0 là tắt. Khi bật, phần tử sắp thao tác được khoanh đỏ, chữ được gõ từng ký tự, mỗi lần chỉ mở một cửa sổ Chrome và cuối mỗi ca dừng thêm hai lần `ChamLaiMs`. Chế độ này tự tắt khi Chrome chạy ẩn.
+
+Chế độ này (`Core/CheDoXem.cs`) chỉ để xem, dùng lệnh `Pause` của Selenium Actions và không dùng `Thread.Sleep`. Việc chờ web tải vẫn dùng `WebDriverWait`. Test dừng trước khi thao tác nên ca cố ý không chờ ở Y3 vẫn rớt. Vì các ca chạy lần lượt và có thời gian dừng, đừng dùng chế độ này để đo thời gian ở Y6.
 
 ### Hai ca cần tài khoản
 
@@ -87,9 +100,19 @@ dotnet test FirstTests/FirstTests.csproj -- NUnit.NumberOfTestWorkers=0
 dotnet test FirstTests/FirstTests.csproj --filter "Name=KhongCho_DemNgaySauKhiChonPhim"
 ```
 
-### Tự xuất báo cáo Excel (dataOutput)
+### Tự xuất báo cáo Excel, HTML và ảnh PNG (dataOutput)
 
-Không cần chạy thêm lệnh nào. Chạy test xong, kể cả khi có ca rớt, chương trình tự tạo file `TestResults/KET_QUA_KIEM_THU_<ngày>_<giờ>.xlsx`. Chạy bằng `dotnet test` hay Test Explorer đều được.
+Không cần chạy thêm lệnh nào. Chạy test xong, kể cả khi có ca rớt, chương trình tự tạo 3 file cùng tên `KET_QUA_KIEM_THU_<ngày>_<giờ>` trong thư mục `TestResults`. Chạy bằng `dotnet test` hay Run All trong Test Explorer của Visual Studio đều được.
+
+| File | Nội dung |
+|---|---|
+| `.xlsx` | Sheet TỔNG QUAN và mỗi module một sheet, đủ 11 cột |
+| `.html` | Tổng kết và chi tiết từng ca, mở bằng trình duyệt. Ca rớt có kèm ảnh chụp màn hình |
+| `.png` | Ảnh chụp báo cáo HTML, để chèn vào Word hoặc slide. Báo cáo quá dài thì ảnh chỉ lấy 12.000 px đầu |
+
+Chạy xong, báo cáo HTML tự mở trên Windows (trên CI thì không). Không muốn tự mở thì sửa `"MoBaoCao": false` trong `appsettings.json`. Báo cáo có thể hiện email của tài khoản test, kể cả trong ảnh chụp, nên không đăng công khai.
+
+Trong file Excel:
 
 - Sheet **TỔNG QUAN** đếm Pass, Fail, Skip của từng module bằng công thức.
 - Mỗi module có một sheet, gồm cột STT và 11 cột: Module, Mã TC, Tên Test Case, Điều kiện tiên quyết, Bước thực hiện, Dữ liệu đầu vào, Kết quả mong đợi, Kết quả thực tế, Loại, Ưu tiên, Kết quả.
@@ -110,7 +133,7 @@ Cần Windows, SQL Server ở `localhost` (đăng nhập bằng tài khoản Win
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\TaoBangAccount.ps1
 ```
 
-2. Mở web, chạy toàn bộ test, xuất Excel rồi tắt web. Thay đường dẫn bằng thư mục có file `FPolyCinema.Web.csproj`:
+2. Mở web, chạy toàn bộ test, xuất báo cáo rồi tắt web. Thay đường dẫn bằng thư mục có file `FPolyCinema.Web.csproj`:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\ChayTestLocalhost.ps1 -Web "D:\FPolyCinema.Web"

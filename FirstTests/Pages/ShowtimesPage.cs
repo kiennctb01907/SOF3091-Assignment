@@ -1,3 +1,4 @@
+using FirstTests.Core;
 using FirstTests.Utilities;
 using OpenQA.Selenium;
 
@@ -25,6 +26,7 @@ public class ShowtimesPage : BasePage
         var nut = TimTatCa(nutNgay)[viTri];
         string ngay = LayNgayTrongLink(nut);
         Log.Info($"Chon ngay {ngay}");
+        CheDoXem.TruocKhiThaoTac(driver, nut);
         nut.Click();
         ChoUrlChua($"date={ngay}");
         return ngay;

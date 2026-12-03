@@ -42,8 +42,12 @@ public abstract class BasePage
     {
         Log.Info($"Nhap vao {locator}");
         var e = Tim(locator);
+        CheDoXem.TruocKhiThaoTac(driver, e);
         e.Clear();
-        e.SendKeys(text);
+        if (CheDoXem.Bat)
+            foreach (char c in text) e.SendKeys(c.ToString());   // go tung ky tu de kip nhin
+        else
+            e.SendKeys(text);
     }
 
     /// <summary>
@@ -53,6 +57,7 @@ public abstract class BasePage
     protected void Bam(By locator)
     {
         Log.Info($"Bam {locator}");
+        if (CheDoXem.Bat) CheDoXem.TruocKhiThaoTac(driver, Tim(locator));
         wait.Until(d =>
         {
             try

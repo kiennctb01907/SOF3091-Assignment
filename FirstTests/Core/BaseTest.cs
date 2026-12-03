@@ -18,6 +18,7 @@ public abstract class BaseTest
     protected TestConfig cfg = null!;
     private Stopwatch dongHo = null!;
     private KichBan kichBan = new();
+    private bool dangGiuLuot;
 
     /// <summary>Dieu test doc duoc tren web, gan truoc cau Assert (cot "Ket qua thuc te" trong Excel).</summary>
     protected string thucTe = "";
@@ -30,6 +31,8 @@ public abstract class BaseTest
         var test = TestContext.CurrentContext.Test;
         kichBan = KichBan.Lay(test.Name, test.MethodName, test.Arguments);
         cfg = ConfigReader.Load();
+        dangGiuLuot = CheDoXem.DoiLuot();
+        dongHo.Restart();   // khong tinh thoi gian doi den luot
         Log.Info($"BAT DAU - trinh duyet {cfg.Browser}, headless={cfg.Headless}");
 
         driver = DriverFactory.Create(cfg);
@@ -41,13 +44,13 @@ public abstract class BaseTest
     public void DongDriver()
     {
         var ketQua = TestContext.CurrentContext.Result;
+        string? anh = null;
         try
         {
-            GhiVaoBaoCao(ketQua);
             if (ketQua.Outcome.Status == TestStatus.Failed)
             {
                 Log.Error($"ROT sau {dongHo.Elapsed.TotalSeconds:0.0}s: {ketQua.Message?.Split('\n')[0].Trim()}");
-                string? anh = ScreenshotHelper.Chup(driver);
+                anh = ScreenshotHelper.Chup(driver);
                 if (anh != null) Log.Error($"Da chup man hinh: {anh}");
             }
             else
@@ -57,27 +60,47 @@ public abstract class BaseTest
         }
         finally
         {
-            // Chup anh loi khong duoc lam cho trinh duyet bi bo lai chay ngam
-            driver?.Quit();
-            driver?.Dispose();
+            // Chup anh hay ghi bao cao loi cung khong duoc de trinh duyet bi bo lai chay ngam
+            try
+            {
+                GhiVaoBaoCao(ketQua, anh);
+            }
+            finally
+            {
+                try
+                {
+                    CheDoXem.TruocKhiDong(driver);
+                    driver?.Quit();
+                    driver?.Dispose();
+                }
+                finally
+                {
+                    // Luon tra luot, neu khong cac ca sau se doi mai
+                    if (dangGiuLuot) CheDoXem.TraLuot();
+                    dangGiuLuot = false;
+                }
+            }
         }
     }
 
-    private void GhiVaoBaoCao(TestContext.ResultAdapter ketQua)
+    private void GhiVaoBaoCao(TestContext.ResultAdapter ketQua, string? anh)
     {
         string loi = ketQua.Message?.Trim() ?? "";
+        void Them(string noiDung, string pass) =>
+            KetQuaTest.Them(new DongKetQua(kichBan, noiDung, pass, dongHo.Elapsed.TotalSeconds, anh));
+
         switch (ketQua.Outcome.Status)
         {
             case TestStatus.Failed:
                 string daDoc = thucTe.Length > 0 ? thucTe : TrangHienTai();
-                BaoCaoExcel.Them(kichBan, $"{daDoc}\nLỗi: {loi}", "Fail");
+                Them($"{daDoc}\nLỗi: {loi}", "Fail");
                 break;
             case TestStatus.Skipped:
             case TestStatus.Inconclusive:
-                BaoCaoExcel.Them(kichBan, $"Không chạy: {loi}", "Skip");
+                Them($"Không chạy: {loi}", "Skip");
                 break;
             default:
-                BaoCaoExcel.Them(kichBan, thucTe.Length > 0 ? thucTe : TrangHienTai(), "Pass");
+                Them(thucTe.Length > 0 ? thucTe : TrangHienTai(), "Pass");
                 break;
         }
     }
