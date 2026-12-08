@@ -27,7 +27,7 @@ SOF3091_Assignment/
 │   ├── Pages/            BasePage và Page của từng trang
 │   ├── Tests/            FirstTest, LoginTests, DangNhapCsdlTests, ValidationTests, QuickBuyTests, MovieTests, WaitTests
 │   ├── Utilities/        Log, ScreenshotHelper, KetQuaTest, BaoCaoExcel, BaoCaoHtml (dataOutput)
-│   └── XuatBaoCao.cs     tự xuất Excel, HTML, PNG sau khi chạy xong
+│   └── XuatBaoCao.cs     tự xuất Excel, HTML, PNG, PDF sau khi chạy xong
 ├── docs/
 │   ├── Y7_su_dung_AI.md   prompt, bảng giữ/bỏ/sửa, lỗi của AI
 │   └── Y8_Y9_git_ci.md    nhánh, xung đột, CI xanh và đỏ
@@ -100,15 +100,16 @@ dotnet test FirstTests/FirstTests.csproj -- NUnit.NumberOfTestWorkers=0
 dotnet test FirstTests/FirstTests.csproj --filter "Name=KhongCho_DemNgaySauKhiChonPhim"
 ```
 
-### Tự xuất báo cáo Excel, HTML và ảnh PNG (dataOutput)
+### Tự xuất báo cáo Excel, HTML, ảnh PNG và PDF (dataOutput)
 
-Không cần chạy thêm lệnh nào. Chạy test xong, kể cả khi có ca rớt, chương trình tự tạo 3 file cùng tên `KET_QUA_KIEM_THU_<ngày>_<giờ>` trong thư mục `TestResults`. Chạy bằng `dotnet test` hay Run All trong Test Explorer của Visual Studio đều được.
+Không cần chạy thêm lệnh nào. Chạy test xong, kể cả khi có ca rớt, chương trình tự tạo 4 file cùng tên `KET_QUA_KIEM_THU_<ngày>_<giờ>` trong thư mục `TestResults`. Chạy bằng `dotnet test` hay Run All trong Test Explorer của Visual Studio đều được.
 
 | File | Nội dung |
 |---|---|
 | `.xlsx` | Sheet TỔNG QUAN và mỗi module một sheet, đủ 11 cột |
 | `.html` | Tổng kết và chi tiết từng ca, mở bằng trình duyệt. Ca rớt có kèm ảnh chụp màn hình |
 | `.png` | Ảnh chụp báo cáo HTML, để chèn vào Word hoặc slide. Báo cáo quá dài thì ảnh chỉ lấy 12.000 px đầu |
+| `.pdf` | Báo cáo HTML in ra PDF khổ A4 nằm ngang, giữ màu Pass/Fail và ảnh ca rớt. PDF tự chia trang nên không bị cắt như ảnh PNG |
 
 Chạy xong, báo cáo HTML tự mở trên Windows (trên CI thì không). Không muốn tự mở thì sửa `"MoBaoCao": false` trong `appsettings.json`. Báo cáo có thể hiện email của tài khoản test, kể cả trong ảnh chụp, nên không đăng công khai.
 

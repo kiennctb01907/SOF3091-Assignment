@@ -8,7 +8,7 @@ using OpenQA.Selenium;
 namespace FirstTests.Utilities;
 
 /// <summary>
-/// Xuat bao cao HTML (mot file, khong can Internet de xem) va chup bao cao do thanh anh PNG.
+/// Xuat bao cao HTML (mot file, khong can Internet de xem), roi tu file do chup anh PNG va in ra PDF.
 /// </summary>
 public static class BaoCaoHtml
 {
@@ -36,6 +36,14 @@ public static class BaoCaoHtml
         tr.pass td{background:#E2EFDA}tr.fail td{background:#F8CBAD}tr.skip td{background:#FFF2CC}
         tr.tong td{background:#DDEBF7;font-weight:bold}
         img{display:block;max-width:100%;margin-top:8px;border:1px solid #8a94a3}
+        @media print{
+          body{padding:0;background:#fff;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+          td:first-child{overflow-wrap:normal}
+          h2{break-after:avoid}
+          tr{break-inside:avoid}
+          thead{display:table-header-group}
+          img{max-height:9cm;width:auto}
+        }
         """;
 
     /// <summary>Ghi file HTML, tra ve duong dan.</summary>
@@ -66,7 +74,7 @@ public static class BaoCaoHtml
 
         foreach (var (module, ca) in nhom)
         {
-            h.Append($"<h2>{Ma(module)}</h2><table><colgroup><col style=\"width:10%\"><col style=\"width:18%\"><col style=\"width:16%\">")
+            h.Append($"<h2>{Ma(module)}</h2><table><colgroup><col style=\"width:11%\"><col style=\"width:17%\"><col style=\"width:16%\">")
                 .Append("<col style=\"width:21%\"><col style=\"width:22%\"><col style=\"width:6%\"><col style=\"width:7%\"></colgroup>")
                 .Append("<thead><tr><th>Mã TC</th><th>Tên Test Case</th><th>Dữ liệu đầu vào</th><th>Kết quả mong đợi</th>")
                 .Append("<th class=\"thuc-te\">Kết quả thực tế</th><th class=\"giua\">Giây</th><th class=\"giua\">Kết quả</th></tr></thead><tbody>");
@@ -89,12 +97,60 @@ public static class BaoCaoHtml
     /// <summary>Mo file HTML bang trinh duyet chay an roi chup toan bo trang thanh anh PNG.</summary>
     public static string XuatPng(string fileHtml, string filePng)
     {
+        IWebDriver driver = MoBaoCaoBangTrinhDuyetAn(fileHtml);
+        try
+        {
+            var js = (IJavaScriptExecutor)driver;
+            int caoTrang = Convert.ToInt32(js.ExecuteScript("return document.documentElement.scrollHeight;"));
+            int khung = Convert.ToInt32(js.ExecuteScript("return window.outerHeight - window.innerHeight;"));
+            driver.Manage().Window.Size = new System.Drawing.Size(RongAnh, Math.Min(caoTrang, CaoToiDa) + Math.Max(0, khung));
+
+            ((ITakesScreenshot)driver).GetScreenshot().SaveAsFile(filePng);
+            if (caoTrang > CaoToiDa) Log.Warn($"Bao cao dai {caoTrang}px, anh PNG chi lay {CaoToiDa}px dau. Xem day du trong file HTML hoac PDF.");
+            return filePng;
+        }
+        finally
+        {
+            driver.Quit();
+            driver.Dispose();
+        }
+    }
+
+    /// <summary>
+    /// In file HTML ra PDF kho A4 nam ngang bang trinh duyet chay an. Khac anh PNG, PDF tu chia trang
+    /// nen bao cao dai bao nhieu cung khong bi cat.
+    /// </summary>
+    public static string XuatPdf(string fileHtml, string filePdf)
+    {
+        IWebDriver driver = MoBaoCaoBangTrinhDuyetAn(fileHtml);
+        try
+        {
+            var tuyChon = new PrintOptions
+            {
+                Orientation = PrintOrientation.Landscape,
+                PageDimensions = PrintOptions.PageSize.A4,
+                OutputBackgroundImages = true,   // giu mau xanh/do cua dong Pass/Fail
+                ShrinkToFit = true
+            };
+            ((ISupportsPrint)driver).Print(tuyChon).SaveAsFile(filePdf);
+            return filePdf;
+        }
+        finally
+        {
+            driver.Quit();
+            driver.Dispose();
+        }
+    }
+
+    /// <summary>Mo file bao cao bang Chrome chay an (luon an, khong phu thuoc Headless trong appsettings.json).</summary>
+    private static IWebDriver MoBaoCaoBangTrinhDuyetAn(string fileHtml)
+    {
         var cfg = ConfigReader.Load();
         IWebDriver driver = DriverFactory.Create(new TestConfig
         {
             Browser = cfg.Browser,
             PageLoadSeconds = cfg.PageLoadSeconds,
-            Headless = true,      // luon chay an, khong phu thuoc Headless trong appsettings.json
+            Headless = true,
             LoadImages = true,    // de hien anh chup cua ca rot
             WindowWidth = RongAnh,
             WindowHeight = 1000
@@ -102,19 +158,13 @@ public static class BaoCaoHtml
         try
         {
             driver.Navigate().GoToUrl(new Uri(fileHtml).AbsoluteUri);
-            var js = (IJavaScriptExecutor)driver;
-            int caoTrang = Convert.ToInt32(js.ExecuteScript("return document.documentElement.scrollHeight;"));
-            int khung = Convert.ToInt32(js.ExecuteScript("return window.outerHeight - window.innerHeight;"));
-            driver.Manage().Window.Size = new System.Drawing.Size(RongAnh, Math.Min(caoTrang, CaoToiDa) + Math.Max(0, khung));
-
-            ((ITakesScreenshot)driver).GetScreenshot().SaveAsFile(filePng);
-            if (caoTrang > CaoToiDa) Log.Warn($"Bao cao dai {caoTrang}px, anh PNG chi lay {CaoToiDa}px dau. Xem day du trong file HTML.");
-            return filePng;
+            return driver;
         }
-        finally
+        catch
         {
             driver.Quit();
             driver.Dispose();
+            throw;
         }
     }
 
