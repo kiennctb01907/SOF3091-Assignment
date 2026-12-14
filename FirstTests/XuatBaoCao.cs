@@ -6,7 +6,7 @@ namespace FirstTests;
 
 /// <summary>
 /// NUnit tu goi ham nay MOT lan sau khi tat ca test chay xong (ke ca khi co ca rot), nen chay bang
-/// dotnet test hay Test Explorer deu tu xuat 3 file cung ten trong TestResults: Excel, HTML va PNG.
+/// dotnet test hay Test Explorer deu tu xuat 4 file cung ten trong TestResults: Excel, HTML, PNG va PDF.
 /// </summary>
 [SetUpFixture]
 public class XuatBaoCao
@@ -26,6 +26,7 @@ public class XuatBaoCao
         if (html != null)
         {
             Thu("ANH PNG", () => BaoCaoHtml.XuatPng(html, ten + ".png"), loi);
+            Thu("PDF", () => BaoCaoHtml.XuatPdf(html, ten + ".pdf"), loi);
             MoBaoCao(html);
         }
 
