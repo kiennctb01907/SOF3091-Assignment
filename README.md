@@ -117,7 +117,7 @@ Trong file Excel:
 
 - Sheet **TỔNG QUAN** đếm Pass, Fail, Skip của từng module bằng công thức.
 - Mỗi module có một sheet, gồm cột STT và 11 cột: Module, Mã TC, Tên Test Case, Điều kiện tiên quyết, Bước thực hiện, Dữ liệu đầu vào, Kết quả mong đợi, Kết quả thực tế, Loại, Ưu tiên, Kết quả.
-- Kết quả thực tế là nội dung test đọc được trên web. Với ca rớt, cột này có thêm thông báo lỗi; với ca bỏ qua, cột này ghi lý do.
+- Kết quả thực tế là nội dung test đọc được trên web. Dòng cuối là đối chiếu: khớp hay không khớp kết quả mong đợi; với ca bỏ qua, cột này ghi lý do. Phần so sánh chi tiết của NUnit (`Expected`, `But was`) chỉ có trong Test Explorer và file `.trx`.
 - Mật khẩu luôn được ghi là `***`.
 
 Kịch bản của các ca thường nằm ở `FirstTests/Data/kich-ban.json`. Ca [Explicit] chỉ có trong Excel khi được chạy riêng.

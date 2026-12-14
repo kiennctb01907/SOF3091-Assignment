@@ -83,6 +83,10 @@ public abstract class BaseTest
         }
     }
 
+    /// <summary>
+    /// Ghi dieu doc duoc tren web va ket luan doi chieu voi ket qua mong doi. Phan so sanh cua NUnit
+    /// (Expected, But was) khong dua vao bao cao, muon xem thi mo Test Explorer hoac file .trx.
+    /// </summary>
     private void GhiVaoBaoCao(TestContext.ResultAdapter ketQua, string? anh)
     {
         string loi = ketQua.Message?.Trim() ?? "";
@@ -92,17 +96,31 @@ public abstract class BaseTest
         switch (ketQua.Outcome.Status)
         {
             case TestStatus.Failed:
-                string daDoc = thucTe.Length > 0 ? thucTe : TrangHienTai();
-                Them($"{daDoc}\nLỗi: {loi}", "Fail");
+                // Label "Error": test dung giua chung vi ngoai le, chua toi cau Assert nen chua doi chieu duoc
+                string ketLuan = ketQua.Outcome.Label == ResultState.Error.Label
+                    ? $"Chưa đối chiếu được: {LyDoDung(loi)}"
+                    : "Đối chiếu: Không khớp kết quả mong đợi";
+                Them($"{DaDoc()}\n{ketLuan}", "Fail");
                 break;
             case TestStatus.Skipped:
             case TestStatus.Inconclusive:
                 Them($"Không chạy: {loi}", "Skip");
                 break;
             default:
-                Them(thucTe.Length > 0 ? thucTe : TrangHienTai(), "Pass");
+                Them($"{DaDoc()}\nĐối chiếu: Khớp kết quả mong đợi", "Pass");
                 break;
         }
+    }
+
+    private string DaDoc() => thucTe.Length > 0 ? thucTe : TrangHienTai();
+
+    /// <summary>Rut gon thong bao ngoai le, dang "Ten.Ngoai.Le : noi dung", thanh mot dong de doc.</summary>
+    private static string LyDoDung(string loi)
+    {
+        if (loi.Contains(nameof(WebDriverTimeoutException))) return "hết thời gian chờ, web không hiện nội dung cần kiểm tra";
+        string dongDau = loi.Split('\n')[0].Trim();
+        int i = dongDau.IndexOf(" : ", StringComparison.Ordinal);
+        return i < 0 ? dongDau : dongDau[(i + 3)..];
     }
 
     private string TrangHienTai()
