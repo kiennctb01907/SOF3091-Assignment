@@ -18,6 +18,9 @@ public static class ConfigReader
             // AppContext.BaseDirectory luon tro vao bin/Debug/net8.0 du chay bang terminal hay Test Explorer
             .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("Config/appsettings.json", optional: false)
+            // File theo moi truong chi ghi de cac khoa khac biet, vi du: $env:TEST_MoiTruong="localhost"
+            // thi doc them Config/appsettings.localhost.json. Khong dat bien nay thi bo qua.
+            .AddJsonFile($"Config/appsettings.{MoiTruong()}.json", optional: true)
             // Cho phep ghi de khi chay, vi du: $env:TEST_Browser="edge"; dotnet test
             .AddEnvironmentVariables("TEST_")
             .Build();
@@ -29,5 +32,11 @@ public static class ConfigReader
             throw new InvalidOperationException("BaseUrl trong appsettings.json dang de trong.");
 
         return cfg;
+    }
+
+    private static string MoiTruong()
+    {
+        var ten = Environment.GetEnvironmentVariable("TEST_MoiTruong");
+        return string.IsNullOrWhiteSpace(ten) ? "khong-co" : ten.Trim().ToLowerInvariant();
     }
 }

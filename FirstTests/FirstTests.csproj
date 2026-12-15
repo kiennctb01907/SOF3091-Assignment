@@ -30,7 +30,7 @@
 
   <!-- File cau hinh va du lieu phai duoc chep sang bin/ thi luc chay moi doc duoc -->
   <ItemGroup>
-    <None Update="Config\appsettings.json">
+    <None Update="Config\appsettings*.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Data\*.json">

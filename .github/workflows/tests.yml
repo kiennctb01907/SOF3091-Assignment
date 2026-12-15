@@ -44,3 +44,24 @@ jobs:
           name: bao-cao-test
           path: ketqua/ketqua.trx
           if-no-files-found: warn
+
+  # Cung ma nguon, chi doi trinh duyet bang bien moi truong. May ao Ubuntu co san Firefox.
+  firefox-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Chay nhom Smoke tren Firefox headless
+        env:
+          TEST_Browser: firefox
+          TEST_Headless: "true"
+        run: >
+          dotnet test FirstTests/FirstTests.csproj
+          --filter "Category=Smoke"
+          --logger "console;verbosity=normal"
