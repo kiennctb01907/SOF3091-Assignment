@@ -1,4 +1,5 @@
 using FirstTests.Core;
+using FirstTests.Data;
 using FirstTests.Pages;
 
 namespace FirstTests.Tests;
@@ -27,6 +28,18 @@ public class MovieTests : BaseTest
         var trangPhim = new MoviesPage(driver).MoTabDangChieu();
 
         int soPhim = trangPhim.DemPhim(), soTrenTab = trangPhim.LaySoPhimTrenTab();
+        thucTe = $"Đếm được {soPhim} phim, trên tab ghi {soTrenTab}";
+
+        Assert.That(soPhim, Is.EqualTo(soTrenTab));
+    }
+
+    /// <summary>Tab Sap chieu co the khong co phim nao; so phim van phai khop voi so tren tab.</summary>
+    [Test]
+    public void TabSapChieu_SoPhimKhopVoiSoTrenTab()
+    {
+        var trangPhim = new MoviesPage(driver).MoTabSapChieu();
+
+        int soPhim = trangPhim.DemPhimCoTheRong(), soTrenTab = trangPhim.LaySoPhimTrenTab();
         thucTe = $"Đếm được {soPhim} phim, trên tab ghi {soTrenTab}";
 
         Assert.That(soPhim, Is.EqualTo(soTrenTab));
@@ -66,6 +79,31 @@ public class MovieTests : BaseTest
         Assert.Multiple(() =>
         {
             Assert.That(nhom, Is.EqualTo("Combo"));
+            Assert.That(soMon, Is.LessThan(tatCa));
+            Assert.That(gia, Has.All.EndsWith("₫"));
+        });
+    }
+
+    private static IEnumerable<TestCaseData> DuLieuNhomMon() =>
+        DocJson.DanhSach<NhomMonData>("nhom-mon.json")
+            .Select(d => new TestCaseData(d).SetName($"BapNuoc_LocNhom_{d.Ten}").SetDescription(d.GhiChu));
+
+    [TestCaseSource(nameof(DuLieuNhomMon))]
+    public void BapNuoc_LocTheoNhom(NhomMonData d)
+    {
+        var menu = new MenuPage(driver).MoTrang();
+        int tatCa = menu.DemMon();
+
+        menu.LocNhom(d.CategoryId);
+
+        string nhom = menu.LayNhomDangChon();
+        int soMon = menu.DemMon();
+        var gia = menu.LayDanhSachGia();
+        thucTe = $"Nhóm đang chọn: {nhom}\nCòn {soMon}/{tatCa} món, giá: {string.Join("; ", gia)}";
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(nhom, Is.EqualTo(d.TenNhom));
             Assert.That(soMon, Is.LessThan(tatCa));
             Assert.That(gia, Has.All.EndsWith("₫"));
         });

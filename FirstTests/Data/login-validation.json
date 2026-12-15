@@ -38,5 +38,69 @@
     "LoaiCa": "Loi",
     "LoiEmail": "Email chưa đúng định dạng, ví dụ ten@gmail.com.",
     "GhiChu": "Email thieu ten mien"
+  },
+  {
+    "MaTC": "TC_AUTH_206",
+    "Ten": "EmailChuHoa",
+    "Email": "TEN.SV@FPT.EDU.VN",
+    "LoaiCa": "Thuong",
+    "LoiEmail": "",
+    "GhiChu": "Email viet hoa toan bo van hop le"
+  },
+  {
+    "MaTC": "TC_AUTH_207",
+    "Ten": "EmailCoDauCong",
+    "Email": "ten+phim@gmail.com",
+    "LoaiCa": "Thuong",
+    "LoiEmail": "",
+    "GhiChu": "Email co dau + o phan ten van hop le"
+  },
+  {
+    "MaTC": "TC_AUTH_208",
+    "Ten": "EmailTenMienNhieuCap",
+    "Email": "sv@student.fpt.edu.vn",
+    "LoaiCa": "Thuong",
+    "LoiEmail": "",
+    "GhiChu": "Ten mien nhieu cap"
+  },
+  {
+    "MaTC": "TC_AUTH_209",
+    "Ten": "EmailKhongCoDuoiTenMien",
+    "Email": "a@b",
+    "LoaiCa": "Bien",
+    "LoiEmail": "",
+    "GhiChu": "Khong co .com: quy tac email cua jquery-validate van cho qua"
+  },
+  {
+    "MaTC": "TC_AUTH_210",
+    "Ten": "HaiDauACong",
+    "Email": "ten@@gmail.com",
+    "LoaiCa": "Loi",
+    "LoiEmail": "Email chưa đúng định dạng, ví dụ ten@gmail.com.",
+    "GhiChu": "Email co hai dau @"
+  },
+  {
+    "MaTC": "TC_AUTH_211",
+    "Ten": "CoKhoangTrang",
+    "Email": "ten sv@gmail.com",
+    "LoaiCa": "Loi",
+    "LoiEmail": "Email chưa đúng định dạng, ví dụ ten@gmail.com.",
+    "GhiChu": "Email co khoang trang o giua"
+  },
+  {
+    "MaTC": "TC_AUTH_212",
+    "Ten": "ThieuPhanTen",
+    "Email": "@gmail.com",
+    "LoaiCa": "Loi",
+    "LoiEmail": "Email chưa đúng định dạng, ví dụ ten@gmail.com.",
+    "GhiChu": "Email bat dau bang @, thieu phan ten"
+  },
+  {
+    "MaTC": "TC_AUTH_213",
+    "Ten": "HaiDauChamLienNhau",
+    "Email": "ten@gmail..com",
+    "LoaiCa": "Loi",
+    "LoiEmail": "Email chưa đúng định dạng, ví dụ ten@gmail.com.",
+    "GhiChu": "Ten mien co hai dau cham lien nhau"
   }
 ]

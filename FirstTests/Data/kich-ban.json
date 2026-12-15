@@ -160,5 +160,27 @@
     "BuocThucHien": "1. Mở /menu\n2. Đếm số món\n3. Bấm Combo\n4. Đếm lại và xem giá",
     "DuLieuVao": "Nhóm = Combo",
     "MongDoi": "Ít món hơn lúc đầu, giá nào cũng có ₫"
+  },
+  {
+    "Ham": "TabSapChieu_SoPhimKhopVoiSoTrenTab",
+    "Module": "Phim và lịch chiếu",
+    "MaTC": "TC_MOVIE_004",
+    "TenTC": "Tab Sắp chiếu: số phim khớp với số trên tab",
+    "DieuKien": "Web đang chạy",
+    "BuocThucHien": "1. Mở /movies?tab=soon\n2. Đếm số phim\n3. Đọc số trên tab",
+    "DuLieuVao": "Tab = Sắp chiếu",
+    "MongDoi": "Số phim bằng số trên tab (có thể là 0)",
+    "Loai": "Ca biên"
+  },
+  {
+    "Ham": "TrangKhongTonTai_BamVeTrangChinh",
+    "Module": "Điều hướng",
+    "MaTC": "TC_NAV_201",
+    "TenTC": "Trang 404: bấm Về trang chính",
+    "DieuKien": "Web đang chạy",
+    "BuocThucHien": "1. Mở /khong-co-trang-nay\n2. Bấm Về trang chính",
+    "DuLieuVao": "URL = /khong-co-trang-nay",
+    "MongDoi": "Về trang chủ\nTiêu đề: Trang chủ · FPoly Cinema",
+    "Loai": "Ca lỗi"
   }
 ]
