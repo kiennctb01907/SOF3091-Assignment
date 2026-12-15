@@ -29,6 +29,9 @@ public class KichBan
             {
                 case LoginValidationData d: return TuDangNhap(d);
                 case RegisterValidationData d: return TuDangKy(d);
+                case TrangData d: return TuTrang(d);
+                case LienKetData d: return TuLienKet(d);
+                case NhomMonData d: return TuNhomMon(d);
                 case string ma when ma.Length > 0: return TuTaiKhoan(AccountDb.Lay(ma));
             }
             if (tenHam != null && tuFile.Value.TryGetValue(tenHam, out var kb)) return kb;
@@ -77,6 +80,42 @@ public class KichBan
         BuocThucHien = $"1. Mở /Login/Register\n2. Nhập ô {d.Truong}\n3. Bấm Tab để rời ô (không gửi form)",
         DuLieuVao = $"{d.Truong} = {HienChu(d.GiaTri)}",
         MongDoi = $"Lỗi ô {d.Truong}: {HienLoi(d.ThongBaoLoi)}",
+        Loai = LoaiCa(d.LoaiCa)
+    };
+
+    private static KichBan TuTrang(TrangData d) => new()
+    {
+        Module = "Điều hướng",
+        MaTC = d.MaTC,
+        TenTC = $"Mở thẳng đường dẫn: {d.Ten}",
+        DieuKien = "Web đang chạy",
+        BuocThucHien = $"1. Mở /{d.DuongDan}\n2. Đọc tiêu đề tab và tiêu đề lớn",
+        DuLieuVao = $"URL = /{d.DuongDan}",
+        MongDoi = $"Tiêu đề: {d.TieuDe}\nTiêu đề lớn: {d.TieuDeLon}",
+        Loai = LoaiCa(d.LoaiCa)
+    };
+
+    private static KichBan TuLienKet(LienKetData d) => new()
+    {
+        Module = "Điều hướng",
+        MaTC = d.MaTC,
+        TenTC = $"Bấm liên kết: {d.Ten}",
+        DieuKien = "Web đang chạy",
+        BuocThucHien = $"1. Mở /{d.TrangBatDau}\n2. Bấm liên kết {d.Href} ở vùng {d.Vung}",
+        DuLieuVao = $"Liên kết = {d.Href}",
+        MongDoi = $"Mở {d.DuongDanMongDoi}\nTiêu đề: {d.TieuDe}",
+        Loai = LoaiCa(d.LoaiCa)
+    };
+
+    private static KichBan TuNhomMon(NhomMonData d) => new()
+    {
+        Module = "Bắp nước",
+        MaTC = d.MaTC,
+        TenTC = $"Lọc nhóm {d.TenNhom}",
+        DieuKien = $"Có món trong nhóm {d.TenNhom}",
+        BuocThucHien = $"1. Mở /menu\n2. Đếm số món\n3. Bấm {d.TenNhom}\n4. Đếm lại và xem giá",
+        DuLieuVao = $"Nhóm = {d.TenNhom}",
+        MongDoi = "Nhóm được đánh dấu, có món nhưng ít hơn lúc đầu, giá nào cũng có ₫",
         Loai = LoaiCa(d.LoaiCa)
     };
 

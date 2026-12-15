@@ -13,7 +13,7 @@ public static class KetQuaTest
     private static readonly ConcurrentBag<DongKetQua> danhSach = new();
 
     private static readonly string[] thuTuModule =
-        { "Xác thực", "Đăng ký", "Mua vé nhanh", "Phim và lịch chiếu", "Bắp nước", "Trang chủ" };
+        { "Xác thực", "Đăng ký", "Mua vé nhanh", "Phim và lịch chiếu", "Bắp nước", "Điều hướng", "Trang chủ" };
 
     public static void Them(DongKetQua dong) => danhSach.Add(dong);
 

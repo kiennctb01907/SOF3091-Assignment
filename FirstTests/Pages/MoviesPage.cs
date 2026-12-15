@@ -17,6 +17,16 @@ public class MoviesPage : BasePage
         return this;
     }
 
+    public MoviesPage MoTabSapChieu()
+    {
+        MoDuongDan("movies?tab=soon");
+        Tim(soPhimTrenTab);
+        return this;
+    }
+
+    /// <summary>Dem phim khi danh sach co the rong (trang do may chu tao san nen khong can cho).</summary>
+    public int DemPhimCoTheRong() => driver.FindElements(thePhim).Count;
+
     public int DemPhim() => TimTatCa(thePhim).Count;
 
     public int LaySoPhimTrenTab() => int.Parse(LayChu(soPhimTrenTab));

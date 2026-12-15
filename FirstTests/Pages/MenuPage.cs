@@ -8,7 +8,6 @@ public class MenuPage : BasePage
     private readonly By theMon = By.CssSelector(".combo-card");
     private readonly By giaMon = By.CssSelector(".combo-card .money");
     private readonly By nhomDangChon = By.CssSelector(".filter-chip[aria-current='true']");
-    private readonly By nhomCombo = By.CssSelector(".filter-chip[href='/menu?categoryId=4']");
 
     public MenuPage(IWebDriver driver) : base(driver) { }
 
@@ -22,10 +21,15 @@ public class MenuPage : BasePage
 
     public IReadOnlyList<string> LayDanhSachGia() => TimTatCa(giaMon).Select(e => e.Text.Trim()).ToList();
 
-    public MenuPage LocNhomCombo()
+    // Nut loc cua mot nhom, vi du Combo la categoryId=4
+    private static By NutNhom(int categoryId) => By.CssSelector($".filter-chip[href='/menu?categoryId={categoryId}']");
+
+    public MenuPage LocNhomCombo() => LocNhom(4);
+
+    public MenuPage LocNhom(int categoryId)
     {
-        Bam(nhomCombo);
-        ChoUrlChua("categoryId=4");
+        Bam(NutNhom(categoryId));
+        ChoUrlChua($"categoryId={categoryId}");
         return this;
     }
 

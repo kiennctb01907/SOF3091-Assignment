@@ -1,0 +1,90 @@
+[
+  {
+    "MaTC": "TC_NAV_101",
+    "Ten": "DauTrang_Phim",
+    "TrangBatDau": "",
+    "Vung": "header",
+    "Href": "/movies",
+    "DuongDanMongDoi": "/movies",
+    "TieuDe": "Phim · FPoly Cinema",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Menu dau trang: Phim"
+  },
+  {
+    "MaTC": "TC_NAV_102",
+    "Ten": "DauTrang_LichChieu",
+    "TrangBatDau": "",
+    "Vung": "header",
+    "Href": "/showtimes",
+    "DuongDanMongDoi": "/showtimes",
+    "TieuDe": "Lịch chiếu · FPoly Cinema",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Menu dau trang: Lich chieu"
+  },
+  {
+    "MaTC": "TC_NAV_103",
+    "Ten": "DauTrang_BapNuoc",
+    "TrangBatDau": "",
+    "Vung": "header",
+    "Href": "/menu",
+    "DuongDanMongDoi": "/menu",
+    "TieuDe": "Bắp nước · FPoly Cinema",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Menu dau trang: Bap nuoc"
+  },
+  {
+    "MaTC": "TC_NAV_104",
+    "Ten": "DauTrang_DangKy",
+    "TrangBatDau": "",
+    "Vung": "header",
+    "Href": "/Login/Register",
+    "DuongDanMongDoi": "/Login/Register",
+    "TieuDe": "Đăng ký thành viên · FPoly Cinema",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Nut Dang ky o dau trang"
+  },
+  {
+    "MaTC": "TC_NAV_105",
+    "Ten": "Logo_VeTrangChu",
+    "TrangBatDau": "menu",
+    "Vung": "header",
+    "Href": "/",
+    "DuongDanMongDoi": "/",
+    "TieuDe": "Trang chủ · FPoly Cinema",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Bam logo tu trang bap nuoc thi ve trang chu"
+  },
+  {
+    "MaTC": "TC_NAV_106",
+    "Ten": "DuongDan_TrangChu",
+    "TrangBatDau": "menu",
+    "Vung": "duong-dan",
+    "Href": "/",
+    "DuongDanMongDoi": "/",
+    "TieuDe": "Trang chủ · FPoly Cinema",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Bam \"Trang chu\" tren thanh vi tri trang"
+  },
+  {
+    "MaTC": "TC_NAV_107",
+    "Ten": "CuoiTrang_DieuKhoan",
+    "TrangBatDau": "",
+    "Vung": "footer",
+    "Href": "/policies/terms",
+    "DuongDanMongDoi": "/policies/terms",
+    "TieuDe": "Điều khoản sử dụng · FPoly Cinema",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Lien ket cuoi trang: Dieu khoan su dung"
+  },
+  {
+    "MaTC": "TC_NAV_108",
+    "Ten": "CuoiTrang_HuyVe",
+    "TrangBatDau": "",
+    "Vung": "footer",
+    "Href": "/policies/cancellation",
+    "DuongDanMongDoi": "/policies/cancellation",
+    "TieuDe": "Chính sách hủy vé · FPoly Cinema",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Lien ket cuoi trang: Dieu kien huy ve"
+  }
+]

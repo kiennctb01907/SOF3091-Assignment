@@ -1,0 +1,92 @@
+[
+  {
+    "MaTC": "TC_NAV_001",
+    "Ten": "Phim",
+    "DuongDan": "movies",
+    "TieuDe": "Phim · FPoly Cinema",
+    "TieuDeLon": "Phim",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Trang danh sach phim"
+  },
+  {
+    "MaTC": "TC_NAV_002",
+    "Ten": "LichChieu",
+    "DuongDan": "showtimes",
+    "TieuDe": "Lịch chiếu · FPoly Cinema",
+    "TieuDeLon": "Lịch chiếu",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Trang lich chieu"
+  },
+  {
+    "MaTC": "TC_NAV_003",
+    "Ten": "BapNuoc",
+    "DuongDan": "menu",
+    "TieuDe": "Bắp nước · FPoly Cinema",
+    "TieuDeLon": "Bắp nước",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Trang bap nuoc"
+  },
+  {
+    "MaTC": "TC_NAV_004",
+    "Ten": "DangNhap",
+    "DuongDan": "Login/Login",
+    "TieuDe": "Đăng nhập · FPoly Cinema",
+    "TieuDeLon": "Đăng nhập",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Mo thang trang dang nhap"
+  },
+  {
+    "MaTC": "TC_NAV_005",
+    "Ten": "DangKy",
+    "DuongDan": "Login/Register",
+    "TieuDe": "Đăng ký thành viên · FPoly Cinema",
+    "TieuDeLon": "Đăng ký thành viên",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Mo thang trang dang ky"
+  },
+  {
+    "MaTC": "TC_NAV_006",
+    "Ten": "DieuKhoan",
+    "DuongDan": "policies/terms",
+    "TieuDe": "Điều khoản sử dụng · FPoly Cinema",
+    "TieuDeLon": "Điều khoản sử dụng",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Trang dieu khoan su dung"
+  },
+  {
+    "MaTC": "TC_NAV_007",
+    "Ten": "HuyVe",
+    "DuongDan": "policies/cancellation",
+    "TieuDe": "Chính sách hủy vé · FPoly Cinema",
+    "TieuDeLon": "Chính sách hủy vé",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Trang chinh sach huy ve"
+  },
+  {
+    "MaTC": "TC_NAV_008",
+    "Ten": "DuongDanVietHoa",
+    "DuongDan": "MOVIES",
+    "TieuDe": "Phim · FPoly Cinema",
+    "TieuDeLon": "Phim",
+    "LoaiCa": "Bien",
+    "GhiChu": "Duong dan viet hoa van mo dung trang phim"
+  },
+  {
+    "MaTC": "TC_NAV_009",
+    "Ten": "TrangKhongTonTai",
+    "DuongDan": "khong-co-trang-nay",
+    "TieuDe": "Không tìm thấy trang · FPoly Cinema",
+    "TieuDeLon": "Không tìm thấy trang",
+    "LoaiCa": "Loi",
+    "GhiChu": "Duong dan khong co thi hien trang 404 cua web"
+  },
+  {
+    "MaTC": "TC_NAV_010",
+    "Ten": "PhimKhongTonTai",
+    "DuongDan": "movies/999999",
+    "TieuDe": "Không tìm thấy · FPoly Cinema",
+    "TieuDeLon": "Không tìm thấy",
+    "LoaiCa": "Loi",
+    "GhiChu": "Ma phim khong co thi bao khong tim thay"
+  }
+]

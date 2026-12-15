@@ -63,7 +63,9 @@ public abstract class BasePage
             try
             {
                 var e = Tim(locator);
-                ((IJavaScriptExecutor)d).ExecuteScript("arguments[0].scrollIntoView({block: 'center'});", e);
+                // Web dat scroll-behavior: smooth. Cuon tu tu thi click luc trang chua cuon toi,
+                // nen phai cuon ngay lap tuc (behavior 'instant')
+                ((IJavaScriptExecutor)d).ExecuteScript("arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});", e);
                 e.Click();
                 return true;
             }

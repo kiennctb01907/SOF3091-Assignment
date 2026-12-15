@@ -70,5 +70,131 @@
     "LoaiCa": "Loi",
     "ThongBaoLoi": "Email chưa đúng định dạng, ví dụ ten@gmail.com.",
     "GhiChu": "Email thieu ten mien"
+  },
+  {
+    "MaTC": "TC_REG_010",
+    "Ten": "HoTen_CoDau",
+    "Truong": "FullName",
+    "GiaTri": "Nguyễn Văn An",
+    "LoaiCa": "Thuong",
+    "ThongBaoLoi": "",
+    "GhiChu": "Ho ten tieng Viet co dau"
+  },
+  {
+    "MaTC": "TC_REG_011",
+    "Ten": "HoTen_MotKyTu",
+    "Truong": "FullName",
+    "GiaTri": "A",
+    "LoaiCa": "Bien",
+    "ThongBaoLoi": "",
+    "GhiChu": "Ho ten 1 ky tu, khong co do dai toi thieu"
+  },
+  {
+    "MaTC": "TC_REG_012",
+    "Ten": "HoTen_150KyTu",
+    "Truong": "FullName",
+    "GiaTri": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "LoaiCa": "Bien",
+    "ThongBaoLoi": "",
+    "GhiChu": "Dung bang do dai toi da 150 ky tu"
+  },
+  {
+    "MaTC": "TC_REG_013",
+    "Ten": "HoTen_ChiCoKhoangTrang",
+    "Truong": "FullName",
+    "GiaTri": "   ",
+    "LoaiCa": "Bien",
+    "ThongBaoLoi": "",
+    "GhiChu": "Chi go khoang trang: trinh duyet chua chan (quy tac required khong cat khoang trang). Ghi nhan de bao lai, chua kiem tra phia may chu"
+  },
+  {
+    "MaTC": "TC_REG_014",
+    "Ten": "Email_HopLe",
+    "Truong": "Email",
+    "GiaTri": "ten@gmail.com",
+    "LoaiCa": "Thuong",
+    "ThongBaoLoi": "",
+    "GhiChu": "Email dung nhu vi du tren form"
+  },
+  {
+    "MaTC": "TC_REG_015",
+    "Ten": "Email_ThieuACong",
+    "Truong": "Email",
+    "GiaTri": "tengmail.com",
+    "LoaiCa": "Loi",
+    "ThongBaoLoi": "Email chưa đúng định dạng, ví dụ ten@gmail.com.",
+    "GhiChu": "Email thieu dau @"
+  },
+  {
+    "MaTC": "TC_REG_016",
+    "Ten": "Email_HaiDauACong",
+    "Truong": "Email",
+    "GiaTri": "ten@@gmail.com",
+    "LoaiCa": "Loi",
+    "ThongBaoLoi": "Email chưa đúng định dạng, ví dụ ten@gmail.com.",
+    "GhiChu": "Email co hai dau @"
+  },
+  {
+    "MaTC": "TC_REG_017",
+    "Ten": "DienThoai_DauCong84",
+    "Truong": "Phone",
+    "GiaTri": "+84901234567",
+    "LoaiCa": "Thuong",
+    "ThongBaoLoi": "",
+    "GhiChu": "Co dau + va 11 chu so van hop le"
+  },
+  {
+    "MaTC": "TC_REG_018",
+    "Ten": "DienThoai_DauCong10So",
+    "Truong": "Phone",
+    "GiaTri": "+8490123456",
+    "LoaiCa": "Bien",
+    "ThongBaoLoi": "",
+    "GhiChu": "Dau + va 10 chu so"
+  },
+  {
+    "MaTC": "TC_REG_019",
+    "Ten": "DienThoai_DauCong12So",
+    "Truong": "Phone",
+    "GiaTri": "+849012345678",
+    "LoaiCa": "Bien",
+    "ThongBaoLoi": "Số điện thoại gồm 9–11 chữ số, ví dụ 0901234567.",
+    "GhiChu": "Dau + va 12 chu so, thua 1 so"
+  },
+  {
+    "MaTC": "TC_REG_020",
+    "Ten": "DienThoai_CoKhoangTrang",
+    "Truong": "Phone",
+    "GiaTri": "090 123 4567",
+    "LoaiCa": "Loi",
+    "ThongBaoLoi": "Số điện thoại gồm 9–11 chữ số, ví dụ 0901234567.",
+    "GhiChu": "So dien thoai co khoang trang"
+  },
+  {
+    "MaTC": "TC_REG_021",
+    "Ten": "DienThoai_CoGachNoi",
+    "Truong": "Phone",
+    "GiaTri": "090-123-4567",
+    "LoaiCa": "Loi",
+    "ThongBaoLoi": "Số điện thoại gồm 9–11 chữ số, ví dụ 0901234567.",
+    "GhiChu": "So dien thoai co dau gach noi"
+  },
+  {
+    "MaTC": "TC_REG_022",
+    "Ten": "DienThoai_DauCongOGiua",
+    "Truong": "Phone",
+    "GiaTri": "84+901234567",
+    "LoaiCa": "Loi",
+    "ThongBaoLoi": "Số điện thoại gồm 9–11 chữ số, ví dụ 0901234567.",
+    "GhiChu": "Dau + khong nam o dau"
+  },
+  {
+    "MaTC": "TC_REG_023",
+    "Ten": "DienThoai_ChuSoToanKhoan",
+    "Truong": "Phone",
+    "GiaTri": "０９０１２３４５６７",
+    "LoaiCa": "Loi",
+    "ThongBaoLoi": "Số điện thoại gồm 9–11 chữ số, ví dụ 0901234567.",
+    "GhiChu": "Chu so toan khoan (full-width) khong duoc tinh la chu so"
   }
 ]

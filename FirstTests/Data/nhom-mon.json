@@ -1,0 +1,26 @@
+[
+  {
+    "MaTC": "TC_MENU_002",
+    "Ten": "BapRang",
+    "CategoryId": 1,
+    "TenNhom": "Bắp rang",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Loc nhom Bap rang"
+  },
+  {
+    "MaTC": "TC_MENU_003",
+    "Ten": "DoAnVat",
+    "CategoryId": 3,
+    "TenNhom": "Đồ ăn vặt",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Loc nhom Do an vat"
+  },
+  {
+    "MaTC": "TC_MENU_004",
+    "Ten": "NuocUong",
+    "CategoryId": 2,
+    "TenNhom": "Nước uống",
+    "LoaiCa": "Thuong",
+    "GhiChu": "Loc nhom Nuoc uong"
+  }
+]

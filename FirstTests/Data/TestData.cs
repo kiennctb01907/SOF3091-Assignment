@@ -35,3 +35,40 @@ public static class DocJson
                ?? throw new InvalidOperationException($"Data/{tenFile} rong hoac sai dinh dang.");
     }
 }
+
+/// <summary>Mot dong trong Data/trang.json: mo thang mot duong dan va xem tieu de.</summary>
+public class TrangData
+{
+    public string MaTC { get; set; } = "";
+    public string Ten { get; set; } = "";
+    public string DuongDan { get; set; } = "";
+    public string TieuDe { get; set; } = "";      // tieu de tren tab trinh duyet
+    public string TieuDeLon { get; set; } = "";   // chu trong the h1
+    public string LoaiCa { get; set; } = "";
+    public string GhiChu { get; set; } = "";
+}
+
+/// <summary>Mot dong trong Data/lien-ket.json: bam mot lien ket va xem trang mo ra.</summary>
+public class LienKetData
+{
+    public string MaTC { get; set; } = "";
+    public string Ten { get; set; } = "";
+    public string TrangBatDau { get; set; } = "";       // rong = trang chu
+    public string Vung { get; set; } = "";              // header | footer | duong-dan
+    public string Href { get; set; } = "";
+    public string DuongDanMongDoi { get; set; } = "";
+    public string TieuDe { get; set; } = "";
+    public string LoaiCa { get; set; } = "";
+    public string GhiChu { get; set; } = "";
+}
+
+/// <summary>Mot dong trong Data/nhom-mon.json: loc bap nuoc theo nhom.</summary>
+public class NhomMonData
+{
+    public string MaTC { get; set; } = "";
+    public string Ten { get; set; } = "";
+    public int CategoryId { get; set; }
+    public string TenNhom { get; set; } = "";
+    public string LoaiCa { get; set; } = "";
+    public string GhiChu { get; set; } = "";
+}

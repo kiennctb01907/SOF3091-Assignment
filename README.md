@@ -2,17 +2,33 @@
 
 [![tests](https://github.com/kiennctb01907/SOF3091-Assignment/actions/workflows/tests.yml/badge.svg)](https://github.com/kiennctb01907/SOF3091-Assignment/actions/workflows/tests.yml)
 
-Bài assignment môn Kiểm thử nâng cao cùng AI (.NET). Bộ test tự động cho web đặt vé xem phim https://fpolycinema.runasp.net/, viết bằng C#, NUnit và Selenium theo Page Object Model, gồm 26 ca chạy trên web thật, 10 ca đăng nhập đọc tài khoản từ SQL Server chỉ chạy trên localhost và 1 ca cố ý không chờ, chạy tự động trên GitHub Actions.
+Bài assignment môn Kiểm thử nâng cao cùng AI (.NET). Bộ test tự động cho web đặt vé xem phim https://fpolycinema.runasp.net/, viết bằng C#, NUnit và Selenium theo Page Object Model, gồm 71 ca chạy trên web thật, 10 ca đăng nhập đọc tài khoản từ SQL Server chỉ chạy trên localhost và 1 ca cố ý không chờ, chạy tự động trên GitHub Actions.
+
+## Bài toán
+
+Test chạy xong báo Pass nhưng không rõ Pass cái gì thì chưa nói được web có chất lượng hay không. Bộ test này kiểm tra web FPoly Cinema theo hai hướng:
+
+- **Chất lượng**: mỗi chức năng cho kết quả đúng, ví dụ đăng nhập đúng thì vào đúng trang theo vai trò, nhập sai số điện thoại thì báo đúng thông báo lỗi.
+- **Quy trình**: người dùng đi đúng các bước thì web cho đi tiếp (luồng Positive), làm sai hoặc thiếu bước thì web phải chặn lại (luồng Negative). Ví dụ chưa chọn đủ phim, ngày, suất thì nút Mua vé phải bị khóa.
+
+Mỗi ca có kết quả mong đợi viết trước trong [kịch bản kiểm thử](docs/KichBanKiemThu.md). Chạy xong, báo cáo ghi kết quả thực tế đọc được trên web bên cạnh kết quả mong đợi, nên ca rớt nào cũng biết rớt ở đâu. Khi soạn ca đã tìm ra một điểm cần báo lại cho web (ca `TC_REG_013`, xem phần Test những gì).
 
 ## Dùng gì
 
 - .NET 8, C#
-- ClosedXML để xuất Excel, Microsoft.Data.SqlClient để đọc SQL Server
 - NUnit 3.14
 - Selenium WebDriver + Selenium.Support 4.52 (Selenium Manager tự tải driver nên không cần cài tay)
+- Mô hình Page Object Model (POM)
+- ClosedXML để xuất Excel, Microsoft.Data.SqlClient để đọc SQL Server
 - Microsoft.Extensions.Configuration để đọc `appsettings.json`
-- Google Chrome
-- GitHub Actions, Visual Studio, Git
+- Trình duyệt: Google Chrome chạy toàn bộ bộ test. Trên CI có thêm job chạy nhóm Smoke bằng Firefox. Edge chỉ mới chạy thử ở phần Y5, lúc bài còn test trên saucedemo.
+- GitHub, GitHub Actions, Visual Studio, Git
+
+## AI đã sử dụng
+
+- Claude Code: viết bản nháp code, đề xuất test case và soạn tài liệu.
+
+Mọi ca và locator do AI đưa ra đều được mở trang thật để đối chiếu và chạy lại bằng `dotnet test` trước khi giữ. Prompt, bảng giữ/bỏ/sửa và các lần AI sai nằm ở [docs/Y7_su_dung_AI.md](docs/Y7_su_dung_AI.md).
 
 ## Cấu trúc
 
@@ -24,11 +40,12 @@ SOF3091_Assignment/
 │   ├── Config/           appsettings.json, appsettings.localhost.json, TestConfig, ConfigReader
 │   ├── Core/             BaseTest (mở/đóng trình duyệt, ghi log), DriverFactory, DieuHuong (mở trang), CheDoXem (xem chậm)
 │   ├── Data/             dataInput: AccountData (đọc bảng Account), KichBan, kich-ban.json, các file JSON, TestData
-│   ├── Pages/            BasePage và Page của từng trang
-│   ├── Tests/            FirstTest, LoginTests, DangNhapCsdlTests, ValidationTests, QuickBuyTests, MovieTests, WaitTests
+│   ├── Pages/            BasePage, TrangChung (phần chung của mọi trang) và Page của từng trang
+│   ├── Tests/            FirstTest, LoginTests, DangNhapCsdlTests, ValidationTests, NavigationTests, QuickBuyTests, MovieTests, WaitTests
 │   ├── Utilities/        Log, ScreenshotHelper, KetQuaTest, BaoCaoExcel, BieuDoExcel, BaoCaoHtml (dataOutput)
 │   └── XuatBaoCao.cs     tự xuất Excel, HTML, PNG, PDF sau khi chạy xong
 ├── docs/
+│   ├── KichBanKiemThu.md  kịch bản kiểm thử, chia luồng Positive và Negative
 │   ├── Y7_su_dung_AI.md   prompt, bảng giữ/bỏ/sửa, lỗi của AI
 │   └── Y8_Y9_git_ci.md    nhánh, xung đột, CI xanh và đỏ
 ├── evidence/fpoly/         output gốc của các lần chạy
@@ -136,11 +153,11 @@ Trong file Excel:
 - Kết quả thực tế là nội dung test đọc được trên web. Dòng cuối là đối chiếu: khớp hay không khớp kết quả mong đợi; với ca bỏ qua, cột này ghi lý do. Phần so sánh chi tiết của NUnit (`Expected`, `But was`) chỉ có trong Test Explorer và file `.trx`.
 - Mật khẩu luôn được ghi là `***`.
 
-Kịch bản của các ca thường nằm ở `FirstTests/Data/kich-ban.json`. Ca [Explicit] chỉ có trong Excel khi được chạy riêng.
+Kịch bản của các ca thường nằm ở `FirstTests/Data/kich-ban.json`. Bản dễ đọc, chia luồng Positive và Negative, nằm ở [docs/KichBanKiemThu.md](docs/KichBanKiemThu.md). Ca [Explicit] chỉ có trong Excel khi được chạy riêng.
 
 ### Đăng nhập bằng dữ liệu trong SQL Server (dataInput)
 
-Lớp `DangNhapCsdlTests` đọc email, mật khẩu và kết quả mong đợi từ bảng `dbo.Account`, đăng nhập rồi kiểm tra trang mở ra. Mỗi dòng có `KichHoat = 1` là một ca, muốn thêm ca chỉ cần thêm dòng. Các ca này chỉ chạy khi web ở localhost. Nếu `BaseUrl` trỏ tới web thật (cấu hình mặc định), chúng được gộp thành một ca và bỏ qua, nên tổng số ca là 27.
+Lớp `DangNhapCsdlTests` đọc email, mật khẩu và kết quả mong đợi từ bảng `dbo.Account`, đăng nhập rồi kiểm tra trang mở ra. Mỗi dòng có `KichHoat = 1` là một ca, muốn thêm ca chỉ cần thêm dòng. Các ca này chỉ chạy khi web ở localhost. Nếu `BaseUrl` trỏ tới web thật (cấu hình mặc định), chúng được gộp thành một ca và bỏ qua, nên báo cáo trên web thật có 72 dòng (71 ca và 1 dòng bỏ qua này).
 
 Cần Windows, SQL Server ở `localhost` (đăng nhập bằng tài khoản Windows) và mã nguồn của web FPoly Cinema. Chạy ở thư mục gốc của repo.
 
@@ -167,11 +184,14 @@ Nhật ký nằm ở `FirstTests/bin/Debug/net8.0/logs/test-run.log`, ảnh ch�
 - Mở trang chủ, mở trang đăng nhập từ nút trên trang chủ.
 - Đăng nhập đúng và đăng nhập bằng tài khoản không tồn tại (hai ca cần tài khoản ở trên).
 - Đăng nhập bằng tài khoản trong bảng `Account` (10 ca, chỉ chạy trên localhost): mỗi vai trò mở đúng trang, sai mật khẩu, email không tồn tại, bỏ trống.
-- Kiểm tra dữ liệu nhập ở trang đăng nhập và đăng ký: 13 ca đọc từ JSON, có ca thường, ca biên và ca lỗi.
+- Kiểm tra dữ liệu nhập ở trang đăng nhập và đăng ký: 35 ca đọc từ JSON (`login-validation.json` 13 ca, `register-validation.json` 22 ca), có ca thường, ca biên và ca lỗi. Thông báo mong đợi lấy từ luật kiểm tra (`data-val-...`) trên form thật.
+- Điều hướng: mở thẳng 10 đường dẫn, gồm cả đường dẫn viết hoa và trang không tồn tại (`trang.json`); bấm 8 liên kết ở đầu trang, thanh vị trí trang và cuối trang (`lien-ket.json`); từ trang 404 bấm về trang chính.
 - Mua vé nhanh: chọn phim, ngày, suất rồi mở trang đặt vé; đổi phim thì phải chọn lại ngày và suất.
-- Danh sách phim, chi tiết phim, lịch chiếu, lọc bắp nước.
+- Danh sách phim (tab Đang chiếu và Sắp chiếu), chi tiết phim, lịch chiếu, lọc bắp nước theo cả 4 nhóm (`nhom-mon.json` 3 nhóm, Combo viết riêng).
 
-Các test không bấm "Tạo tài khoản", không chọn ghế và không đặt vé, để không làm thay đổi dữ liệu trên web thật. Nhóm Mua vé nhanh và WaitTests cần web còn suất chiếu. Lúc viết bài, web có suất đến ngày 03/12/2026, hết suất thì các ca chọn ngày và suất sẽ rớt.
+Khi soạn ca, có một điểm cần báo lại: ô Họ tên trên trang đăng ký chỉ gõ khoảng trắng thì trình duyệt vẫn cho qua (ca `TC_REG_013`), vì luật `required` của jquery-validate không cắt khoảng trắng. Chưa kiểm tra máy chủ có chặn hay không.
+
+Các test không bấm "Tạo tài khoản", không chọn ghế và không đặt vé, để không làm thay đổi dữ liệu trên web thật. Nhóm Mua vé nhanh và WaitTests cần web còn suất chiếu. Lần chạy ngày 15/12/2026 web vẫn còn suất chiếu. Hết suất thì các ca chọn ngày và suất sẽ rớt, nên trước khi chạy cần mở web kiểm tra lịch chiếu.
 
 ## Vì sao không tải ảnh
 
@@ -185,14 +205,14 @@ Hosting của web thỉnh thoảng bị khựng khi trả file, nên khung test 
 
 `AssemblyInfo.cs` bật `ParallelScope.Fixtures` với 2 luồng. Lúc đầu dùng 4 luồng nhưng hosting của web chậm, có lần 3 ca bị rớt vì mở trang quá lâu. Lớp `ValidationTests` dùng `InstancePerTestCase` để các ca trong lớp cũng chạy song song. `driver` là field thường, không phải `static`, nên mỗi đối tượng test có trình duyệt riêng.
 
-Thời gian đo trên máy mình ngày 01/12/2026 (26 test: 24 đạt, 2 ca cần tài khoản được bỏ qua):
+Thời gian đo trên máy mình ngày 01/12/2026, lúc bộ test còn 26 ca (24 đạt, 2 ca cần tài khoản được bỏ qua):
 
 | Cách chạy | Thời gian |
 |---|---|
 | Tuần tự | khoảng 290 giây |
 | Song song 2 luồng (4 lần chạy) | khoảng 109 đến 146 giây |
 
-Hosting lúc nhanh lúc chậm nên số giây mỗi lần chạy có thể khác.
+Hosting lúc nhanh lúc chậm nên số giây mỗi lần chạy có thể khác. Lần chạy ngày 15/12/2026 với bộ test hiện tại (72 dòng: 69 đạt, 0 rớt, 3 bỏ qua), chạy song song 2 luồng mất khoảng 2 phút 4 giây.
 
 Phần dùng AI và các lỗi AI mắc phải nằm ở [docs/Y7_su_dung_AI.md](docs/Y7_su_dung_AI.md).
 
@@ -202,11 +222,11 @@ Báo cáo đầy đủ: [Bao_cao_Assignment_Y1-Y10.docx](Bao_cao_Assignment_Y1-Y
 
 ## Ảnh
 
-Test Explorer trong Visual Studio (24 đạt, 0 rớt, 2 bỏ qua):
+Test Explorer trong Visual Studio (chụp ngày 01/12/2026, lúc bộ test còn 26 ca: 24 đạt, 0 rớt, 2 bỏ qua):
 
 ![Test Explorer](screenshots/fpoly_vs_test_explorer.png)
 
-Báo cáo HTML (tổng 27 ca: 24 đạt, 2 bỏ qua vì cần tài khoản, 1 ca `[Explicit]` không chạy):
+Báo cáo HTML (chụp lúc bộ test còn 26 ca: tổng 27 dòng, 24 đạt, 2 bỏ qua vì cần tài khoản, 1 ca `[Explicit]` không chạy):
 
 ![Báo cáo HTML](screenshots/fpoly_y6_bao_cao_html.png)
 
@@ -218,7 +238,7 @@ Pull Request đã merge:
 
 ![Pull Request đã merge](screenshots/fpoly_y8_pr_da_merge.jpg)
 
-CI xanh, 24 ca đạt và 2 ca bỏ qua:
+CI xanh, chụp lúc bộ test còn 26 ca (24 ca đạt và 2 ca bỏ qua):
 
 ![CI xanh](screenshots/fpoly_y9_ci_xanh_2_ket_qua.jpg)
 
