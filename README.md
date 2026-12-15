@@ -19,6 +19,7 @@ Mỗi ca có kết quả mong đợi viết trước trong [kịch bản kiểm 
 - NUnit 3.14
 - Selenium WebDriver + Selenium.Support 4.52 (Selenium Manager tự tải driver nên không cần cài tay)
 - Mô hình Page Object Model (POM)
+- Data-Driven: `TestCaseSource` nạp dữ liệu test từ các file JSON trong `FirstTests/Data` và từ bảng `Account` trong SQL Server
 - ClosedXML để xuất Excel, Microsoft.Data.SqlClient để đọc SQL Server
 - Microsoft.Extensions.Configuration để đọc `appsettings.json`
 - Trình duyệt: Google Chrome chạy toàn bộ bộ test. Trên CI có thêm job chạy nhóm Smoke bằng Firefox. Edge chỉ mới chạy thử ở phần Y5, lúc bài còn test trên saucedemo.
@@ -33,7 +34,7 @@ Mọi ca và locator do AI đưa ra đều được mở trang thật để đ�
 ## Cấu trúc
 
 ```
-SOF3091_Assignment/
+SOF3091-Assignment/
 ├── .github/workflows/tests.yml   chạy test khi push và khi có Pull Request vào main (Chrome, thêm Smoke trên Firefox)
 ├── FirstTests/
 │   ├── AssemblyInfo.cs   bật chạy song song
@@ -73,6 +74,10 @@ dotnet test FirstTests/FirstTests.csproj
 Nếu dùng Visual Studio thì mở `SOF3091_Assignment.slnx`, build rồi vào Test Explorer bấm Run All.
 
 Mặc định Chrome chạy ẩn. Muốn xem trình duyệt chạy thì sửa `"Headless": false` trong `FirstTests/Config/appsettings.json`.
+
+Chạy xong, báo cáo HTML tự mở (trên Windows). Đây là phần đầu báo cáo của lần chạy toàn bộ trên web thật ngày 15/12/2026: tổng quan, biểu đồ và từng ca có kết quả mong đợi bên cạnh kết quả thực tế.
+
+![Báo cáo HTML lần chạy ngày 15/12/2026](screenshots/fpoly_bao_cao_html_moi.png)
 
 ### Đổi trình duyệt và môi trường
 
@@ -222,6 +227,8 @@ Báo cáo đầy đủ: [Bao_cao_Assignment_Y1-Y10.docx](Bao_cao_Assignment_Y1-Y
 
 ## Ảnh
 
+Ảnh báo cáo mới nhất nằm ở mục [Cách chạy](#cách-chạy). Các ảnh dưới đây chụp trong quá trình làm bài, có ghi ngày chụp.
+
 Test Explorer trong Visual Studio (chụp ngày 01/12/2026, lúc bộ test còn 26 ca: 24 đạt, 0 rớt, 2 bỏ qua):
 
 ![Test Explorer](screenshots/fpoly_vs_test_explorer.png)
@@ -250,6 +257,6 @@ Danh sách các lần chạy: xanh, cố ý làm đỏ, rồi sửa cho xanh l�
 
 ![CI xanh, đỏ, xanh lại](screenshots/fpoly_y9_ci_xanh_do_xanh.jpg)
 
-Trang cá nhân GitHub:
+Trang cá nhân GitHub (chụp ngày 15/12/2026): README cá nhân có badge CI, ghim repo Assignment và repo Lab:
 
-![Trang cá nhân](screenshots/fpoly_y10_profile.jpg)
+![Trang cá nhân](screenshots/fpoly_y10_profile_moi.png)
