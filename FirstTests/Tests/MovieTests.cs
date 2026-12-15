@@ -62,8 +62,12 @@ public class MovieTests : BaseTest
         var gia = menu.LayDanhSachGia();
         thucTe = $"Nhóm đang chọn: {nhom}\nCòn {soMon}/{tatCa} món, giá: {string.Join("; ", gia)}";
 
-        Assert.That(nhom, Is.EqualTo("Combo"));
-        Assert.That(soMon, Is.LessThan(tatCa));
-        Assert.That(gia, Has.All.EndsWith("₫"));
+        // Kiem ca 3 dieu kien roi moi bao loi: sai cho nao cung thay het trong mot lan chay
+        Assert.Multiple(() =>
+        {
+            Assert.That(nhom, Is.EqualTo("Combo"));
+            Assert.That(soMon, Is.LessThan(tatCa));
+            Assert.That(gia, Has.All.EndsWith("₫"));
+        });
     }
 }

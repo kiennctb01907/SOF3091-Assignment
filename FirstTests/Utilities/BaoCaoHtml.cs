@@ -25,8 +25,22 @@ public static class BaoCaoHtml
         .the div{flex:1;min-width:130px;padding:12px 16px;border-radius:6px;background:#fff;border-left:6px solid #2E75B6}
         .the b{display:block;font-size:26px}
         .the .pass{border-color:#3c9a4a}.the .fail{border-color:#d1382c}.the .skip{border-color:#e0a100}
-        .thanh{display:flex;height:14px;margin:14px 0 0;border-radius:7px;overflow:hidden;background:#d9dee5}
-        .thanh .pass{background:#3c9a4a}.thanh .fail{background:#d1382c}.thanh .skip{background:#e0a100}
+        html{scroll-behavior:smooth}
+        .bieu-do{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:12px;padding:16px;border-radius:6px;background:#fff}
+        .bieu-do svg{width:210px;height:210px;flex:none}
+        .bieu-do svg .pass,.o.pass{fill:#3c9a4a;background:#3c9a4a}
+        .bieu-do svg .fail,.o.fail{fill:#d1382c;background:#d1382c}
+        .bieu-do svg .skip,.o.skip{fill:#e0a100;background:#e0a100}
+        .bieu-do svg path{stroke:#fff;stroke-width:1}
+        .bieu-do svg a:hover .fail{fill:#a92a20}
+        .bieu-do p{margin:0 0 6px}
+        .chu-thich{flex:1;min-width:260px}
+        .o{display:inline-block;width:13px;height:13px;margin-right:8px;border-radius:3px;vertical-align:-1px}
+        .loi{margin-top:12px;padding-top:10px;border-top:1px solid #d9dee5}
+        .loi a{color:#a92a20}
+        .loi a{display:inline-block;margin:0 12px 4px 0;font-weight:bold}
+        tr[id]{scroll-margin-top:20px}
+        tr:target td{box-shadow:inset 0 3px #d1382c,inset 0 -3px #d1382c}
         table{width:100%;border-collapse:collapse;background:#fff;table-layout:fixed}
         th,td{padding:7px 9px;border:1px solid #b8c2cf;text-align:left;vertical-align:top;overflow-wrap:anywhere}
         th{background:#2E75B6;color:#fff}
@@ -43,7 +57,10 @@ public static class BaoCaoHtml
           tr{break-inside:avoid}
           thead{display:table-header-group}
           img{max-height:9cm;width:auto}
+          .bieu-do{break-inside:avoid;margin-top:0;padding:8px 16px}
+          .bieu-do svg{width:150px;height:150px}
         }
+        @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
         """;
 
     /// <summary>Ghi file HTML, tra ve duong dan.</summary>
@@ -64,7 +81,7 @@ public static class BaoCaoHtml
             .Append($"<div class=\"fail\">Fail<b>{fail}</b></div>")
             .Append($"<div class=\"skip\">Skip<b>{skip}</b></div>")
             .Append($"<div>Tỷ lệ Pass (không tính Skip)<b>{TyLe(pass, fail)}</b></div></div>")
-            .Append($"<div class=\"thanh\">{Doan("pass", pass)}{Doan("fail", fail)}{Doan("skip", skip)}</div>");
+            .Append(BieuDoTron(tatCa, pass, fail, skip));
 
         h.Append("<h2>Tổng quan theo module</h2><table><thead><tr><th>Module</th><th class=\"giua\">Tổng</th><th class=\"giua\">Pass</th>")
             .Append("<th class=\"giua\">Fail</th><th class=\"giua\">Skip</th><th class=\"giua\">Tỷ lệ Pass</th></tr></thead><tbody>");
@@ -72,6 +89,7 @@ public static class BaoCaoHtml
         DongTong(h, "TỔNG CỘNG", tatCa, " class=\"tong\"");
         h.Append("</tbody></table>");
 
+        int soLoi = 0;
         foreach (var (module, ca) in nhom)
         {
             h.Append($"<h2>{Ma(module)}</h2><table><colgroup><col style=\"width:11%\"><col style=\"width:17%\"><col style=\"width:16%\">")
@@ -81,7 +99,8 @@ public static class BaoCaoHtml
             foreach (var d in ca)
             {
                 var k = d.KichBan;
-                h.Append($"<tr class=\"{Lop(d.KetQua)}\"><td>{Ma(k.MaTC)}</td><td>{Ma(k.TenTC)}</td><td>{Ma(k.DuLieuVao)}</td>")
+                string id = d.KetQua == "Fail" ? $" id=\"loi-{++soLoi}\"" : "";   // cho bieu do tron luot toi
+                h.Append($"<tr{id} class=\"{Lop(d.KetQua)}\"><td>{Ma(k.MaTC)}</td><td>{Ma(k.TenTC)}</td><td>{Ma(k.DuLieuVao)}</td>")
                     .Append($"<td>{Ma(k.MongDoi)}</td><td>{Ma(d.ThucTe)}{AnhNhung(d.Anh)}</td>")
                     .Append($"<td class=\"giua\">{d.Giay.ToString("0.0", CultureInfo.InvariantCulture)}</td>")
                     .Append($"<td class=\"giua\"><b>{Ma(d.KetQua)}</b></td></tr>");
@@ -101,6 +120,8 @@ public static class BaoCaoHtml
         try
         {
             var js = (IJavaScriptExecutor)driver;
+            // Chieu cao trang co the le, vi du 950,4px, khi do thanh cuon van hien va lot vao anh
+            js.ExecuteScript("document.documentElement.style.overflow='hidden';");
             int caoTrang = Convert.ToInt32(js.ExecuteScript("return document.documentElement.scrollHeight;"));
             int khung = Convert.ToInt32(js.ExecuteScript("return window.outerHeight - window.innerHeight;"));
             driver.Manage().Window.Size = new System.Drawing.Size(RongAnh, Math.Min(caoTrang, CaoToiDa) + Math.Max(0, khung));
@@ -180,7 +201,47 @@ public static class BaoCaoHtml
     private static string TyLe(int pass, int fail) =>
         pass + fail == 0 ? "-" : (100.0 * pass / (pass + fail)).ToString("0.0", CultureInfo.InvariantCulture) + "%";
 
-    private static string Doan(string lop, int so) => so == 0 ? "" : $"<span class=\"{lop}\" style=\"flex:{so}\"></span>";
+    /// <summary>
+    /// Bieu do tron ve bang SVG, khong can thu vien. Bam phan do hoac ma ca rot thi trang tu luot xuong
+    /// dong loi: lien ket #loi-N tro toi id cua dong, scroll-behavior trong CSS lam trang truot em.
+    /// </summary>
+    private static string BieuDoTron(List<DongKetQua> tatCa, int pass, int fail, int skip)
+    {
+        int tong = tatCa.Count;
+        string lienKet = string.Concat(tatCa.Where(d => d.KetQua == "Fail")
+            .Select((d, i) => $"<a href=\"#loi-{i + 1}\">{Ma(d.KichBan.MaTC)}</a>"));
+
+        string failTrenHinh = Mieng("fail", pass, fail, tong);
+        if (fail > 0) failTrenHinh = $"<a href=\"#loi-1\" aria-label=\"Tới ca rớt đầu tiên\">{failTrenHinh}</a>";
+
+        return "<div class=\"bieu-do\">"
+            + $"<svg viewBox=\"0 0 100 100\" role=\"group\" aria-label=\"Biểu đồ tròn: {pass} Pass, {fail} Fail, {skip} Skip\">"
+            + Mieng("pass", 0, pass, tong) + failTrenHinh + Mieng("skip", pass + fail, skip, tong) + "</svg>"
+            + $"<div class=\"chu-thich\"><p><b>Tỷ lệ trên tổng {tong} ca (tính cả Skip)</b></p>"
+            + ChuThich("pass", "Pass", pass, tong) + ChuThich("fail", "Fail", fail, tong) + ChuThich("skip", "Skip", skip, tong)
+            + (fail > 0 ? $"<div class=\"loi\"><p>Bấm phần màu đỏ hoặc mã ca để tới dòng lỗi:</p>{lienKet}</div>" : "")
+            + "</div></div>";
+    }
+
+    // Mot mieng cua hinh tron, bat dau sau "truoc" ca, tinh theo chieu kim dong ho tu dinh
+    private static string Mieng(string lop, int truoc, int so, int tong)
+    {
+        if (so == 0) return "";
+        string ten = $"<title>{char.ToUpperInvariant(lop[0])}{lop[1..]}: {so} ca</title>";
+        // Cung tron 360 do co diem dau trung diem cuoi nen path khong ve duoc, phai dung circle
+        if (so == tong) return $"<circle class=\"{lop}\" cx=\"50\" cy=\"50\" r=\"48\">{ten}</circle>";
+
+        string Diem(int ca)
+        {
+            double goc = 2 * Math.PI * ca / tong;
+            return FormattableString.Invariant($"{50 + 48 * Math.Sin(goc):0.###} {50 - 48 * Math.Cos(goc):0.###}");
+        }
+        int cungLon = so * 2 > tong ? 1 : 0;
+        return $"<path class=\"{lop}\" d=\"M50 50L{Diem(truoc)}A48 48 0 {cungLon} 1 {Diem(truoc + so)}Z\">{ten}</path>";
+    }
+
+    private static string ChuThich(string lop, string ten, int so, int tong) =>
+        $"<p><span class=\"o {lop}\"></span>{ten}: <b>{so} ca</b> ({(100.0 * so / tong).ToString("0.0", CultureInfo.InvariantCulture)}%)</p>";
 
     private static string Lop(string ketQua) => ketQua switch { "Pass" => "pass", "Fail" => "fail", _ => "skip" };
 

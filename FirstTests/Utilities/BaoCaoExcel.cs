@@ -5,7 +5,7 @@ namespace FirstTests.Utilities;
 
 /// <summary>
 /// dataOutput: xuat file Excel tu cac ket qua da gom trong KetQuaTest (XuatBaoCao goi khi chay xong).
-/// Moi module mot sheet, gom STT va 11 cot; sheet TONG QUAN dem ket qua bang cong thuc.
+/// Moi module mot sheet, gom STT va 11 cot; sheet TONG QUAN dem ket qua bang cong thuc, co bieu do tron.
 /// </summary>
 public static class BaoCaoExcel
 {
@@ -38,9 +38,10 @@ public static class BaoCaoExcel
             int dongCuoi = GhiModule(wb.AddWorksheet(tenSheet), tenSheet, ca);
             cacSheet.Add((module, tenSheet, dongCuoi));
         }
-        GhiTongQuan(tongQuan, cacSheet);
+        int dongTong = GhiTongQuan(tongQuan, cacSheet);
 
         wb.SaveAs(file, new SaveOptions { EvaluateFormulasBeforeSaving = true });
+        BieuDoExcel.Them(file, tongQuan.Name, dongTong, nhom.SelectMany(n => n.Ca).ToList());
         return file;
     }
 
@@ -86,7 +87,8 @@ public static class BaoCaoExcel
         return dongCuoi;
     }
 
-    private static void GhiTongQuan(IXLWorksheet ws, List<(string Module, string Sheet, int DongCuoi)> cacSheet)
+    /// <summary>Tra ve so thu tu dong TONG CONG, bieu do tron lay so lieu o dong nay.</summary>
+    private static int GhiTongQuan(IXLWorksheet ws, List<(string Module, string Sheet, int DongCuoi)> cacSheet)
     {
         TieuDe(ws, "TỔNG QUAN KẾT QUẢ KIỂM THỬ – FPOLY CINEMA", 8);
         ws.Cell(2, 1).Value = "Web kiểm thử";
@@ -130,6 +132,7 @@ public static class BaoCaoExcel
         double[] rong = { 6, 24, 28, 10, 10, 10, 10, 14 };
         for (int c = 0; c < rong.Length; c++) ws.Column(c + 1).Width = rong[c];
         TrangIn(ws);
+        return dong;
     }
 
     private static void TieuDe(IXLWorksheet ws, string chu, int soCot)
