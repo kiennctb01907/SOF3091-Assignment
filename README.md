@@ -18,15 +18,15 @@ Bài assignment môn Kiểm thử nâng cao cùng AI (.NET). Bộ test tự đ�
 
 ```
 SOF3091_Assignment/
-├── .github/workflows/tests.yml   chạy test khi push và khi có Pull Request vào main
+├── .github/workflows/tests.yml   chạy test khi push và khi có Pull Request vào main (Chrome, thêm Smoke trên Firefox)
 ├── FirstTests/
 │   ├── AssemblyInfo.cs   bật chạy song song
-│   ├── Config/           appsettings.json, TestConfig, ConfigReader
+│   ├── Config/           appsettings.json, appsettings.localhost.json, TestConfig, ConfigReader
 │   ├── Core/             BaseTest (mở/đóng trình duyệt, ghi log), DriverFactory, DieuHuong (mở trang), CheDoXem (xem chậm)
 │   ├── Data/             dataInput: AccountData (đọc bảng Account), KichBan, kich-ban.json, các file JSON, TestData
 │   ├── Pages/            BasePage và Page của từng trang
 │   ├── Tests/            FirstTest, LoginTests, DangNhapCsdlTests, ValidationTests, QuickBuyTests, MovieTests, WaitTests
-│   ├── Utilities/        Log, ScreenshotHelper, KetQuaTest, BaoCaoExcel, BaoCaoHtml (dataOutput)
+│   ├── Utilities/        Log, ScreenshotHelper, KetQuaTest, BaoCaoExcel, BieuDoExcel, BaoCaoHtml (dataOutput)
 │   └── XuatBaoCao.cs     tự xuất Excel, HTML, PNG, PDF sau khi chạy xong
 ├── docs/
 │   ├── Y7_su_dung_AI.md   prompt, bảng giữ/bỏ/sửa, lỗi của AI
@@ -56,6 +56,20 @@ dotnet test FirstTests/FirstTests.csproj
 Nếu dùng Visual Studio thì mở `SOF3091_Assignment.slnx`, build rồi vào Test Explorer bấm Run All.
 
 Mặc định Chrome chạy ẩn. Muốn xem trình duyệt chạy thì sửa `"Headless": false` trong `FirstTests/Config/appsettings.json`.
+
+### Đổi trình duyệt và môi trường
+
+Không cần sửa code. Đặt biến môi trường trước khi chạy, trong PowerShell:
+
+```powershell
+# chạy trên Edge hoặc Firefox (mặc định là chrome)
+$env:TEST_Browser = "edge"
+
+# đọc thêm Config/appsettings.localhost.json, file này chỉ ghi đè BaseUrl sang http://localhost:5199/
+$env:TEST_MoiTruong = "localhost"
+```
+
+`appsettings.json` là cấu hình mặc định. File `appsettings.<môi trường>.json` chỉ chứa các khóa khác biệt và được đọc sau nên ghi đè lên. Biến `TEST_...` được đọc cuối cùng nên ghi đè tất cả. Trên GitHub Actions, ngoài job chạy toàn bộ bằng Chrome còn có job `firefox-smoke` chạy nhóm Smoke bằng Firefox.
 
 ### Xem test chạy chậm
 
@@ -110,6 +124,8 @@ Không cần chạy thêm lệnh nào. Chạy test xong, kể cả khi có ca r�
 | `.html` | Tổng kết và chi tiết từng ca, mở bằng trình duyệt. Ca rớt có kèm ảnh chụp màn hình |
 | `.png` | Ảnh chụp báo cáo HTML, để chèn vào Word hoặc slide. Báo cáo quá dài thì ảnh chỉ lấy 12.000 px đầu |
 | `.pdf` | Báo cáo HTML in ra PDF khổ A4 nằm ngang, giữ màu Pass/Fail và ảnh ca rớt. PDF tự chia trang nên không bị cắt như ảnh PNG |
+
+Cả 4 file đều có biểu đồ tròn Pass, Fail, Skip. Trong file HTML, bấm phần màu đỏ thì trang tự lướt xuống ca rớt đầu tiên; bấm mã ca bên cạnh thì tới đúng ca đó.
 
 Chạy xong, báo cáo HTML tự mở trên Windows (trên CI thì không). Không muốn tự mở thì sửa `"MoBaoCao": false` trong `appsettings.json`. Báo cáo có thể hiện email của tài khoản test, kể cả trong ảnh chụp, nên không đăng công khai.
 
