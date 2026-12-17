@@ -16,6 +16,6 @@ public class FirstTest : BaseTest
         thucTe = $"Tiêu đề: {title}";
         TestContext.Out.WriteLine($"Tieu de trang: {title}");
 
-        Assert.That(title, Is.EqualTo("Trang chủ · FPoly Cinema"));
+        Assert.That(title, Is.EqualTo("Trang chủ · FPoly Cinema huy dam"));
     }
 }
